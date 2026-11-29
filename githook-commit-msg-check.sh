@@ -47,6 +47,22 @@ Verificado: ninguno — porque no se corrió nada"
 rechaza "NINGUNA en mayúsculas con código" "feat: z
 
 Verificado: NINGUNA — porque no se corrió nada"
+# 27-nov (Ricardo): «sin comprobar» y «no aplica», en cualquier mayúscula, igual que «ninguna»: nunca con código, sí en documentos
+for sello in "sin comprobar" "Sin comprobar" "SIN COMPROBAR — porque no hubo tiempo" "sin  comprobar" "no aplica" "No Aplica" "NO APLICA — porque es chico"; do
+    prepara=nuevo;     rechaza "«${sello}» con código"     "feat: z
+
+Verificado: ${sello}"
+    prepara=mixto;     rechaza "«${sello}» con documento y código" "feat: z
+
+Verificado: ${sello}"
+    prepara=nuevo_doc; pasa    "«${sello}» solo documentos" "docs: z
+
+Verificado: ${sello}"
+done
+prepara=nuevo
+pasa    "una comprobación real que menciona «no aplica» más adelante" "feat: z
+
+Verificado: verify ok; el recorrido no aplica"
 # merge y enmiendas: los commits de preparación van sin hooks (core.hooksPath apagado solo para ellos)
 sg() { g -c core.hooksPath=/dev/null "$@"; }
 nuevo; sg commit -q -m base-codigo
