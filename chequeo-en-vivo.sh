@@ -11,7 +11,7 @@ set -euo pipefail
 
 BASE="${1:-https://www.inntuitivo.com}"
 BASE="${BASE%/}"
-PAGINAS_EXTRA="onboarding.html cancelar.html"
+PAGINAS_EXTRA="onboarding.html cancelar.html borrar.html"
 RETIRADAS="activar.html"                 # páginas borradas: tienen que dar 404
 PROHIBIDOS='activar\.html|paddle'        # no puede aparecer en nada publicado (sin distinguir mayúsculas)
 fallas=()

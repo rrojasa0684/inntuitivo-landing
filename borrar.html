@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Inntuitivo — Borrar mis datos</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#DE0540; --morado:#452774; --morado-oscuro:#2E1A4F;
+  --gradiente:linear-gradient(135deg,#DE0540 0%,#452774 100%);
+  --fondo:#0D0722; --tinta:#F2EDFA; --tinta-suave:#B5A9D4;
+  --linea:rgba(255,255,255,.14); --rosa-claro:#FF6E92; --ok:#3ED598; --alerta:#FFC65C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Century Gothic','Jost',sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.6;font-size:17px;min-height:100vh}
+a{color:var(--rosa-claro)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.estrellas{position:fixed;inset:0;z-index:-2;background-image:
+  radial-gradient(1px 1px at 20px 30px,#fff,transparent),
+  radial-gradient(1px 1px at 90px 110px,rgba(255,255,255,.7),transparent),
+  radial-gradient(1.5px 1.5px at 160px 60px,rgba(255,110,146,.8),transparent),
+  radial-gradient(1px 1px at 220px 150px,rgba(255,255,255,.5),transparent),
+  radial-gradient(2px 2px at 300px 90px,rgba(255,255,255,.9),transparent);
+  background-repeat:repeat;background-size:340px 220px;opacity:.6}
+.nebulosa{position:fixed;width:60vw;height:60vw;max-width:700px;max-height:700px;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(222,5,64,.22),rgba(69,39,116,.12) 55%,transparent 75%);top:-15vw;right:-15vw}
+.nebulosa.dos{top:auto;right:auto;bottom:-20vw;left:-20vw;background:radial-gradient(circle at 70% 70%,rgba(69,39,116,.4),rgba(222,5,64,.08) 60%,transparent 78%)}
+.wrap{max-width:620px;margin:0 auto;padding:0 24px}
+nav{padding:18px 0;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:42px;height:42px}
+.marca .nombre{font-family:'Audiowide',sans-serif;font-size:1.25rem;color:#fff;letter-spacing:.01em}
+main{padding:20px 0 60px}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--rosa-claro);margin-bottom:10px;display:inline-block}
+h1{font-family:'Audiowide',sans-serif;font-weight:400;font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.2;color:#fff}
+h1 em{font-style:normal;color:var(--rosa-claro)}
+p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
+.panel{margin-top:22px;background:linear-gradient(160deg,var(--morado) 0%,var(--morado-oscuro) 100%);border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
+.quepasa{list-style:none;margin:18px 0 0;padding:0}
+.quepasa li{position:relative;padding:9px 0 9px 30px;font-size:.96rem;color:#E7DEF7;border-top:1px solid rgba(255,255,255,.07)}
+.quepasa li:first-child{border-top:none}
+.quepasa li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--alerta)}
+.quepasa b{color:#fff;font-weight:600}
+.irrev{margin-top:16px;font-size:.9rem;color:#FBE7BE;background:rgba(255,198,92,.1);border:1px solid rgba(255,198,92,.4);border-radius:12px;padding:12px 14px}
+.campo{margin-top:6px}
+.campo label{display:block;font-size:.95rem;color:#F2EDFA;margin-bottom:6px}
+.campo+.campo{margin-top:16px}
+.campo input{display:block;width:100%;font-family:inherit;font-size:1rem;color:var(--tinta);background:rgba(0,0,0,.22);border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.campo input::placeholder{color:var(--tinta-suave)}
+.aviso{margin-top:12px;font-size:.9rem;color:#FBE7BE}
+.btn{display:inline-block;width:100%;font-weight:600;font-family:inherit;text-align:center;text-decoration:none;padding:15px 28px;border:none;border-radius:999px;font-size:1.02rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;margin-top:22px}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-baja{background:var(--gradiente);color:#fff;box-shadow:0 8px 24px rgba(222,5,64,.25)}
+.btn-sec{background:transparent;color:#fff;border:1.5px solid var(--linea);box-shadow:none;margin-top:12px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:8px;animation:girar .7s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.centro{text-align:center;padding:36px 0}
+.centro .ico{font-size:3rem}
+.centro h1{margin-top:12px}
+.centro p{margin-top:16px;color:var(--tinta-suave);max-width:48ch;margin-left:auto;margin-right:auto}
+.pie{margin-top:26px;text-align:center;font-size:.82rem;color:var(--tinta-suave)}
+.oculto{display:none}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:0s}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="estrellas"></div>
+<div class="nebulosa"></div>
+<div class="nebulosa dos"></div>
+<div class="wrap">
+<nav><a class="marca" href="https://www.inntuitivo.com"><img src="logo-icono.png" alt="Inntuitivo"><span class="nombre">Inntuitivo</span></a></nav>
+<main>
+
+<!-- PEDIR -->
+<section id="pedir">
+  <span class="eyebrow">Tus datos</span>
+  <h1>Borrar <em>mis datos</em></h1>
+  <p class="sub">Escribe tu correo o el dominio de tu empresa. Te mandamos un enlace para confirmar: sin esa confirmación no se borra nada.</p>
+  <form class="panel" id="form" novalidate>
+    <div class="campo">
+      <label for="valor">Tu correo o el dominio de tu empresa</label>
+      <input id="valor" name="valor" type="text" autocomplete="email" maxlength="320" placeholder="tu@empresa.com o empresa.com" required>
+    </div>
+    <div class="campo oculto" id="campo_correo">
+      <label for="correo">Un correo de ese dominio, para confirmar</label>
+      <input id="correo" name="correo" type="email" autocomplete="email" maxlength="320" placeholder="tu@empresa.com">
+    </div>
+    <p class="aviso oculto" id="aviso" role="alert"></p>
+    <ul class="quepasa">
+      <li><b>Con un correo de tu empresa</b> se borra lo que tengamos de ese dominio. <b>Con un correo gratuito</b> (Gmail u otro), solo esa dirección.</li>
+      <li><b>Queda un registro no legible</b> para no volver a escribirte.</li>
+      <li><b>Las cuentas de cliente no se borran aquí:</b> se cancelan, y la facturación se conserva por ley.</li>
+    </ul>
+    <button class="btn btn-baja" id="btnpedir" type="submit">Enviarme el correo de confirmación</button>
+  </form>
+</section>
+
+<!-- REVISA TU CORREO -->
+<section id="revisar" class="oculto centro">
+  <div class="ico">📩</div>
+  <h1>Revisa <em>tu correo</em></h1>
+  <p>Si tenemos datos asociados, te llega un correo para confirmar el borrado. El enlace vence en 48 horas y nada se borra hasta que lo confirmes.</p>
+  <p class="pie">¿No te llega en unos minutos? Revisa spam, o escríbenos a info@inntuitivo.com.</p>
+</section>
+
+<!-- CONFIRMAR -->
+<section id="confirmar" class="oculto">
+  <span class="eyebrow">Confirmar el borrado</span>
+  <h1>Confirma <em>el borrado</em></h1>
+  <p class="sub">Este es el último paso.</p>
+  <div class="panel">
+    <div class="irrev">⚠️ Es irreversible: los datos borrados no se pueden recuperar.</div>
+    <button class="btn btn-baja" id="btnborrar" type="button">Borrar mis datos</button>
+    <a class="btn btn-sec" href="https://www.inntuitivo.com">No, no borrar nada</a>
+  </div>
+</section>
+
+<!-- LISTO -->
+<section id="listo" class="oculto centro">
+  <div class="ico">✅</div>
+  <h1>Listo, <em>datos borrados</em></h1>
+  <p>Esto borramos: <span id="resumen"></span>.</p>
+  <p>Solo queda un registro no legible para no volver a escribirte.</p>
+</section>
+
+<!-- ERROR / PENDIENTE -->
+<section id="error" class="oculto centro" role="alert">
+  <div class="ico">🔗</div>
+  <h1 id="error_t">Enlace no válido</h1>
+  <p id="error_p">Este enlace no es válido. Puedes pedir uno nuevo.</p>
+  <a class="btn btn-sec" href="borrar.html">Pedir un enlace nuevo</a>
+</section>
+
+<div class="pie">Inntuitivo · <a href="https://www.inntuitivo.com/privacidad.html">Privacidad</a></div>
+</main>
+</div>
+
+<script>
+const API='https://api.inntuitivo.com';
+const $=id=>document.getElementById(id);
+const token=new URLSearchParams(location.hash.slice(1)).get('t')||'';
+if(token) history.replaceState(null,'',location.pathname);      // el enlace de un solo uso no queda en el historial
+function ver(id){['pedir','revisar','confirmar','listo','error'].forEach(s=>$(s).classList.toggle('oculto',s!==id));}
+function error(titulo,texto){$('error_t').textContent=titulo;$('error_p').textContent=texto;ver('error');}
+function post(ruta,cuerpo){return fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});}
+const esDominio=v=>v.length>0&&v.indexOf('@')<0&&v.indexOf('.')>0;
+$('valor').addEventListener('input',()=>$('campo_correo').classList.toggle('oculto',!esDominio($('valor').value.trim())));
+function avisar(texto,campo){$('aviso').textContent=texto;$('aviso').classList.remove('oculto');$(campo).focus();}
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const valor=$('valor').value.trim(), correo=$('correo').value.trim();
+  if(!esDominio(valor)&&valor.indexOf('@')<1){avisar('Escribe un correo o un dominio, como empresa.com.','valor');return;}
+  if(esDominio(valor)){
+    $('campo_correo').classList.remove('oculto');
+    const dom=valor.toLowerCase().replace(/^(https?:\/\/)?(www\.)?/,'').split('/')[0];
+    const delCorreo=correo.toLowerCase().split('@')[1]||'';
+    if(delCorreo!==dom&&!delCorreo.endsWith('.'+dom)){avisar('Escribe un correo de ese dominio para confirmar.','correo');return;}
+  }
+  const b=$('btnpedir'); b.disabled=true; b.innerHTML='<span class="spin"></span> Enviando…';
+  try{
+    const r=await post('/borrado/solicitar',{valor,correo:esDominio(valor)?correo:''});
+    if(!r.ok) throw 0;
+    ver('revisar');
+  }catch(_){ b.disabled=false; b.textContent='Enviarme el correo de confirmación'; avisar('No pudimos procesarlo. Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.','valor'); }
+});
+
+$('btnborrar').addEventListener('click',async()=>{
+  const b=$('btnborrar'); b.disabled=true; b.innerHTML='<span class="spin"></span> Borrando…';
+  try{
+    const r=await post('/borrado/confirmar',{token});
+    if(!r.ok) throw 0;
+    const d=await r.json();
+    if(d.estado==='hecho'){$('resumen').textContent=d.borrado||'tus datos';ver('listo');}
+    else if(d.estado==='pendiente') error('Recibimos tu confirmación','No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.');
+    else if(d.estado==='vencido') error('Este enlace venció','El enlace de confirmación vence a las 48 horas. Pide uno nuevo.');
+    else error('Enlace no válido','Este enlace no es válido. Puedes pedir uno nuevo.');
+  }catch(_){ b.disabled=false; b.textContent='Borrar mis datos'; error('No pudimos completar el borrado','Vuelve a abrir el enlace de tu correo; si sigue, escríbenos a info@inntuitivo.com.'); }
+});
+
+ver(token?'confirmar':'pedir');
+</script>
+</body>
+</html>
