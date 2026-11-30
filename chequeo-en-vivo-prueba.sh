@@ -9,7 +9,7 @@ export CHEQUEO_NAVEGADOR=no   # el sitio de juguete no es la portada real; el na
 sitio() {   # sitio <carpeta>: sano por defecto (el sitemap se arma en servir(), cuando ya se sabe el puerto)
     mkdir -p "$1"
     printf '<a href="/privacidad.html">p</a> <h3>2 · Cómo llega</h3><summary>Ver las fuentes</summary> <a href="onboarding.html">o</a> <a href="https://x.example/f">fuera</a> <a href="mailto:a@b.c">m</a>' > "$1/index.html"
-    printf 'ok' > "$1/privacidad.html"; printf 'ok' > "$1/onboarding.html"; printf 'ok' > "$1/cancelar.html"
+    printf 'ok' > "$1/privacidad.html"; printf 'ok' > "$1/onboarding.html"; printf 'ok' > "$1/cancelar.html"; printf 'ok' > "$1/borrar.html"
     printf '<urlset><url><loc>http://127.0.0.1:PUERTO/</loc></url><url><loc>http://127.0.0.1:PUERTO/privacidad.html</loc></url></urlset>' > "$1/sitemap.xml"
     printf 'User-agent: *\nAllow: /\n' > "$1/robots.txt"
 }
