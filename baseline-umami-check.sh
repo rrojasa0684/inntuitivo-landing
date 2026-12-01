@@ -64,4 +64,23 @@ printf 'echo "{\\"scroll_precio_dia\\": 11, \\"cta_activar_semana\\": 0, \\"fech
 if git commit -q -m siete 2>/dev/null && git show HEAD:index.html | grep -q "scroll_precio=11/"; then ok "el hook refresca solo el baseline y el commit pasa"; else mal "el hook no refrescó el baseline"; fi
 unset UMAMI_BASELINE_TRAER
 
+# 8. 1-dic: el paso de la CI (se corre tal cual está en el workflow). Cambio de index.html sin línea agregada: pasa con la línea base del día, falla si es vieja, falta o está mal escrita
+sed -n '/run: |/,$p' "$RAIZ/.github/workflows/index-baseline-check.yml" | tail -n +2 | sed -e 's/^          //' -e 's/\${{ github.sha }}/HEAD/' > "$T/ci.sh"
+mkdir -p "$T/ci/.githooks" && cp "$RAIZ/.githooks/baseline-umami.py" "$T/ci/.githooks/" && cd "$T/ci" && git init -q -b main && git config user.name t && git config user.email t@t.test
+hace() { date -u -v-"$1"d +%F 2>/dev/null || date -u -d "$1 days ago" +%F; }
+caso() {  # $1 = línea del comentario, $2 = esperado (pasa|falla), $3 = nombre
+  printf '<body>\n%s\n<p>a</p>\n' "$1" > index.html; git add -A; git commit -q -m base
+  antes=$(git rev-parse HEAD); echo '<p>b</p>' >> index.html; git commit -q -am cambio
+  if BEFORE="$antes" bash "$T/ci.sh" >/dev/null 2>&1; then r=pasa; else r=falla; fi
+  [ "$r" = "$2" ] && ok "CI $3: $2" || mal "CI $3: dio $r y se esperaba $2"
+  git rm -qf index.html && git commit -q -m limpia
+}
+linea() { echo "<!-- baseline-auto $1: baseline scroll_precio=10.3/día, cta_activar=0/semana (Umami, últimos 14 días, sin pruebas). -->"; }
+caso "$(linea "$(hace 0)")" pasa "línea base de hoy"
+caso "$(linea "$(hace 2)")" pasa "línea base de hace 2 días"
+caso "$(linea "$(hace 3)")" falla "línea base de hace 3 días"
+caso "$(linea 2099-01-01)" falla "línea base con fecha futura"
+caso "<!-- sin marca -->" falla "sin comentario"
+caso "<!-- baseline-auto $(hace 0): pendiente -->" falla "comentario sin números"
+
 [ "$fallas" = "0" ] && echo "BASELINE_UMAMI_OK" || { echo "BASELINE_UMAMI_FALLA ($fallas)"; exit 1; }

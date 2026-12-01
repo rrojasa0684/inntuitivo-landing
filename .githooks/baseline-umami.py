@@ -84,8 +84,21 @@ def vigente_en(sha):
     return comentario(d) in txt.split("\n")
 
 
+def reciente_en(sha):
+    """CI (1-dic): allá no está el archivo de Umami. Vale el comentario que el hook ya escribió en index.html si sus números son de a lo más MAX_DIAS_FECHA días antes del commit."""
+    try:
+        txt = subprocess.run(["git", "show", sha + ":index.html"], capture_output=True, text=True, check=True).stdout
+        dia = datetime.fromtimestamp(int(subprocess.run(["git", "log", "-1", "--format=%ct", sha], capture_output=True, text=True, check=True).stdout), timezone.utc).date()
+        fechas = re.findall(r"^\s*<!-- " + MARCA + r" (\d{4}-\d{2}-\d{2}): baseline scroll_precio=[0-9.]+/día, cta_activar=[0-9.]+/semana", txt, re.M)
+        return any(0 <= (dia - date.fromisoformat(f)).days <= MAX_DIAS_FECHA for f in fechas)
+    except Exception:
+        return False
+
+
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else ""
+    if modo == "reciente":
+        sys.exit(0 if reciente_en(sys.argv[2]) else 1)
     refrescar()
     if modo == "vigente":
         sys.exit(0 if vigente_en(sys.argv[2]) else 1)
