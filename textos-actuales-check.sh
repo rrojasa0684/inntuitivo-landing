@@ -82,7 +82,7 @@ PG = ["Pruébalo gratis", "Escribe tu sitio: tu agente entiende qué vendes y a 
  "Lo ves todo en tu panel, listo para enviar. Activa cuando quieras.",
  "Escribe tu sitio y tu agente hace el trabajo con tu empresa. No envía nada hasta que actives.", "Tú · 30 segundos", "Tu agente</span>", "Tu panel</span>",
  "créditos gratis</span><small>1 crédito = 1 lead completo</small>", "<li>Empresa que encaja</li><li>Correo verificado</li><li>Quien decide, si es público</li><li>Correo ya redactado</li>",
- "Probar gratis 🚀", "Sin tarjeta · No envía nada hasta que actives · Se borra a los 14 días si no activas"]      # #181: la sección rediseñada (la línea larga de créditos se reemplazó por la franja)
+ "Probar gratis 🚀", "Sin tarjeta · Se borra a los 14 días si no activas"]      # #181: la sección rediseñada (la línea larga de créditos se reemplazó por la franja). 30-nov: «No envía nada hasta que actives» queda una sola vez, en la frase de arriba
 for t in PG:
     if t not in idx: mal.append(f"falta el texto aprobado de la prueba gratis (#175): {t[:50]}")
 if 'id="prueba"' not in idx or '<span id="muestra"></span>' not in idx: mal.append("falta la sección #prueba con el alias #muestra (#175)")
