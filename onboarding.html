@@ -63,8 +63,8 @@ input,textarea,select{width:100%;background:rgba(0,0,0,.28);border:1.5px solid v
 .campo-falta{border-color:var(--rojo) !important;background:rgba(222,5,64,.07) !important}
 textarea{min-height:70px;resize:vertical;line-height:1.5}
 input:focus,textarea:focus,select:focus{border-color:var(--rosa-claro);outline:none}
-/* 1-dic: la línea de arriba quitaba el contorno de teclado en casillas, radios, archivos y listas (los campos de texto ya se marcan con el borde) */
-input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[type="file"]:focus-visible,select:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+/* 1-dic: la línea de arriba quitaba el contorno de teclado en casillas, radios y archivos (campos de texto y listas se marcan con el borde: el navegador les pondría contorno también al pulsarlos con el ratón) */
+input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[type="file"]:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
 input::placeholder,textarea::placeholder{color:#8E80B3}
 .fila2{display:grid;grid-template-columns:1fr 120px;gap:12px}
 .oculto,.btn.oculto{display:none}
