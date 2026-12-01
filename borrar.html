@@ -31,12 +31,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   background-repeat:repeat;background-size:340px 220px;opacity:.6}
 .nebulosa{position:fixed;width:60vw;height:60vw;max-width:700px;max-height:700px;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(222,5,64,.22),rgba(69,39,116,.12) 55%,transparent 75%);top:-15vw;right:-15vw}
 .nebulosa.dos{top:auto;right:auto;bottom:-20vw;left:-20vw;background:radial-gradient(circle at 70% 70%,rgba(69,39,116,.4),rgba(222,5,64,.08) 60%,transparent 78%)}
-.wrap{max-width:620px;margin:0 auto;padding:0 24px}
-nav{padding:18px 0;display:flex;align-items:center;gap:12px}
+.wrap{max-width:760px;margin:0 auto;padding:32px 22px 80px}
+/* Encabezado y pie: los mismos de terminos.html */
+header.top,footer{font-family:'Jost','Century Gothic',sans-serif;line-height:1.7}
+header.top{display:flex;align-items:center;gap:14px;padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid rgba(181,169,212,.18)}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
 .marca img{width:42px;height:42px}
 .marca .nombre{font-family:'Audiowide',sans-serif;font-size:1.25rem;color:#fff;letter-spacing:.01em}
-main{padding:20px 0 60px}
+footer{margin-top:56px;padding-top:26px;border-top:1px solid rgba(181,169,212,.18);color:var(--tinta-suave);font-size:15px}
+footer a:hover{color:var(--tinta)}
 .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--rosa-claro);margin-bottom:10px;display:inline-block}
 h1{font-family:'Audiowide',sans-serif;font-weight:400;font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.2;color:#fff}
 h1 em{font-style:normal;color:var(--rosa-claro)}
@@ -75,7 +78,10 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
 <div class="nebulosa"></div>
 <div class="nebulosa dos"></div>
 <div class="wrap">
-<nav><a class="marca" href="https://www.inntuitivo.com"><img src="logo-icono.png" alt="Inntuitivo"><span class="nombre">Inntuitivo</span></a></nav>
+<header class="top">
+  <a class="marca" href="/"><img src="/logo-icono.png" alt="Logo de Inntuitivo"><span class="nombre">inntuitivo</span></a>
+</header>
+
 <main>
 
 <!-- PEDIR -->
@@ -138,8 +144,12 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
   <a class="btn btn-sec" href="borrar.html">Pedir un enlace nuevo</a>
 </section>
 
-<div class="pie">Inntuitivo · <a href="https://www.inntuitivo.com/privacidad.html">Privacidad</a></div>
 </main>
+
+<footer>
+  <a href="/">← Volver a inntuitivo.com</a> · <a href="/privacidad.html">Política de privacidad</a>
+</footer>
+
 </div>
 
 <script>
