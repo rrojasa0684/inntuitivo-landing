@@ -33,11 +33,8 @@ fi
 
 # Portable Mac/Linux (el mismo motivo que chequeo de pruebas en Linux del proyecto del motor):
 # `date -d` es GNU, `date -j -f` es BSD/macOS -- se intenta GNU primero, BSD si falla.
-if fecha_epoch=$(date -d "$marca" +%s 2>/dev/null); then
-    :
-elif fecha_epoch=$(date -j -f "%Y-%m-%d" "$marca" +%s 2>/dev/null); then
-    :
-else
+epoch_de() { date -d "$1" +%s 2>/dev/null || date -j -f "%Y-%m-%d" "$1" +%s 2>/dev/null; }
+if ! fecha_epoch=$(epoch_de "$marca"); then
     echo "::error::La fecha "verificado" $marca no es una fecha válida (AAAA-MM-DD)."
     exit 1
 fi
@@ -49,7 +46,7 @@ if [ -n "$malos" ]; then
     exit 1
 fi
 
-hoy_epoch=$(date +%s)
+hoy_epoch=$(epoch_de "$(date -u +%Y-%m-%d)")      # 30-nov: la fecha la escribe un robot en UTC; con la hora local de Costa Rica se veía «en el futuro» desde las 18:00
 dias_pasados=$(( (hoy_epoch - fecha_epoch) / 86400 ))
 
 if [ "$dias_pasados" -lt 0 ]; then
