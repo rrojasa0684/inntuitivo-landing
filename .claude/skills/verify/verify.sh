@@ -15,6 +15,15 @@ for p in $(ls *.html panel/*.html 2>/dev/null | LC_ALL=C sort); do
   done
 done
 echo "  -> $n enlaces revisados"
+# 30-nov-2026 (Ricardo): toda página pública que no es la portada lleva «← Volver a inntuitivo.com». Fuera: la portada, panel/ (solo redirigen) y design/ (no se publica).
+echo "$ cada página pública que no es la portada tiene «← Volver a inntuitivo.com»"; m=0
+while IFS= read -r p; do
+  case "$p" in index.html|panel/*|design/*|node_modules/*) continue;; esac; m=$((m+1))
+  grep -qF '<a href="/">← Volver a inntuitivo.com</a>' "$p" || { echo "  FALTA: $p"; fallos=$((fallos+1)); }
+done < <(git ls-files -co --exclude-standard '*.html')
+echo "  -> $m páginas revisadas"; [ "$m" -gt 0 ] || fallos=$((fallos+1))
+# Revisión visual (no la hace este script): todo elemento visible nuevo reutiliza un patrón que ya existe en el sitio y pasa por capturas a 390 y 1280 revisadas por un subagente sin contexto (SKILL.md de verify).
+echo "RECUERDA: si hay algo visible nuevo, patrón existente + capturas a 390 y 1280 revisadas por un subagente sin contexto, antes de publicar."
 D=$(( $(date +%s) - T0 )); echo "VERIFY duración=$D s tope=180 s"
 [ "$D" -le 180 ] || fallos=$((fallos+1))
 [ "$fallos" -eq 0 ] && echo "VERIFY OK" || { echo "VERIFY FALLA ($fallos)"; exit 1; }
