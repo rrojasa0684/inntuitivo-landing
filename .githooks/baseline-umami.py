@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""4-nov-2026: el comentario «baseline» de index.html lo escribe el hook, con los números reales de Umami que deja ops/desplegar.sh del motor (out/umami-baseline.json).
-Uso: baseline-umami.py verificar | escribir [index.html]. Archivo ausente o de más de 24 h: sale con 1 y dice qué correr. Nunca se salta (nunca --no-verify)."""
+"""4-nov-2026: el comentario «baseline» de index.html lo escribe el hook, con los números reales de Umami del motor (out/umami-baseline.json; 30-nov: lo trae ops/umami-baseline-traer.sh de un cron diario).
+Uso: baseline-umami.py verificar | escribir [index.html]. Archivo ausente o de más de 24 h: lo pide al motor y, si sigue así, sale con 1 y dice qué correr. Nunca se salta (nunca --no-verify)."""
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import date, datetime, timezone
 
@@ -32,6 +33,16 @@ def leer():
     if dias > MAX_DIAS_FECHA:
         return None, "los números del baseline son del %s (hace %d días, máximo %d)" % (d["fecha"], dias, MAX_DIAS_FECHA)
     return d, None
+
+
+def refrescar():
+    """30-nov-2026: si el archivo falta o está viejo, lo trae del motor (lo deja allá un cron diario; antes lo hacía cada deploy). Con otro archivo por variable (las pruebas) no llama a nadie salvo que se le diga el guion."""
+    guion = os.environ.get("UMAMI_BASELINE_TRAER") or ("" if os.environ.get("UMAMI_BASELINE_ARCHIVO") else os.path.join(RAIZ, "..", "outreach-engine", "ops", "umami-baseline-traer.sh"))
+    if guion and os.path.isfile(guion) and leer()[1]:
+        try:
+            subprocess.run(["bash", guion], timeout=40, check=False)
+        except subprocess.TimeoutExpired:
+            pass
 
 
 def comentario(d):
@@ -75,9 +86,10 @@ def vigente_en(sha):
 
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else ""
+    refrescar()
     if modo == "vigente":
         sys.exit(0 if vigente_en(sys.argv[2]) else 1)
     err = leer()[1] if modo == "verificar" else escribir(sys.argv[2] if len(sys.argv) > 2 else "index.html") if modo == "escribir" else "uso: verificar | escribir [index.html]"
     if err:
-        sys.stderr.write("\n🔴 BASELINE DE UMAMI NO DISPONIBLE: %s.\n   Corre ops/desplegar.sh en el motor para refrescar el baseline y vuelve a intentar. No se salta.\n\n" % err)
+        sys.stderr.write("\n🔴 BASELINE DE UMAMI NO DISPONIBLE: %s.\n   No se pudo refrescar el baseline solo: corre «bash ops/umami-baseline-traer.sh» en el motor (la cifra la actualiza un cron a las 7:50 CR y se reintenta solo) y vuelve a intentar. No se salta.\n\n" % err)
         sys.exit(1)

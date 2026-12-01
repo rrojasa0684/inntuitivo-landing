@@ -55,4 +55,13 @@ git reset -q --hard origin/feat/x; echo '<p>cinco</p>' >> index.html; git add in
 echo '<p>seis</p>' >> index.html; git add index.html; git commit -q -m seis
 git push -q origin feat/x 2>/dev/null && ok "segundo push del dia pasa con el comentario vigente" || mal "segundo push del dia frenado"
 
+# 7. 30-nov: con el archivo viejo el hook lo pide al motor (aquí, un guion de mentira) y el commit pasa solo; si el guion no lo deja fresco, se frena igual
+echo '{"scroll_precio_dia": 9, "cta_activar_semana": 0, "fecha": "2026-01-01", "generado": "2026-01-01T00:00:00Z"}' > "$T/b.json"
+printf 'exit 1\n' > "$T/traer.sh"; export UMAMI_BASELINE_TRAER="$T/traer.sh"
+echo '<p>siete</p>' >> index.html; git add index.html
+if git commit -q -m siete 2>/dev/null; then mal "commit pasó cuando traer el baseline falló"; else ok "frenado si traer el baseline falla"; fi
+printf 'echo "{\\"scroll_precio_dia\\": 11, \\"cta_activar_semana\\": 0, \\"fecha\\": \\"%s\\", \\"generado\\": \\"%s\\"}" > "%s"\n' "$hoy" "$ahora" "$T/b.json" > "$T/traer.sh"
+if git commit -q -m siete 2>/dev/null && git show HEAD:index.html | grep -q "scroll_precio=11/"; then ok "el hook refresca solo el baseline y el commit pasa"; else mal "el hook no refrescó el baseline"; fi
+unset UMAMI_BASELINE_TRAER
+
 [ "$fallas" = "0" ] && echo "BASELINE_UMAMI_OK" || { echo "BASELINE_UMAMI_FALLA ($fallas)"; exit 1; }

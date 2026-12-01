@@ -70,6 +70,9 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
 .centro p{margin-top:16px;color:var(--tinta-suave);max-width:48ch;margin-left:auto;margin-right:auto}
 .pie{margin-top:26px;text-align:center;font-size:.82rem;color:var(--tinta-suave)}
 .oculto{display:none}
+/* sin palabras solas en la última línea */
+h1,.aviso,.irrev,.pie,.centro p{text-wrap:balance}
+p.sub,.quepasa li{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:0s}.btn{transition:none}}
 </style>
 </head>
@@ -118,7 +121,6 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
 
 <!-- CONFIRMAR -->
 <section id="confirmar" class="oculto">
-  <span class="eyebrow">Confirmar el borrado</span>
   <h1>Confirma <em>el borrado</em></h1>
   <p class="sub">Este es el último paso.</p>
   <div class="panel">
@@ -140,8 +142,8 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
 <section id="error" class="oculto centro" role="alert">
   <div class="ico">🔗</div>
   <h1 id="error_t">Enlace no válido</h1>
-  <p id="error_p">Este enlace no es válido. Puedes pedir uno nuevo.</p>
-  <a class="btn btn-sec" href="borrar.html">Pedir un enlace nuevo</a>
+  <p id="error_p"></p>
+  <a class="btn btn-sec" id="error_nuevo" href="borrar.html">Pedir un enlace nuevo</a>
 </section>
 
 </main>
@@ -158,7 +160,7 @@ const $=id=>document.getElementById(id);
 const token=new URLSearchParams(location.hash.slice(1)).get('t')||'';
 if(token) history.replaceState(null,'',location.pathname);      // el enlace de un solo uso no queda en el historial
 function ver(id){['pedir','revisar','confirmar','listo','error'].forEach(s=>$(s).classList.toggle('oculto',s!==id));}
-function error(titulo,texto){$('error_t').textContent=titulo;$('error_p').textContent=texto;ver('error');}
+function error(titulo,texto,seReintenta){$('error_t').textContent=titulo;$('error_p').textContent=texto;$('error_nuevo').classList.toggle('oculto',!!seReintenta);ver('error');}      // si se reintenta solo, no se ofrece pedir otro enlace
 function post(ruta,cuerpo){return fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});}
 const esDominio=v=>v.length>0&&v.indexOf('@')<0&&v.indexOf('.')>0;
 $('valor').addEventListener('input',()=>$('campo_correo').classList.toggle('oculto',!esDominio($('valor').value.trim())));
@@ -189,9 +191,9 @@ $('btnborrar').addEventListener('click',async()=>{
     if(!r.ok) throw 0;
     const d=await r.json();
     if(d.estado==='hecho'){$('resumen').textContent=d.borrado||'tus datos';ver('listo');}
-    else if(d.estado==='pendiente') error('Recibimos tu confirmación','No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.');
-    else if(d.estado==='vencido') error('Este enlace venció','El enlace de confirmación vence a las 48 horas. Pide uno nuevo.');
-    else error('Enlace no válido','Este enlace no es válido. Puedes pedir uno nuevo.');
+    else if(d.estado==='pendiente') error('Recibimos tu confirmación','No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.',true);
+    else if(d.estado==='vencido') error('Este enlace venció','El enlace de confirmación vence a las 48 horas.');
+    else error('Enlace no válido','');
   }catch(_){ b.disabled=false; b.textContent='Borrar mis datos'; error('No pudimos completar el borrado','Vuelve a abrir el enlace de tu correo; si sigue, escríbenos a info@inntuitivo.com.'); }
 });
 
