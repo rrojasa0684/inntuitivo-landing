@@ -19,7 +19,7 @@
 # Code empujando desde este Mac), no como garantía absoluta.
 #
 # 4-nov-2026: no hay salto. El comentario lo escribe el hook de pre-commit con los números de Umami (baseline-umami.py) y este hook exige además que el baseline
-# sea fresco (< 24 h); si no lo es, se corre ops/desplegar.sh en el motor. Nunca --no-verify.
+# sea fresco (< 24 h); si no lo es, baseline-umami.py lo trae solo del motor (30-nov). Nunca --no-verify.
 #
 # 17-sep-2026: mismo fix que el gemelo servidor (.github/workflows/
 # index-baseline-check.yml) -- la línea de `marca` encadenaba dos greps en
