@@ -22,6 +22,21 @@ while IFS= read -r p; do
   grep -qF '<a href="/">← Volver a inntuitivo.com</a>' "$p" || { echo "  FALTA: $p"; fallos=$((fallos+1)); }
 done < <(git ls-files -co --exclude-standard '*.html')
 echo "  -> $m páginas revisadas"; [ "$m" -gt 0 ] || fallos=$((fallos+1))
+# 30-nov-2026 (Ricardo): «Borrar mis datos» del pie abre en pestaña nueva. Solo mira dentro de <footer>; los enlaces del texto de las páginas no cuentan. Sin ningún enlace que revisar, falla.
+echo "$ «Borrar mis datos» del pie abre en pestaña nueva (target=\"_blank\" y rel con noopener)"
+if ! git ls-files -co --exclude-standard '*.html' | python3 -I -c '
+import re, sys
+n, mal = 0, []
+for p in sys.stdin.read().splitlines():
+    for pie in re.findall(r"<footer\b.*?</footer>", open(p, encoding="utf-8").read(), flags=re.S):
+        for a in re.findall(r"<a\b[^>]*href=\"/?borrar\.html\"[^>]*>", pie):
+            n += 1
+            rel = re.search(r"\brel=\"([^\"]*)\"", a)
+            if "target=\"_blank\"" not in a or not rel or "noopener" not in rel.group(1).split():
+                mal.append(f"  FALLA: {p}: {a}")
+print("\n".join(mal + [f"  -> {n} enlaces del pie revisados"]))
+sys.exit(1 if mal or not n else 0)
+'; then fallos=$((fallos+1)); fi
 # Revisión visual (no la hace este script): todo elemento visible nuevo reutiliza un patrón que ya existe en el sitio y pasa por capturas a 390 y 1280 revisadas por un subagente sin contexto (SKILL.md de verify).
 echo "RECUERDA: si hay algo visible nuevo, patrón existente + capturas a 390 y 1280 revisadas por un subagente sin contexto, antes de publicar."
 D=$(( $(date +%s) - T0 )); echo "VERIFY duración=$D s tope=180 s"
