@@ -77,5 +77,12 @@ jobs:
             exit 0
           fi
 
+          # 1-dic: segundo push del mismo día, el comentario del día ya estaba y no hay línea agregada (como en pre-push)
+          ultimo=$(git log -1 --format=%H "$before..HEAD" -- index.html)
+          if python3 .githooks/baseline-umami.py reciente "${ultimo:-HEAD}"; then
+            echo "index.html lleva la línea base reciente que escribió el hook. OK."
+            exit 0
+          fi
+
           echo "::error::index.html cambió (rango $before..${{ github.sha }}, puede ser varios commits) sin ninguna línea agregada con la palabra 'baseline'. El 17-ago, 14 commits de copy se pushearon juntos sin medir, y al día siguiente cta_activar cayó a cero -- esto existe para que no se repita. Agregá un comentario HTML con 'baseline' y el número REAL de hoy (scroll_precio/cta_activar de Umami) cerca del cambio, y pusheá un commit nuevo con esa marca."
           exit 1
