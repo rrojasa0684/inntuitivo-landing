@@ -143,7 +143,7 @@ p.sub,.quepasa li{text-wrap:pretty}
   <div class="ico">🔗</div>
   <h1 id="error_t">Enlace no válido</h1>
   <p id="error_p"></p>
-  <a class="btn btn-sec" href="borrar.html">Pedir un enlace nuevo</a>
+  <a class="btn btn-sec" id="error_nuevo" href="borrar.html">Pedir un enlace nuevo</a>
 </section>
 
 </main>
@@ -160,7 +160,7 @@ const $=id=>document.getElementById(id);
 const token=new URLSearchParams(location.hash.slice(1)).get('t')||'';
 if(token) history.replaceState(null,'',location.pathname);      // el enlace de un solo uso no queda en el historial
 function ver(id){['pedir','revisar','confirmar','listo','error'].forEach(s=>$(s).classList.toggle('oculto',s!==id));}
-function error(titulo,texto){$('error_t').textContent=titulo;$('error_p').textContent=texto;ver('error');}
+function error(titulo,texto,seReintenta){$('error_t').textContent=titulo;$('error_p').textContent=texto;$('error_nuevo').classList.toggle('oculto',!!seReintenta);ver('error');}      // si se reintenta solo, no se ofrece pedir otro enlace
 function post(ruta,cuerpo){return fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});}
 const esDominio=v=>v.length>0&&v.indexOf('@')<0&&v.indexOf('.')>0;
 $('valor').addEventListener('input',()=>$('campo_correo').classList.toggle('oculto',!esDominio($('valor').value.trim())));
@@ -191,7 +191,7 @@ $('btnborrar').addEventListener('click',async()=>{
     if(!r.ok) throw 0;
     const d=await r.json();
     if(d.estado==='hecho'){$('resumen').textContent=d.borrado||'tus datos';ver('listo');}
-    else if(d.estado==='pendiente') error('Recibimos tu confirmación','No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.');
+    else if(d.estado==='pendiente') error('Recibimos tu confirmación','No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.',true);
     else if(d.estado==='vencido') error('Este enlace venció','El enlace de confirmación vence a las 48 horas.');
     else error('Enlace no válido','');
   }catch(_){ b.disabled=false; b.textContent='Borrar mis datos'; error('No pudimos completar el borrado','Vuelve a abrir el enlace de tu correo; si sigue, escríbenos a info@inntuitivo.com.'); }
