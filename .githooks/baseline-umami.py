@@ -85,12 +85,12 @@ def vigente_en(sha):
 
 
 def reciente_en(sha):
-    """CI (1-dic): allá no está el archivo de Umami. Vale el comentario que el hook ya escribió en index.html si sus números son de a lo más MAX_DIAS_FECHA días antes del commit."""
+    """CI (1-dic): allá no está el archivo de Umami. Vale el comentario que el hook ya escribió en index.html si sus números son del día del commit o del anterior (más estricto que MAX_DIAS_FECHA: acá puede no haber corrido ningún hook)."""
     try:
         txt = subprocess.run(["git", "show", sha + ":index.html"], capture_output=True, text=True, check=True).stdout
         dia = datetime.fromtimestamp(int(subprocess.run(["git", "log", "-1", "--format=%ct", sha], capture_output=True, text=True, check=True).stdout), timezone.utc).date()
         fechas = re.findall(r"^\s*<!-- " + MARCA + r" (\d{4}-\d{2}-\d{2}): baseline scroll_precio=[0-9.]+/día, cta_activar=[0-9.]+/semana", txt, re.M)
-        return any(0 <= (dia - date.fromisoformat(f)).days <= MAX_DIAS_FECHA for f in fechas)
+        return any(0 <= (dia - date.fromisoformat(f)).days <= 1 for f in fechas)
     except Exception:
         return False
 

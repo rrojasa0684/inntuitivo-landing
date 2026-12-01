@@ -77,8 +77,8 @@ caso() {  # $1 = línea del comentario, $2 = esperado (pasa|falla), $3 = nombre
 }
 linea() { echo "<!-- baseline-auto $1: baseline scroll_precio=10.3/día, cta_activar=0/semana (Umami, últimos 14 días, sin pruebas). -->"; }
 caso "$(linea "$(hace 0)")" pasa "línea base de hoy"
-caso "$(linea "$(hace 2)")" pasa "línea base de hace 2 días"
-caso "$(linea "$(hace 3)")" falla "línea base de hace 3 días"
+caso "$(linea "$(hace 1)")" pasa "línea base de ayer"
+caso "$(linea "$(hace 2)")" falla "línea base de hace 2 días"
 caso "$(linea 2099-01-01)" falla "línea base con fecha futura"
 caso "<!-- sin marca -->" falla "sin comentario"
 caso "<!-- baseline-auto $(hace 0): pendiente -->" falla "comentario sin números"

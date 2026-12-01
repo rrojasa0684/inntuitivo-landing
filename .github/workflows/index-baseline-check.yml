@@ -78,7 +78,8 @@ jobs:
           fi
 
           # 1-dic: segundo push del mismo día, el comentario del día ya estaba y no hay línea agregada (como en pre-push)
-          if python3 .githooks/baseline-umami.py reciente HEAD; then
+          ultimo=$(git log -1 --format=%H "$before..HEAD" -- index.html)
+          if python3 .githooks/baseline-umami.py reciente "${ultimo:-HEAD}"; then
             echo "index.html lleva la línea base reciente que escribió el hook. OK."
             exit 0
           fi
