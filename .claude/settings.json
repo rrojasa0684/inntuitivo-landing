@@ -586,7 +586,17 @@
       "Bash(/*/ruby -e*)",
       "Bash(env ruby -e*)",
       "Bash(xargs ruby -e*)",
-      "Bash(xargs * ruby -e*)"
+      "Bash(xargs * ruby -e*)",
+      "Bash(ruby -n*)",
+      "Bash(ruby -p*)",
+      "Bash(ruby -l*)",
+      "Bash(ruby -a*)",
+      "Bash(/*/ruby -n*)",
+      "Bash(/*/ruby -p*)",
+      "Bash(env ruby -n*)",
+      "Bash(env ruby -p*)",
+      "Bash(xargs ruby -n*)",
+      "Bash(xargs ruby -p*)"
     ],
     "ask": [
       "Bash(rm -r*)",
