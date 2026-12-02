@@ -8,6 +8,10 @@ if git diff --cached --name-only | grep -qx 'index.html'; then
     python3 "$(dirname "$0")/baseline-umami.py" escribir index.html || exit 1
     git add index.html
 fi
+# 2-dic-2026 (i18n fase 2): si el commit toca una página, el generador o el catálogo, corre el chequeo «sin Spanglish» (sin red ni modelo; solo lee archivos). Un commit con Spanglish se frena.
+if [ -f "$(git rev-parse --show-toplevel)/ops/i18n/i18n.py" ] && git diff --cached --name-only | grep -q -E '^(en/)?[a-z0-9-]+\.html$|^ops/i18n/|^idioma\.js$|^geo-chips\.js$'; then   # (el repo de prueba de githook-pre-commit-check.sh no trae ops/i18n)
+    python3 "$(git rev-parse --show-toplevel)/ops/i18n/i18n.py" check >&2 || { echo "COMMIT FRENADO: el chequeo sin Spanglish falló (python3 ops/i18n/i18n.py build y check)." >&2; exit 1; }
+fi
 rama=$(git symbolic-ref --short -q HEAD || true)
 [ "$rama" = "main" ] || exit 0
 [ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0   # un merge con conflictos resuelto a mano no se bloquea
