@@ -3,7 +3,7 @@
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 T0=$(date +%s); fallos=0
-for c in breakpoints-check.sh cta-activacion-fuera-de-sitio-check.sh cta-color-por-accion-check.sh geo-paises-compartidos-check.sh precio-competencia-check.sh textos-actuales-check.sh pipefail-grep-check.sh demo-onboarding-check.sh readme-nombres-check.sh zonas-bloqueadas-check.sh zonas-bloqueadas-prueba.sh colores-marca-check.sh colores-marca-prueba.sh limpiar-playwright-cli-prueba.sh ops/avisar-lista-check.sh ops/workflows-check-prueba.sh ops/workflows-check.sh datos-plan-limite-publicar-prueba.sh baseline-umami-check.sh; do
+for c in breakpoints-check.sh cta-activacion-fuera-de-sitio-check.sh cta-color-por-accion-check.sh geo-paises-compartidos-check.sh precio-competencia-check.sh textos-actuales-check.sh pipefail-grep-check.sh demo-onboarding-check.sh readme-nombres-check.sh zonas-bloqueadas-check.sh zonas-bloqueadas-prueba.sh colores-marca-check.sh colores-marca-prueba.sh limpiar-playwright-cli-prueba.sh ops/avisar-lista-check.sh ops/workflows-check-prueba.sh ops/workflows-check.sh datos-plan-limite-publicar-prueba.sh baseline-umami-check.sh i18n-prueba.sh i18n-check.sh; do
   t=$(date +%s); echo "$ bash $c"; if bash "$c" >/tmp/verify.$$ 2>&1; then echo "  -> rc=0 ($(( $(date +%s) - t )) s)"; else echo "  -> FALLA ($(( $(date +%s) - t )) s)"; tail -n 5 /tmp/verify.$$ | sed 's/^/    /'; fallos=$((fallos+1)); fi
 done
 echo "$ python3 ops/version-cache.py --check"; if python3 ops/version-cache.py --check >/tmp/verify.$$ 2>&1; then echo "  -> rc=0"; else echo "  -> FALLA"; sed 's/^/    /' /tmp/verify.$$; fallos=$((fallos+1)); fi
@@ -18,8 +18,10 @@ echo "  -> $n enlaces revisados"
 # 30-nov-2026 (Ricardo): toda página pública que no es la portada lleva «← Volver a inntuitivo.com». Fuera: la portada, panel/ (solo redirigen) y design/ (no se publica).
 echo "$ cada página pública que no es la portada tiene «← Volver a inntuitivo.com»"; m=0
 while IFS= read -r p; do
-  case "$p" in index.html|panel/*|design/*|node_modules/*) continue;; esac; m=$((m+1))
-  grep -qF '<a href="/">← Volver a inntuitivo.com</a>' "$p" || { echo "  FALTA: $p"; fallos=$((fallos+1)); }
+  case "$p" in index.html|en/index.html|panel/*|design/*|node_modules/*) continue;; esac; m=$((m+1))
+  # 2-dic-2026 (landing bilingüe): las páginas de en/ llevan el mismo enlace en inglés, que apunta a la portada en inglés.
+  case "$p" in en/*) volver='<a href="/en/">← Back to inntuitivo.com</a>';; *) volver='<a href="/">← Volver a inntuitivo.com</a>';; esac
+  grep -qF "$volver" "$p" || { echo "  FALTA: $p"; fallos=$((fallos+1)); }
 done < <(git ls-files -co --exclude-standard '*.html')
 echo "  -> $m páginas revisadas"; [ "$m" -gt 0 ] || fallos=$((fallos+1))
 # 30-nov-2026 (Ricardo): «Borrar mis datos» del pie abre en pestaña nueva. Solo mira dentro de <footer>; los enlaces del texto de las páginas no cuentan. Sin ningún enlace que revisar, falla.

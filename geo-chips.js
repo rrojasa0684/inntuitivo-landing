@@ -16,6 +16,15 @@ window.GEO_PAISES = [
   'Uruguay', 'Venezuela',
 ];
 
+// Rótulos visibles (2-dic-2026, landing bilingüe): el VALOR que se manda sigue siendo el nombre en español (el motor filtra por ese texto); solo cambia lo que se lee.
+window.GEO_ROTULOS = {
+  'México': window.T('México'), 'Colombia': window.T('Colombia'), 'Argentina': window.T('Argentina'), 'Chile': window.T('Chile'), 'Perú': window.T('Perú'),
+  'España': window.T('España'), 'Bolivia': window.T('Bolivia'), 'Costa Rica': window.T('Costa Rica'), 'Ecuador': window.T('Ecuador'),
+  'El Salvador': window.T('El Salvador'), 'Guatemala': window.T('Guatemala'), 'Honduras': window.T('Honduras'), 'Nicaragua': window.T('Nicaragua'),
+  'Panamá': window.T('Panamá'), 'Paraguay': window.T('Paraguay'), 'Puerto Rico': window.T('Puerto Rico'),
+  'República Dominicana': window.T('República Dominicana'), 'Uruguay': window.T('Uruguay'), 'Venezuela': window.T('Venezuela'),
+};
+
 // Normaliza para comparar (minúsculas, sin acentos) -- mismo criterio que
 // app.prospecting.pipeline._norm_pais en outreach-engine, para que "Perú"/"peru"
 // matcheen igual en los dos lados.
@@ -33,10 +42,10 @@ window.geoChipsHTML = function (idTodas, sugerenciaCruda) {
   var opts = window.GEO_PAISES.map(function (pais) {
     var sugerido = nv && nv.indexOf(window.geoNorm(pais)) !== -1;
     return '<label class="geo-chip"><input type="checkbox" class="geo-chk" value="' + pais + '">' +
-      pais + (sugerido ? '<span class="geo-chip-sug">sugerido</span>' : '') + '</label>';
+      window.GEO_ROTULOS[pais] + (sugerido ? '<span class="geo-chip-sug">' + window.T('sugerido') + '</span>' : '') + '</label>';
   }).join('');
   return '<div class="geo-chips">' +
-    '<label class="geo-chip geo-chip-todas"><input type="checkbox" id="' + idTodas + '">Toda Latinoamérica</label>' +
+    '<label class="geo-chip geo-chip-todas"><input type="checkbox" id="' + idTodas + '">' + window.T('Toda Latinoamérica') + '</label>' +
     opts + '</div>';
 };
 

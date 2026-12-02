@@ -1,0 +1,21 @@
+name: i18n-check
+
+# 2-dic-2026: la landing bilingüe no sale con un texto sin su par, con Spanglish ni con en/ editado a mano (i18n-check.sh). Sin red ni modelo.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "idioma.*"
+      - "ops/i18n/**"
+      - "i18n-*.sh"
+      - "en/**"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash i18n-prueba.sh
+      - run: bash i18n-check.sh
