@@ -587,6 +587,8 @@
       "Bash(env ruby -e*)",
       "Bash(xargs ruby -e*)",
       "Bash(xargs * ruby -e*)",
+      "Bash(ruby -i*)",
+      "Bash(/*/ruby -i*)",
       "Bash(ruby -n*)",
       "Bash(ruby -p*)",
       "Bash(ruby -l*)",
