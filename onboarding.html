@@ -287,12 +287,14 @@ h1{text-wrap:balance}      /* sin palabras solas en la última línea */
 <script src="geo-chips.js?v=3d32db7f"></script>
 <script>
 const API='https://api.inntuitivo.com';
+const IDIOMA=document.documentElement.lang==='en'?'en':'es';   // la API contesta en este idioma (parámetro de la URL: el CORS solo admite Content-Type)
+function conIdioma(u){return u+(u.indexOf('?')<0?'?':'&')+'idioma='+IDIOMA;}
 // Un 429 (demasiados pedidos a la vez) no es un error del cliente: se avisa sin jerga y se reintenta solo respetando Retry-After (la API lo expone con CORS).
 // Después de varios intentos se entrega una respuesta con mensaje legible, nunca una excepción de red.
 function avisoEspera(on){var a=document.getElementById('aviso-espera');if(!a){if(!on)return;a=document.createElement('div');a.id='aviso-espera';a.setAttribute('role','status');a.setAttribute('aria-live','polite');a.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#1b1b1f;color:#fff;padding:10px 16px;border-radius:10px;z-index:50;max-width:90vw;text-align:center';a.textContent='';document.body.appendChild(a);}if(on){a.style.display='block';setTimeout(function(){a.textContent=T('Un momento, ya seguimos.');},60);}else{a.style.display='none';a.textContent='';}}
 async function pedir(url,op){
   for(let i=0;;i++){
-    const r=await fetch(url,op);
+    const r=await fetch(conIdioma(url),op);
     if(r.status!==429||r.headers.get('X-Limite')!=='nginx'){if(i>0)avisoEspera(false);return r;}   // solo el 429 de nginx se reintenta; el de la app trae su propio mensaje
     if(i>=7){avisoEspera(false);return new Response(JSON.stringify({ok:false,mensaje:T('Un momento, ya seguimos. Vuelve a intentarlo en unos segundos.')}),{status:429,headers:{'Content-Type':'application/json'}});}
     avisoEspera(true);

@@ -175,6 +175,8 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
 
 <script>
 const API='https://api.inntuitivo.com';
+const IDIOMA=document.documentElement.lang==='en'?'en':'es';   // la API contesta en este idioma (parámetro de la URL: el CORS solo admite Content-Type)
+function conIdioma(u){return u+(u.indexOf('?')<0?'?':'&')+'idioma='+IDIOMA;}
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const token=params.get('token')||'';
@@ -202,7 +204,7 @@ $('btnantiguo').addEventListener('click',async()=>{
   $('btnantiguo').disabled=true; $('btnantiguo').innerHTML=T('<span class="spin"></span> Enviando…');
   if(demo){ver('revisar');return;}
   try{
-    const r=await fetch(API+'/cancelar/solicitar-antiguo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo})});
+    const r=await fetch(conIdioma(API+'/cancelar/solicitar-antiguo'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo})});
     if(!r.ok) throw 0;
     $('revisar_p').innerHTML=T('Si el correo está registrado, le mandamos al dueño de la cuenta un enlace para confirmar la baja. Nada se cancela hasta que lo confirme.'); ver('revisar');
   }catch(_){ $('error_t').textContent=T('No pudimos procesarlo'); $('error_p').textContent=T('Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.'); ver('error'); }
@@ -214,7 +216,7 @@ $('btnbaja').addEventListener('click',async()=>{
   $('btnbaja').disabled=true; $('btnbaja').innerHTML=T('<span class="spin"></span> Enviando confirmación…');
   if(demo){ver('revisar');return;}
   try{
-    const r=await fetch(API+'/cancelar/solicitar?token='+encodeURIComponent(token),{method:'POST'});
+    const r=await fetch(conIdioma(API+'/cancelar/solicitar?token='+encodeURIComponent(token)),{method:'POST'});
     if(!r.ok) throw 0;
     ver('revisar');
   }catch(_){ $('error_t').textContent=T('No pudimos procesarlo'); $('error_p').textContent=T('Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.'); ver('error'); }
@@ -226,7 +228,7 @@ $('btnfin').addEventListener('click',async()=>{
   if(demo){ver('listo');return;}
   try{
     const motivo=($('motivo')&&$('motivo').value||'').trim();
-    const r=await fetch(API+'/cancelar/finalizar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,motivo})});
+    const r=await fetch(conIdioma(API+'/cancelar/finalizar'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,motivo})});
     const d=await r.json().catch(()=>({}));
     if(r.status===400){ errCaducado(); return; }   // token vencido/inválido
     if(r.status===502){ errFin(); return; }         // 502: fallo real del proveedor — el backend YA avisó a info@, "ya estamos al tanto" es cierto acá
@@ -254,7 +256,7 @@ $('btnfin').addEventListener('click',async()=>{
   if(finalizar){ver('finalizar');return;}
   // 1er paso (Token A, desde el pie de un correo): cargar datos y mostrar la confirmación.
   try{
-    const r=await fetch(API+'/cancelar/info?token='+encodeURIComponent(token));
+    const r=await fetch(conIdioma(API+'/cancelar/info?token='+encodeURIComponent(token)));
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.valido){ if(d && d.motivo==='antiguo'){ver('antiguo');return;} if(d && d.motivo==='ya_baja'){$('error_t').textContent=T('Ya está de baja');$('error_p').textContent=T('Tu agente ya se dio de baja. Si necesitas algo, escríbenos a info@inntuitivo.com.');} ver('error'); return; }
     mostrarConfirmar(d);

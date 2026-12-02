@@ -27,7 +27,7 @@ META_TEXTO = {"description", "og:title", "og:description", "og:image:alt", "twit
 JSONLD_NO = {"@type", "@context", "@id", "url", "image", "logo", "sameAs", "priceCurrency", "price", "availability", "email", "telephone"}
 TOKEN = re.compile(r'<!--.*?-->|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<![^>]*>'
                    r'|</?[a-zA-Z](?:"[^"]*"|\'[^\']*\'|[^>"\'])*>|[^<]+|<', re.S)
-JS_IGNORAR = {"Audiowide", "Century Gothic", "Jost", "English", "AWS", "OpenAI", "Claude", "Grok", "Mural", "Miro", "SCRUMstudy", "Catalitec", "Mercately",
+JS_IGNORAR = {"en", "es", "idioma", "Audiowide", "Century Gothic", "Jost", "English", "AWS", "OpenAI", "Claude", "Grok", "Mural", "Miro", "SCRUMstudy", "Catalitec", "Mercately",
               "POST", "GET", "Content-Type", "X-Limite", "Retry-After", "IntersectionObserver", "ResizeObserver", "DOMContentLoaded", "Error", "<angle>",
               "translateY(", "perspective(600px) rotateY(", "deg) rotateX(", "Microsoft for Startups Founders Hub", "Google for Startups", "Claude for Startups",
               "HubSpot for Startups", "Advice Legal", "Bridge for Billions", "Mercately Partners"}
@@ -40,6 +40,13 @@ EN_FUERTES = set("the and with your you are our from this that will have has not
 # ---------------------------------------------------------------- utilidades
 def norm(t):
     return re.sub(r"\s+", " ", t).strip()
+
+
+def rayas_en(t):
+    """Inglés: el inciso entre rayas pegadas (—x—, estilo español) pasa a paréntesis (conserva el sentido, también en lo legal) y la raya suelta queda con espacios (2-dic-2026, defecto de la fase 1)."""
+    t = re.sub(r"\s—(?=\S)([^—<>]+?)(?<=\S)—(?=[\s,.;:)])", lambda m: " (" + m.group(1) + ")", t)
+    t = re.sub(r"(?<![\d.,])(\d{1,3})\.(\d{3})(?![\d.])", r"\1,\2", t)   # miles: «$1.500» (español) -> «$1,500» (inglés)
+    return re.sub(r"(?<=\S)—(?=\S)", " — ", t)
 
 
 def clave(t):
@@ -201,7 +208,7 @@ class Ctx:
             if not e:
                 s.faltan.append(es)
                 return es
-            return e
+            return rayas_en(e)
         return es
 
 
@@ -327,7 +334,7 @@ def segmento(kids, cx):
     trail = re.search(r"\s*$", tpl).group(0)
     nucleo = tpl.strip()
     if not tiene_letras(nucleo):
-        return unir(tpl, tags, cierres, cx)
+        return unir(rayas_en(tpl) if cx.modo == "en" else tpl, tags, cierres, cx)   # cifras como «$450–$1.565»: el inglés lleva la coma de miles
     res = cx.texto(nucleo, "html")
     return lead + unir(res, tags, cierres, cx) + trail
 
@@ -352,6 +359,8 @@ def proc(n, cx, dentro_ok=True):
     for k in n.kids:
         if k.tipo == "txt" and tiene_letras(k.ab):
             out.append(segmento([k], cx))
+        elif k.tipo == "txt" and cx.modo == "en":
+            out.append(rayas_en(k.ab))   # cifras sin letras («$450–$1.565»): coma de miles en inglés
         else:
             out.append(proc(k, cx))
     return ab + "".join(out) + n.cierre
