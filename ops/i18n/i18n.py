@@ -635,7 +635,8 @@ def revisar(raiz=RAIZ, paginas=PAGINAS):
             errores.append(f"en/{p}: no coincide con lo que genera el catálogo (corre build; nunca se edita a mano)")
         for ruta in re.findall(r'<(?:script|img|source)\b[^>]*\bsrc="([^"]+)"|<link\b[^>]*\bhref="([^"]+)"', out):
             ruta = ruta[0] or ruta[1]
-            if not re.match(r"(https?:|data:|#|/)", ruta) and not (raiz / re.split(r"[?#]", ruta)[0]).exists():
+            arch = re.split(r"[?#]", ruta)[0]
+            if re.search(r"\.(js|css|png|jpe?g|svg|webp|gif|ico|json)$", arch) and not re.match(r"(https?:|data:|//)", ruta) and not (raiz / arch.lstrip("/")).exists():
                 errores.append(f"en/{p}: la ruta {ruta!r} no existe (rutas relativas rotas desde /en/)")
         if not faltan:
             if 'lang="en"' not in out.split("</head>")[0] or 'data-idioma="es"' not in out:
@@ -812,6 +813,19 @@ def main(argv):
     if argv[1] == "sitemap":
         cmd_sitemap()
         return 0
+    if argv[1] == "vivo":  # vivo <carpeta>: páginas publicadas bajadas como es-<página> y en-<página>; sin Spanglish, con lang, selector y hreflang
+        carpeta, perm, err = Path(argv[2]), cargar_permitidos(RAIZ), []
+        for f in sorted(carpeta.glob("*.html")):
+            lang, src = f.name[:2], f.read_text(encoding="utf-8")
+            if f'<html lang="{lang}"' not in src and f'<html  lang="{lang}"' not in src and not re.search(rf'<html[^>]*\blang="{lang}"', src):
+                err.append(f"{f.name}: lang incorrecto")
+            if src.count('data-idioma="') != 1:
+                err.append(f"{f.name}: falta el selector de idioma")
+            if 'hreflang="en"' not in src or 'hreflang="es"' not in src:
+                err.append(f"{f.name}: faltan los hreflang")
+            err += [f"{f.name}: {m}: {t[:70]!r}" for m, t in problemas_pagina(src, lang, perm)]
+        print("I18N_VIVO_OK" if not err else "I18N_VIVO_FALLA\n" + "\n".join("  - " + e for e in err[:100]))
+        return 1 if err else 0
     if argv[1] == "traducir":
         tope = float(argv[argv.index("--tope") + 1]) if "--tope" in argv else float(os.environ.get("I18N_TOPE_USD", "3"))
         return cmd_traducir(tope)

@@ -31,6 +31,8 @@ def sitio(pares=None, pagina=PAGINA):
     d = Path(tempfile.mkdtemp())
     (d / "ops/i18n").mkdir(parents=True)
     (d / "index.html").write_text(pagina % ZONAS, encoding="utf-8")
+    (d / "idioma.js").write_text("", encoding="utf-8")
+    (d / "logo.png").write_bytes(b"x")
     (d / "ops/i18n/permitidos.json").write_text(json.dumps({"nombres": ["Inntuitivo", "Apollo"], "frases": []}), encoding="utf-8")
     cat = {i18n.clave(es): {"es": es, "en": en, "tipo": "html"} for es, en in (PARES if pares is None else pares).items()}
     i18n.escribir_cat(cat, d)
@@ -120,6 +122,20 @@ class Pruebas(unittest.TestCase):
         # modelo que devuelve marcadores rotos: no se guarda nada y el resultado es falla
         self.assertEqual(i18n.cmd_traducir(0.5, self.d, falso, PAG), 1)
         self.assertEqual(i18n.leer_cat(self.d).get(i18n.clave("Hola mundo"), {}).get("en"), None)
+
+    def test_ruta_relativa_inexistente_desde_en_falla_y_marcadores_cruzados_no_pasan(self):
+        pagina = PAGINA.replace('<img src="logo.png"', '<script src="script-que-no-existe.js"></script><img src="logo.png"')
+        self.d = sitio(pagina=pagina)
+        i18n.cmd_build(self.d, PAG)
+        self.assertTrue(any("script-que-no-existe" in e for e in self.revisar(self.d)))
+        self.assertTrue(i18n.anidado_ok("{{0}}a{{1}}b{{/1}}{{/0}}"))
+        self.assertFalse(i18n.anidado_ok("{{0}}a{{1}}b{{/0}}{{/1}}"))
+
+    def test_vivo_detecta_spanglish_en_lo_publicado(self):
+        carpeta = Path(tempfile.mkdtemp())
+        self.d = carpeta
+        (carpeta / "en-index.html").write_text(PAGINA.replace('lang="es"', 'lang="en"') % ZONAS, encoding="utf-8")
+        self.assertEqual(i18n.main(["i18n", "vivo", str(carpeta)]), 1)
 
 
 if __name__ == "__main__":

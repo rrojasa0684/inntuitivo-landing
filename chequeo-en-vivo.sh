@@ -101,6 +101,19 @@ for prohibido in 'Cifras públicas de terceros' 'De dónde sale el decisor' 'dat
     grep -Fq -- "$prohibido" <<<"$sc" && fallas+=("la portada publicada trae «${prohibido}» (quitado el 25-nov)")
 done
 grep -Fq 'Ver las fuentes' <<<"$sc" || fallas+=("la portada publicada no trae «Ver las fuentes» en la sección 2")
+# 7 (2-dic-2026, landing bilingüe): lo publicado en los dos idiomas pasa el chequeo sin Spanglish (lang, selector, hreflang y textos del otro idioma) y /en/ responde 404 propio en una dirección que no existe
+vivo="$(mktemp -d)"
+for pg in index onboarding cancelar borrar privacidad terminos; do
+    if [ "$pg" = index ]; then ues="$BASE/"; uen="$BASE/en/"; else ues="$BASE/$pg.html"; uen="$BASE/en/$pg.html"; fi
+    pedir "$ues"; [ "$CODIGO" = "200" ] && printf '%s' "$CUERPO" > "$vivo/es-$pg.html"
+    pedir "$uen"; [ "$CODIGO" = "200" ] && printf '%s' "$CUERPO" > "$vivo/en-$pg.html" || fallas+=("$uen responde $CODIGO (se esperaba 200)")
+done
+if ! out="$(python3 -B ops/i18n/i18n.py vivo "$vivo" 2>&1)"; then
+    while IFS= read -r l; do case "$l" in "  - "*) fallas+=("idiomas: ${l#  - }") ;; esac; done <<<"$out"
+fi
+rm -rf "$vivo"
+c="$(codigo "$BASE/en/zz-no-existe.html")"
+[ "$c" = "404" ] || fallas+=("/en/zz-no-existe.html debería dar 404 y responde $c")
 if [ "${CHEQUEO_NAVEGADOR:-si}" != "no" ]; then
     AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     if [ -d "$AQUI/node_modules/playwright" ] && command -v node >/dev/null 2>&1; then
