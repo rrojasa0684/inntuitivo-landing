@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/borrar.html">
+<link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/borrar.html">
+<link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/borrar.html">
+<link rel="stylesheet" href="/idioma.css?v=a703d88f">
+<script src="/idioma.js?v=5a7ccce4"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Inntuitivo — Borrar mis datos</title>
@@ -83,6 +88,7 @@ p.sub,.quepasa li{text-wrap:pretty}
 <div class="wrap">
 <header class="top">
   <a class="marca" href="/"><img src="/logo-icono.png" alt="Logo de Inntuitivo"><span class="nombre">inntuitivo</span></a>
+  <a class="idioma-sel" data-idioma="en" href="/en/borrar.html" hreflang="en" lang="en" translate="no" aria-label="English" title="English">EN</a>
 </header>
 
 <main>
@@ -169,32 +175,32 @@ function avisar(texto,campo){$('aviso').textContent=texto;$('aviso').classList.r
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const valor=$('valor').value.trim(), correo=$('correo').value.trim();
-  if(!esDominio(valor)&&valor.indexOf('@')<1){avisar('Escribe un correo o un dominio, como empresa.com.','valor');return;}
+  if(!esDominio(valor)&&valor.indexOf('@')<1){avisar(T('Escribe un correo o un dominio, como empresa.com.'),'valor');return;}
   if(esDominio(valor)){
     $('campo_correo').classList.remove('oculto');
     const dom=valor.toLowerCase().replace(/^(https?:\/\/)?(www\.)?/,'').split('/')[0];
     const delCorreo=correo.toLowerCase().split('@')[1]||'';
-    if(delCorreo!==dom&&!delCorreo.endsWith('.'+dom)){avisar('Escribe un correo de ese dominio para confirmar.','correo');return;}
+    if(delCorreo!==dom&&!delCorreo.endsWith('.'+dom)){avisar(T('Escribe un correo de ese dominio para confirmar.'),'correo');return;}
   }
-  const b=$('btnpedir'); b.disabled=true; b.innerHTML='<span class="spin"></span> Enviando…';
+  const b=$('btnpedir'); b.disabled=true; b.innerHTML=T('<span class="spin"></span> Enviando…');
   try{
     const r=await post('/borrado/solicitar',{valor,correo:esDominio(valor)?correo:''});
     if(!r.ok) throw 0;
     ver('revisar');
-  }catch(_){ b.disabled=false; b.textContent='Enviarme el correo de confirmación'; avisar('No pudimos procesarlo. Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.','valor'); }
+  }catch(_){ b.disabled=false; b.textContent=T('Enviarme el correo de confirmación'); avisar(T('No pudimos procesarlo. Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.'),'valor'); }
 });
 
 $('btnborrar').addEventListener('click',async()=>{
-  const b=$('btnborrar'); b.disabled=true; b.innerHTML='<span class="spin"></span> Borrando…';
+  const b=$('btnborrar'); b.disabled=true; b.innerHTML=T('<span class="spin"></span> Borrando…');
   try{
     const r=await post('/borrado/confirmar',{token});
     if(!r.ok) throw 0;
     const d=await r.json();
-    if(d.estado==='hecho'){$('resumen').textContent=d.borrado||'tus datos';ver('listo');}
-    else if(d.estado==='pendiente') error('Recibimos tu confirmación','No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.',true);
-    else if(d.estado==='vencido') error('Este enlace venció','El enlace de confirmación vence a las 48 horas.');
-    else error('Enlace no válido','');
-  }catch(_){ b.disabled=false; b.textContent='Borrar mis datos'; error('No pudimos completar el borrado','Vuelve a abrir el enlace de tu correo; si sigue, escríbenos a info@inntuitivo.com.'); }
+    if(d.estado==='hecho'){$('resumen').textContent=d.borrado||T('tus datos');ver('listo');}
+    else if(d.estado==='pendiente') error(T('Recibimos tu confirmación'),T('No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.'),true);
+    else if(d.estado==='vencido') error(T('Este enlace venció'),T('El enlace de confirmación vence a las 48 horas.'));
+    else error(T('Enlace no válido'),'');
+  }catch(_){ b.disabled=false; b.textContent=T('Borrar mis datos'); error(T('No pudimos completar el borrado'),T('Vuelve a abrir el enlace de tu correo; si sigue, escríbenos a info@inntuitivo.com.')); }
 });
 
 ver(token?'confirmar':'pedir');

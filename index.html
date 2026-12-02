@@ -4,6 +4,11 @@
     <meta name="msvalidate.01" content="9D01A8E828642EEAEB9F08F780810C47" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/">
+<link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/">
+<link rel="stylesheet" href="/idioma.css?v=a703d88f">
+<script src="/idioma.js?v=5a7ccce4"></script>
 <title>Inntuitivo — Un agente de IA que consigue clientes por ti</title>
 <meta name="description" content="Un agente de IA que busca empresas en la web abierta —no en una base comprada—, las investiga y escribe correos en tu nombre. Arranca en cuanto conectas tu correo.">
 <meta property="og:title" content="Inntuitivo — Un agente de IA que consigue clientes por ti 🚀">
@@ -776,7 +781,7 @@ html{scroll-padding-top:calc(var(--nav-h,140px) + 8px)}
 </style>
 </head>
 <body>
-<!-- baseline-auto 2026-12-01: baseline scroll_precio=130.1/día, cta_activar=0/semana (Umami, últimos 14 días, sin pruebas). -->
+<!-- baseline-auto 2026-12-02: baseline scroll_precio=108.9/día, cta_activar=0/semana (Umami, últimos 14 días, sin pruebas). -->
 <div class="cosmos" aria-hidden="true"></div>
 <div class="nebulosa" aria-hidden="true"></div>
 <div class="nebulosa dos" aria-hidden="true"></div>
@@ -793,6 +798,7 @@ html{scroll-padding-top:calc(var(--nav-h,140px) + 8px)}
          cambio, ~1/semana desde el 18-ago (mismo dato que ya se seguía por el CTA del hero,
          pero ahora el nav también apunta ahí). -->
     <div class="nav-acciones">
+      <a class="idioma-sel" data-idioma="en" href="/en/" hreflang="en" lang="en" translate="no" aria-label="English" title="English">EN</a>
       <a class="nav-demo" href="#prueba" data-umami-event="ver_demo_hacia_seccion" data-umami-event-origen="barra" data-ver-demo data-ver-demo-origen="barra">Ver demo 💰</a>
       <a class="nav-cta" href="#activar">Activar mi agente 🤖</a>
     </div>
@@ -2099,14 +2105,14 @@ html{scroll-padding-top:calc(var(--nav-h,140px) + 8px)}
     var feed = document.querySelector('.feed');
     if (feed) {
       var eventos = [
-        ['15:22','9 prospectos nuevos detectados en tu nicho'],
-        ['15:48','Email personalizado enviado a Carlos, founder SaaS'],
-        ['16:05','Follow-up programado para el jueves'],
-        ['16:31','tag','→ Andrés (consultora) respondió: pide propuesta'],
-        ['16:32','Notificación enviada al instante ✓'],
-        ['17:10','Investigando 14 leads para mañana'],
-        ['17:44','tag','→ Laura (e-commerce) respondió: quiere más info'],
-        ['18:02','Reporte semanal en preparación']
+        ['15:22',T('9 prospectos nuevos detectados en tu nicho')],
+        ['15:48',T('Email personalizado enviado a Carlos, founder SaaS')],
+        ['16:05',T('Follow-up programado para el jueves')],
+        ['16:31','tag',T('→ Andrés (consultora) respondió: pide propuesta')],
+        ['16:32',T('Notificación enviada al instante ✓')],
+        ['17:10',T('Investigando 14 leads para mañana')],
+        ['17:44','tag',T('→ Laura (e-commerce) respondió: quiere más info')],
+        ['18:02',T('Reporte semanal en preparación')]
       ];
       var i = 0;
       setInterval(function(){
@@ -2208,9 +2214,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // 1-oct-2026: fecha y rango de licencias de la nota/tabla salen de precios-competencia.json (el HTML trae el mismo valor de respaldo).
   fetch('precios-competencia.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.verificado) return;
-    var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    var meses = [T('enero'),T('febrero'),T('marzo'),T('abril'),T('mayo'),T('junio'),T('julio'),T('agosto'),T('septiembre'),T('octubre'),T('noviembre'),T('diciembre')];
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.verificado);
-    if (m) document.querySelectorAll('[data-precio="fecha"]').forEach(function (e) { e.textContent = parseInt(m[3], 10) + ' de ' + meses[parseInt(m[2], 10) - 1] + ' de ' + m[1]; });
+    if (m) document.querySelectorAll('[data-precio="fecha"]').forEach(function (e) { e.textContent = TF('{d} de {mes} de {a}', { d: parseInt(m[3], 10), mes: meses[parseInt(m[2], 10) - 1], a: m[1] }); });
     var n = [];
     (d.competidores || []).forEach(function (c) { var x = parseFloat(String(c.entrada_mensual).replace('$', '')); if (x) n.push(x); });
     if (n.length) {
@@ -2221,7 +2227,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // #227: el día de ejemplo dice «Hasta N emails…» con el límite diario calculado del plan (lo publica el motor en datos-plan-limite.json). Sin JSON o con un valor no válido, queda el texto sin cifra: nunca un número fijo en el código.
   fetch('datos-plan-limite.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     var el = document.getElementById('dia-ejemplo-envios'), n = d && d.correos_por_dia;
-    if (el && typeof n === 'number' && Math.floor(n) === n && n >= 1 && n <= 1000) el.textContent = 'Hasta ' + n + ' emails personalizados enviados en tu nombre';
+    if (el && typeof n === 'number' && Math.floor(n) === n && n >= 1 && n <= 1000) el.textContent = TF('Hasta {n} emails personalizados enviados en tu nombre', { n: n });
   }).catch(function () {});
   document.querySelectorAll('a[href="#activar"]').forEach(function (a) {
     a.addEventListener('click', function () { track('cta_ver_precio'); });   // clic ver precio
@@ -2331,7 +2337,7 @@ if(location.hash==='#muestra'){var p=document.getElementById('prueba');if(p)p.sc
   var cols=[].slice.call(w.querySelectorAll('thead th:not(.cmp-th-lab):not(.cmp-inn)'));
   function pista(){ var lim=w.getBoundingClientRect().left+w.clientWidth+0.5, ocultas=cols.filter(function(c){ return c.getBoundingClientRect().right>lim; }).map(function(c){ return c.textContent.trim(); });
     caja.classList.toggle('cmp-scroll',ocultas.length>0); pi.hidden=!ocultas.length;
-    if(ocultas.length){ var t='Desliza para ver '+(ocultas.length>1?ocultas.slice(0,-1).join(', ')+' y '+ocultas[ocultas.length-1]:ocultas[0])+' →'; if(pi.textContent!==t) pi.textContent=t; } }
+    if(ocultas.length){ var t=TF('Desliza para ver {lista} →',{lista:ocultas.length>1?TF('{a} y {b}',{a:ocultas.slice(0,-1).join(', '),b:ocultas[ocultas.length-1]}):ocultas[0]}); if(pi.textContent!==t) pi.textContent=t; } }
   w.addEventListener('scroll',pista,{passive:true}); addEventListener('resize',pista); addEventListener('load',pista); pista(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pista);
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ document.body.classList.toggle('cmp-en-pantalla',es[0].isIntersecting); }).observe(w);
 })();

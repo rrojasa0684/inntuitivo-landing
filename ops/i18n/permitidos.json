@@ -1,0 +1,13 @@
+{
+  "nombres": ["Inntuitivo", "Houston", "PayPal", "Stripe", "Apollo", "Lusha", "Hunter", "Explee", "Clay", "Grok", "Microsoft 365", "Google", "Gmail",
+              "WhatsApp", "Mercately", "LinkedIn", "Bouncer", "Instagram", "Facebook", "YouTube", "Discord", "TikTok", "Umami", "Outlook", "Excel", "CSV",
+              "Inntuitivo Talks", "Century Gothic", "Ricardo Rojas", "San José", "Andrés", "El Salvador"],
+  "compartidas": ["info", "microsoft", "leads", "real", "ideal", "spam", "logo", "lead", "costa", "rica", "startups", "latam", "emails", "email", "carlos", "laura",
+                  "uptimerobot", "saas", "resend", "podcast", "plan", "outbound", "newsletter", "junior", "github", "general", "founders", "founder", "follow",
+                  "firecrawl", "demo", "commerce", "color", "artificial", "araya", "namecheap", "capital", "ceos", "fintechs", "onvo", "venture", "total", "normal",
+                  "cookie", "cookies", "onboarding", "robot", "irreversible", "contractual", "legal", "lssi", "baja", "anthropic", "partners", "internet", "https",
+                  "personal", "manager", "product", "prodhab", "accenture", "akamai", "boston", "chat", "global", "rocket", "scientific", "places", "ollama", "meta",
+                  "digitalocean"],
+  "frases": ["Microsoft for Startups Founders Hub", "Google for Startups", "Claude for Startups", "HubSpot for Startups", "Bridge for Billions",
+             "Mercately Partners", "Advice Legal"]
+}

@@ -1,18 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.inntuitivo.com/</loc>
-    <lastmod>2026-08-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.inntuitivo.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/"/>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.inntuitivo.com/privacidad.html</loc>
-    <lastmod>2026-08-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/privacidad.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.inntuitivo.com/en/privacidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/privacidad.html"/>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.inntuitivo.com/terminos.html</loc>
-    <lastmod>2026-08-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/terminos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/terminos.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.inntuitivo.com/en/terminos.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/terminos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/terminos.html"/>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>
