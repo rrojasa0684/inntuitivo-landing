@@ -267,6 +267,9 @@ def a_en(v, tag=""):
                 resto = v[len(re.match(r"https?://(www\.)?inntuitivo\.com", v).group(0)):]
                 base = re.split(r"[#?]", resto)[0]
                 return SITIO + url_en(p) + resto[len(base):]
+        if re.match(r"https?://api\.inntuitivo\.com(/|$)", v) and tag in ("a", ""):   # la API y el panel abren en inglés (idioma.js agrega lo mismo a los formularios)
+            antes, _, ancla = v.partition("#")
+            return antes + ("&" if "?" in antes else "?") + "idioma=en" + ("#" + ancla if ancla else "")
         return v
     if not v.startswith("/"):
         v = "/" + v

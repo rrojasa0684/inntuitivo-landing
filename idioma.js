@@ -17,6 +17,12 @@ if (typeof window !== 'undefined') {
   (function () {
     var ls = null, ruta = location.pathname;
     try { ls = window.localStorage; } catch (x) { ls = null; }
+    // Los formularios que envían a la API (prueba gratis, demo) llevan el idioma de la página: la API contesta y guarda la cuenta en ese idioma.
+    document.addEventListener('submit', function (ev) {
+      var f = ev.target;
+      if (document.documentElement.lang !== 'en' || !f || !f.action || f.action.indexOf('https://api.inntuitivo.com') !== 0 || f.querySelector('input[name="idioma"]')) return;
+      var h = document.createElement('input'); h.type = 'hidden'; h.name = 'idioma'; h.value = 'en'; f.appendChild(h);
+    }, true);
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest && ev.target.closest('a[data-idioma]');
       if (a && ls) { try { ls.setItem('idioma', a.getAttribute('data-idioma')); } catch (x) { /* sin memoria: la elección vale solo esta vez */ } }
