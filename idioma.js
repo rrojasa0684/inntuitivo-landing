@@ -37,7 +37,7 @@ if (typeof window !== 'undefined') {
         mismoSitio: host === location.host, lenguajes: navigator.languages || [navigator.language],
         zona: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone
       });
-      if (d === 'en') location.replace('/en/' + location.search + location.hash);
+      if (d === 'en') { window.__irAEn = true; location.replace('/en/' + location.search + location.hash); }      // 4-dic: la visita se cuenta en /en/, no también aquí (Umami contaba el inglés dos veces)
     }
     if (document.documentElement.hasAttribute('data-404') && ruta.indexOf('/en/') === 0 && ruta !== '/en/404.html') location.replace('/en/404.html');
   })();

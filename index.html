@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/">
 <link rel="stylesheet" href="/idioma.css?v=a703d88f">
-<script src="/idioma.js?v=52b2a14a"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
+<script src="/idioma.js?v=502f0222"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
 <title>Inntuitivo — Un agente de IA que consigue clientes por ti</title>
 <meta name="description" content="Un agente de IA que busca empresas en la web abierta —no en una base comprada—, las investiga y escribe correos en tu nombre. Arranca en cuanto conectas tu correo.">
 <meta property="og:title" content="Inntuitivo — Un agente de IA que consigue clientes por ti 🚀">
@@ -2197,10 +2197,14 @@ html{scroll-padding-top:calc(var(--nav-h,140px) + 8px)}
 <!-- Analytics (Umami, cookieless) -->
 <script defer src="https://analytics.inntuitivo.com/script.js"
         data-website-id="0fb992b8-c3ab-4f40-baeb-d715f962d5fd"
+        data-auto-track="false"
         data-domains="www.inntuitivo.com,inntuitivo.com"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   function track(n, d) { if (window.umami) umami.track(n, d); }
+  if (!window.__irAEn) track();      // la vista de página la manda la página misma: quien se redirige a /en/ no cuenta aquí (idioma.js), solo allá
+
+
 
   // Origen del tráfico via ?r=<código> (links cortos y humanos, sin UTMs largos)
   var codigos = { a:'agente', l:'linkedin', i:'instagram', f:'facebook', d:'discord', p:'podcast', w:'whatsapp' };
