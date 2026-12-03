@@ -1,4 +1,6 @@
 /* Idioma del sitio (2-dic-2026): T() para los textos de JavaScript, detección de la primera visita y memoria de la elección. */
+// Robots que nunca van a /en/ (incluye Google-InspectionTool de Search Console; «google-» a secas no se agrega: atraparía herramientas ajenas a robots).
+function esRobot(ua) { return /bot|crawl|spider|slurp|lighthouse|headless|preview|inspectiontool/i.test(String(ua || '')); }
 function elegirIdioma(e) {
   if (e.guardado === 'es' || e.guardado === 'en') return e.guardado;
   if (e.robot || e.mismoSitio) return 'es';
@@ -31,7 +33,7 @@ if (typeof window !== 'undefined') {
       var host = '';
       try { host = document.referrer ? new URL(document.referrer).host : ''; } catch (x) { host = ''; }
       var d = elegirIdioma({
-        guardado: ls && ls.getItem('idioma'), robot: navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent),
+        guardado: ls && ls.getItem('idioma'), robot: navigator.webdriver || esRobot(navigator.userAgent),
         mismoSitio: host === location.host, lenguajes: navigator.languages || [navigator.language],
         zona: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone
       });

@@ -16,4 +16,9 @@ caso('quien viene de otra página del sitio no rebota', { mismoSitio: true, leng
 caso('otro idioma con zona fuera de Latinoamérica: inglés', { lenguajes: ['de-DE'], zona: 'Europe/Berlin' }, 'en');
 caso('otro idioma con zona de Latinoamérica: español', { lenguajes: ['pt-BR'], zona: 'America/Sao_Paulo' }, 'es');
 caso('sin datos: español', { lenguajes: [], zona: '' }, 'es');
+const esRobot = new Function(readFileSync(new URL('../../idioma.js', import.meta.url), 'utf8') + '; return esRobot;')();
+for (const ua of ['Mozilla/5.0 (compatible; Google-InspectionTool/1.0)', 'Googlebot/2.1', 'Mozilla/5.0 HeadlessChrome/120 Safari/537.36', 'Lighthouse'])
+  assert.equal(esRobot(ua), true, 'robot: ' + ua);
+for (const ua of ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 Edg/120', '', undefined])
+  assert.equal(esRobot(ua), false, 'persona: ' + ua);
 console.log('IDIOMA_PRUEBA_OK');
