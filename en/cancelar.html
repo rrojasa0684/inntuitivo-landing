@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/cancelar.html">
 <link rel="stylesheet" href="/idioma.css?v=a703d88f">
 <script>window.I18N={"<span class=\"spin\"><\/span> Confirmando…": "<span class=\"spin\"><\/span> Confirming…", "<span class=\"spin\"><\/span> Enviando confirmación…": "<span class=\"spin\"><\/span> Sending confirmation…", "<span class=\"spin\"><\/span> Enviando…": "<span class=\"spin\"><\/span> Sending…", "El enlace de confirmación vence a la hora. Vuelve a pedir la baja desde el enlace que hay en los correos de tu agente y te enviamos uno nuevo.": "The confirmation link expires after one hour. Request the unsubscribe again from the link in your agent's emails and we'll send you a new one.", "Este enlace caducó": "This link has expired", "Hola {nombre}": "Hi {nombre}", "Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.": "Try again in a moment, or write to us at info@inntuitivo.com.", "No pudimos completar la baja": "We couldn't complete your unsubscribe", "No pudimos confirmar la cancelación con el proveedor de pago. Ya estamos al tanto y lo estamos revisando. Si prefieres, escríbenos a info@inntuitivo.com.": "We couldn't confirm the cancellation with the payment provider. We're already aware of it and looking into it. If you prefer, write to us at info@inntuitivo.com.", "No pudimos confirmar tu baja": "We couldn't confirm your unsubscribe", "No pudimos procesarlo": "We couldn't process it", "Si el correo está registrado, le mandamos al dueño de la cuenta un enlace para confirmar la baja. Nada se cancela hasta que lo confirme.": "If the email is registered, we'll send the account owner a link to confirm the cancellation. Nothing is canceled until they confirm.", "Tu agente ya se dio de baja. Si necesitas algo, escríbenos a info@inntuitivo.com.": "Your agent has already been deactivated. If you need anything, write to us at info@inntuitivo.com.", "Vuelve a abrir el enlace de tu correo para intentarlo de nuevo; si sigue, escríbenos a info@inntuitivo.com y lo resolvemos.": "Open the link in your email again to try once more; if it still doesn't work, write to us at info@inntuitivo.com and we'll sort it out.", "Ya está de baja": "Already unsubscribed", "tu buzón": "your inbox", "tu correo": "your email"};</script>
-<script src="/idioma.js?v=5a7ccce4"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
+<script src="/idioma.js?v=e5b33371"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
 <meta name="robots" content="noindex,nofollow">
 <title>Inntuitivo — Deactivate your agent</title>
 <link rel="icon" href="/favicon.ico">
@@ -175,6 +175,8 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
 
 <script>
 const API='https://api.inntuitivo.com';
+const IDIOMA=document.documentElement.lang==='en'?'en':'es';   // la API contesta en este idioma (parámetro de la URL: el CORS solo admite Content-Type)
+function conIdioma(u){return u+(u.indexOf('?')<0?'?':'&')+'idioma='+IDIOMA;}
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const token=params.get('token')||'';
@@ -202,7 +204,7 @@ $('btnantiguo').addEventListener('click',async()=>{
   $('btnantiguo').disabled=true; $('btnantiguo').innerHTML=T('<span class="spin"></span> Enviando…');
   if(demo){ver('revisar');return;}
   try{
-    const r=await fetch(API+'/cancelar/solicitar-antiguo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo})});
+    const r=await fetch(conIdioma(API+'/cancelar/solicitar-antiguo'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo})});
     if(!r.ok) throw 0;
     $('revisar_p').innerHTML=T('Si el correo está registrado, le mandamos al dueño de la cuenta un enlace para confirmar la baja. Nada se cancela hasta que lo confirme.'); ver('revisar');
   }catch(_){ $('error_t').textContent=T('No pudimos procesarlo'); $('error_p').textContent=T('Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.'); ver('error'); }
@@ -214,7 +216,7 @@ $('btnbaja').addEventListener('click',async()=>{
   $('btnbaja').disabled=true; $('btnbaja').innerHTML=T('<span class="spin"></span> Enviando confirmación…');
   if(demo){ver('revisar');return;}
   try{
-    const r=await fetch(API+'/cancelar/solicitar?token='+encodeURIComponent(token),{method:'POST'});
+    const r=await fetch(conIdioma(API+'/cancelar/solicitar?token='+encodeURIComponent(token)),{method:'POST'});
     if(!r.ok) throw 0;
     ver('revisar');
   }catch(_){ $('error_t').textContent=T('No pudimos procesarlo'); $('error_p').textContent=T('Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.'); ver('error'); }
@@ -226,7 +228,7 @@ $('btnfin').addEventListener('click',async()=>{
   if(demo){ver('listo');return;}
   try{
     const motivo=($('motivo')&&$('motivo').value||'').trim();
-    const r=await fetch(API+'/cancelar/finalizar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,motivo})});
+    const r=await fetch(conIdioma(API+'/cancelar/finalizar'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,motivo})});
     const d=await r.json().catch(()=>({}));
     if(r.status===400){ errCaducado(); return; }   // token vencido/inválido
     if(r.status===502){ errFin(); return; }         // 502: fallo real del proveedor — el backend YA avisó a info@, "ya estamos al tanto" es cierto acá
@@ -254,7 +256,7 @@ $('btnfin').addEventListener('click',async()=>{
   if(finalizar){ver('finalizar');return;}
   // 1er paso (Token A, desde el pie de un correo): cargar datos y mostrar la confirmación.
   try{
-    const r=await fetch(API+'/cancelar/info?token='+encodeURIComponent(token));
+    const r=await fetch(conIdioma(API+'/cancelar/info?token='+encodeURIComponent(token)));
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.valido){ if(d && d.motivo==='antiguo'){ver('antiguo');return;} if(d && d.motivo==='ya_baja'){$('error_t').textContent=T('Ya está de baja');$('error_p').textContent=T('Tu agente ya se dio de baja. Si necesitas algo, escríbenos a info@inntuitivo.com.');} ver('error'); return; }
     mostrarConfirmar(d);

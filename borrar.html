@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/borrar.html">
 <link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/borrar.html">
 <link rel="stylesheet" href="/idioma.css?v=a703d88f">
-<script src="/idioma.js?v=5a7ccce4"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
+<script src="/idioma.js?v=e5b33371"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Inntuitivo — Borrar mis datos</title>
@@ -162,12 +162,14 @@ p.sub,.quepasa li{text-wrap:pretty}
 
 <script>
 const API='https://api.inntuitivo.com';
+const IDIOMA=document.documentElement.lang==='en'?'en':'es';   // la API contesta en este idioma (parámetro de la URL: el CORS solo admite Content-Type)
+function conIdioma(u){return u+(u.indexOf('?')<0?'?':'&')+'idioma='+IDIOMA;}
 const $=id=>document.getElementById(id);
 const token=new URLSearchParams(location.hash.slice(1)).get('t')||'';
 if(token) history.replaceState(null,'',location.pathname);      // el enlace de un solo uso no queda en el historial
 function ver(id){['pedir','revisar','confirmar','listo','error'].forEach(s=>$(s).classList.toggle('oculto',s!==id));}
 function error(titulo,texto,seReintenta){$('error_t').textContent=titulo;$('error_p').textContent=texto;$('error_nuevo').classList.toggle('oculto',!!seReintenta);ver('error');}      // si se reintenta solo, no se ofrece pedir otro enlace
-function post(ruta,cuerpo){return fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});}
+function post(ruta,cuerpo){return fetch(conIdioma(API+ruta),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});}
 const esDominio=v=>v.length>0&&v.indexOf('@')<0&&v.indexOf('.')>0;
 $('valor').addEventListener('input',()=>$('campo_correo').classList.toggle('oculto',!esDominio($('valor').value.trim())));
 function avisar(texto,campo){$('aviso').textContent=texto;$('aviso').classList.remove('oculto');$(campo).focus();}

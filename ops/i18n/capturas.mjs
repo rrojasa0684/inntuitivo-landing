@@ -30,6 +30,11 @@ for (const lang of ['es', 'en']) {
       const ruta = (lang === 'en' ? '/en/' : '/') + p;
       await page.goto(`http://127.0.0.1:${puerto}${ruta}`, { waitUntil: 'load' });
       await page.waitForTimeout(600);
+      // las secciones que aparecen al desplazarse (IntersectionObserver) salían en blanco: se recorre la página entera antes de capturar
+      const alto = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < alto; y += 500) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(120); }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(400);
       const nombre = `${lang}-${p ? p.replace('.html', '') : 'portada'}-${ancho}.png`;
       // en tramos de 1600 px de alto: una imagen de 20 000 px no se puede revisar
       const total = await page.evaluate(() => document.documentElement.scrollHeight);

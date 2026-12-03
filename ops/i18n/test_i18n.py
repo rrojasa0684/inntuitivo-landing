@@ -138,5 +138,15 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(i18n.main(["i18n", "vivo", str(carpeta)]), 1)
 
 
+class RayasEn(unittest.TestCase):
+    def test_inciso_a_parentesis_y_raya_suelta_con_espacios(self):
+        self.assertEqual(i18n.rayas_en("Large corporations —banks, chains— that don't publish."), "Large corporations (banks, chains) that don't publish.")
+        self.assertEqual(i18n.rayas_en("Terms of Service — Inntuitivo"), "Terms of Service — Inntuitivo")
+        self.assertEqual(i18n.rayas_en("One price—for the whole team"), "One price — for the whole team")
+        self.assertEqual(i18n.rayas_en("A — b — c"), "A — b — c")
+        self.assertEqual(i18n.rayas_en("Between $400 and $1.500 a month, 1.565 firms"), "Between $400 and $1,500 a month, 1,565 firms")
+        self.assertEqual(i18n.rayas_en("Version 1.5 and 12.345.678"), "Version 1.5 and 12.345.678")
+
+
 if __name__ == "__main__":
     unittest.main()

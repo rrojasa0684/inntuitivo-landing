@@ -3918,7 +3918,7 @@
   },
   "d3c2dd90b77c": {
    "es": "tusitio.com",
-   "en": "tusitio.com",
+   "en": "yoursite.com",
    "tipo": "attr"
   },
   "d3ec87fa20fa": {
@@ -4478,7 +4478,7 @@
   },
   "f15c107d94c5": {
    "es": "el correo con el que te suscribiste o pediste tu prueba",
-   "en": "the email you subscribed with or requested your trial with",
+   "en": "the email you signed up with",
    "tipo": "attr"
   },
   "f18bb700672b": {

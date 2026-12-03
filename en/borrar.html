@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/borrar.html">
 <link rel="stylesheet" href="/idioma.css?v=a703d88f">
 <script>window.I18N={"<span class=\"spin\"><\/span> Borrando…": "<span class=\"spin\"><\/span> Deleting…", "<span class=\"spin\"><\/span> Enviando…": "<span class=\"spin\"><\/span> Sending…", "Borrar mis datos": "Delete my data", "El enlace de confirmación vence a las 48 horas.": "The confirmation link expires after 48 hours.", "Enlace no válido": "Invalid link", "Enviarme el correo de confirmación": "Send me the confirmation email", "Escribe un correo de ese dominio para confirmar.": "Send an email from that domain to confirm.", "Escribe un correo o un dominio, como empresa.com.": "Enter an email or a domain, like company.com.", "Este enlace venció": "This link has expired", "Hola {nombre}": "Hi {nombre}", "No pudimos completar el borrado": "We couldn't complete the deletion", "No pudimos procesarlo. Intenta de nuevo en un momento, o escríbenos a info@inntuitivo.com.": "We couldn't process it. Try again in a moment, or write to us at info@inntuitivo.com.", "No pudimos terminar el borrado ahora. Se reintenta solo y te llega un correo cuando esté hecho.": "We couldn't finish the deletion right now. It will retry automatically, and you'll get an email once it's done.", "Recibimos tu confirmación": "We received your confirmation", "Vuelve a abrir el enlace de tu correo; si sigue, escríbenos a info@inntuitivo.com.": "Open the link in your email again; if the problem persists, write to us at info@inntuitivo.com.", "tus datos": "your data"};</script>
-<script src="/idioma.js?v=5a7ccce4"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
+<script src="/idioma.js?v=e5b33371"></script><script>window.T=window.T||function(s){return s};window.TF=window.TF||function(s,v){for(var k in v)s=s.split('{'+k+'}').join(v[k]);return s};</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Inntuitivo — Delete my data</title>
@@ -162,12 +162,14 @@ p.sub,.quepasa li{text-wrap:pretty}
 
 <script>
 const API='https://api.inntuitivo.com';
+const IDIOMA=document.documentElement.lang==='en'?'en':'es';   // la API contesta en este idioma (parámetro de la URL: el CORS solo admite Content-Type)
+function conIdioma(u){return u+(u.indexOf('?')<0?'?':'&')+'idioma='+IDIOMA;}
 const $=id=>document.getElementById(id);
 const token=new URLSearchParams(location.hash.slice(1)).get('t')||'';
 if(token) history.replaceState(null,'',location.pathname);      // el enlace de un solo uso no queda en el historial
 function ver(id){['pedir','revisar','confirmar','listo','error'].forEach(s=>$(s).classList.toggle('oculto',s!==id));}
 function error(titulo,texto,seReintenta){$('error_t').textContent=titulo;$('error_p').textContent=texto;$('error_nuevo').classList.toggle('oculto',!!seReintenta);ver('error');}      // si se reintenta solo, no se ofrece pedir otro enlace
-function post(ruta,cuerpo){return fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});}
+function post(ruta,cuerpo){return fetch(conIdioma(API+ruta),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});}
 const esDominio=v=>v.length>0&&v.indexOf('@')<0&&v.indexOf('.')>0;
 $('valor').addEventListener('input',()=>$('campo_correo').classList.toggle('oculto',!esDominio($('valor').value.trim())));
 function avisar(texto,campo){$('aviso').textContent=texto;$('aviso').classList.remove('oculto');$(campo).focus();}
