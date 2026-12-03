@@ -21,4 +21,9 @@ for (const ua of ['Mozilla/5.0 (compatible; Google-InspectionTool/1.0)', 'Google
   assert.equal(esRobot(ua), true, 'robot: ' + ua);
 for (const ua of ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 Edg/120', '', undefined])
   assert.equal(esRobot(ua), false, 'persona: ' + ua);
+// Umami contaba las visitas en inglés dos veces (la portada en español y luego /en/): la portada no manda la vista sola y quien se redirige a /en/ no la manda.
+const portada = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+assert.match(portada, /analytics\.inntuitivo\.com\/script\.js"[^>]*data-auto-track="false"/s, 'la portada manda la vista de página ella misma');
+assert.match(portada, /if \(!window\.__irAEn\) track\(\);/, 'la portada no cuenta si se redirige a /en/');
+assert.match(readFileSync(new URL('../../idioma.js', import.meta.url), 'utf8'), /window\.__irAEn = true; location\.replace\('\/en\/'/, 'idioma.js marca la redirección antes de salir');
 console.log('IDIOMA_PRUEBA_OK');
