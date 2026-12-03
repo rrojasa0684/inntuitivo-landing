@@ -27,6 +27,18 @@ try {
     if (r.desborda) fallas.push(`${motor}@${w}: la página desborda horizontalmente`);
     await ctx.close();
   }
+  // --- 3-dic-2026 (i18n fase 3): el límite diario que publica el motor sale en el idioma de cada página (/ en español, /en/ en inglés) ---
+  if (motor === 'chromium') for (const [ruta, rx, idioma] of [['/', /^Hasta \d+ emails personalizados enviados en tu nombre$/, 'español'], ['/en/', /^Up to \d+ personalized emails sent on your behalf$/, 'inglés']]) {
+    const ctx = await browser.newContext(opts(1280, 900)); await ctx.route('https://analytics.inntuitivo.com/**', (r) => r.abort());
+    const page = await ctx.newPage();
+    try {
+      await page.goto(base + ruta + '?nc=' + Date.now(), { waitUntil: 'networkidle' }); await page.waitForTimeout(800);
+      const r = await page.evaluate(async () => { const d = await fetch('/datos-plan-limite.json', { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null), n = d && d.correos_por_dia;
+        return { valido: typeof n === 'number' && Math.floor(n) === n && n >= 1 && n <= 1000, texto: ((document.getElementById('dia-ejemplo-envios') || {}).textContent || '').trim() }; });
+      if (r.valido && !rx.test(r.texto)) fallas.push(`${ruta}: el límite diario del plan no sale en ${idioma} («${r.texto.slice(0, 80)}»)`);
+    } catch (err) { fallas.push(`${ruta}: el chequeo del límite diario no pudo medir (${String(err.message).split('\n')[0].slice(0, 120)})`); }
+    await ctx.close();
+  }
   // --- comparativo en móvil y escritorio (25-nov) ---
   for (let [w, h] of [[360, 780], [390, 844], [414, 896], [1280, 800]]) {
     const ctx = await browser.newContext(opts(w, h)); await ctx.route('https://analytics.inntuitivo.com/**', (r) => r.abort());
