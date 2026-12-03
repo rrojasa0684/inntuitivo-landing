@@ -2798,7 +2798,7 @@
   },
   "95f40e0c387f": {
    "es": "No decide el rubro, sino que tus clientes {{0}}publiquen un correo alcanzable en su web{{/0}} —pymes, startups, despachos contables, bufetes, consultoras, clínicas, estudios de arquitectura—. No aplica con personas ni grandes corporaciones, que no publican contacto.",
-   "en": "What matters isn't the industry, but that your customers {{0}}publish a reachable email on their website{{/0}} —small and mid-sized businesses, startups, accounting firms, law firms, consultancies, clinics, architecture studios—. It doesn't apply to individuals or large corporations, which don't publish contact details.",
+   "en": "It's not the industry, it's that your customers {{0}}publish a reachable email on their site{{/0}} —small businesses, startups, accounting and law firms, consultancies, clinics, architecture studios—. Not for individuals or large corporations, which publish no contact.",
    "tipo": "html"
   },
   "96038d32e8ce": {
