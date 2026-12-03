@@ -827,6 +827,9 @@ def main(argv):
         return 0
     if argv[1] == "vivo":  # vivo <carpeta>: páginas publicadas bajadas como es-<página> y en-<página>; sin Spanglish, con lang, selector y hreflang
         carpeta, perm, err = Path(argv[2]), cargar_permitidos(RAIZ), []
+        n_paginas = len(list(carpeta.glob("*.html")))
+        if n_paginas < 2:   # una carpeta vacía o con una sola página no prueba nada
+            err.append(f"la carpeta trae {n_paginas} página(s) bajadas; se esperaban las de los dos idiomas")
         for f in sorted(carpeta.glob("*.html")):
             lang, src = f.name[:2], f.read_text(encoding="utf-8")
             if f'<html lang="{lang}"' not in src and f'<html  lang="{lang}"' not in src and not re.search(rf'<html[^>]*\blang="{lang}"', src):

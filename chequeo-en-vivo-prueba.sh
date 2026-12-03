@@ -5,6 +5,7 @@ AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMP="$(mktemp -d)"; PID=""
 trap '[ -n "$PID" ] && kill "$PID" 2>/dev/null || true; rm -rf "$TMP"' EXIT
 PUERTO=0
+export CHEQUEO_IDIOMAS=no   # el sitio de juguete no tiene las páginas /en/ ni terminos.html; el chequeo de idiomas corre contra el sitio real (y sus pruebas, en ops/i18n/test_i18n.py)
 export CHEQUEO_NAVEGADOR=no   # el sitio de juguete no es la portada real; el navegador se prueba aparte, más abajo
 sitio() {   # sitio <carpeta>: sano por defecto (el sitemap se arma en servir(), cuando ya se sabe el puerto)
     mkdir -p "$1"

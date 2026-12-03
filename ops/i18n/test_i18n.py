@@ -137,6 +137,22 @@ class Pruebas(unittest.TestCase):
         (carpeta / "en-index.html").write_text(PAGINA.replace('lang="es"', 'lang="en"') % ZONAS, encoding="utf-8")
         self.assertEqual(i18n.main(["i18n", "vivo", str(carpeta)]), 1)
 
+    def test_el_chequeo_en_vivo_anota_la_falla_de_una_pagina_en_espanol(self):
+        src = (Path(__file__).resolve().parents[2] / "chequeo-en-vivo.sh").read_text(encoding="utf-8")
+        self.assertIn('fallas+=("$ues responde $CODIGO (se esperaba 200)")', src)
+
+    def test_vivo_falla_con_una_carpeta_vacia_o_de_una_sola_pagina(self):
+        import contextlib, io
+        carpeta = Path(tempfile.mkdtemp())
+        self.d = carpeta
+        for _ in range(2):
+            salida = io.StringIO()
+            with contextlib.redirect_stdout(salida):
+                self.assertEqual(i18n.main(["i18n", "vivo", str(carpeta)]), 1)
+            self.assertIn("I18N_VIVO_FALLA", salida.getvalue())
+            self.assertNotIn("I18N_VIVO_OK", salida.getvalue())
+            (carpeta / "en-index.html").write_text(PAGINA.replace('lang="es"', 'lang="en"') % ZONAS, encoding="utf-8")
+
 
 class RayasEn(unittest.TestCase):
     def test_inciso_a_parentesis_y_raya_suelta_con_espacios(self):
