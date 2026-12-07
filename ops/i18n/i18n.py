@@ -612,6 +612,31 @@ def problemas_pagina(src, lang, perm, cat=None):
     return mal
 
 
+def sin_indexar(src):
+    return bool(re.search(r'<meta[^>]*name="robots"[^>]*noindex', src, re.I))
+
+
+def canonica_mal(src, url):
+    """6-dic (Search Console): una sola canónica y es la propia."""
+    hallada = re.findall(r'<link[^>]*rel="canonical"[^>]*href="([^"]*)"', src)
+    return None if hallada == [SITIO + url] else f"la canónica debe ser solo {SITIO + url} y es {hallada or 'ninguna'}"
+
+
+def revisar_sitemap(raiz=RAIZ):
+    """Cada URL del sitemap existe en el repo (si no, 404) y se deja indexar. Sin ninguna URL revisada, falla."""
+    ruta = Path(raiz) / "sitemap.xml"
+    locs = re.findall(r"<loc>([^<]*)</loc>", ruta.read_text(encoding="utf-8")) if ruta.exists() else []
+    errores = [] if locs else ["sitemap.xml: no trae ninguna dirección"]
+    for loc in locs:
+        u = loc[len(SITIO):] if loc.startswith(SITIO + "/") else None
+        arch = Path(raiz) / (u.lstrip("/") + ("index.html" if u.endswith("/") else "")) if u else None
+        if not arch or not arch.is_file():
+            errores.append(f"sitemap.xml: {loc} no es una página de este sitio (daría 404)")
+        elif sin_indexar(arch.read_text(encoding="utf-8")):
+            errores.append(f"sitemap.xml: {loc} tiene noindex")
+    return errores
+
+
 def revisar(raiz=RAIZ, paginas=PAGINAS):
     raiz = Path(raiz)
     errores = []
@@ -630,8 +655,10 @@ def revisar(raiz=RAIZ, paginas=PAGINAS):
             alt = f'rel="alternate" hreflang="{lang}" href="{SITIO}{url_es(p) if lang == "es" else url_en(p)}"'
             if alt not in src:
                 errores.append(f"{p}: falta hreflang {lang}")
-        if 'hreflang="x-default"' not in src:
+        if f'hreflang="x-default" href="{SITIO}{url_es(p)}"' not in src:
             errores.append(f"{p}: falta hreflang x-default")
+        if mal := canonica_mal(src, url_es(p)):
+            errores.append(f"{p}: {mal}")
         if not re.search(r'src="/idioma\.js(\?v=\w+)?"', src):
             errores.append(f"{p}: falta /idioma.js")
         for tipo, t in problemas_pagina(src, "es", perm):
@@ -655,6 +682,10 @@ def revisar(raiz=RAIZ, paginas=PAGINAS):
                 errores.append(f"en/{p}: falta lang=\"en\" o el selector de español")
             for tipo, t in problemas_pagina(out, "en", perm):
                 errores.append(f"en/{p}: {tipo}: {t[:80]!r}")
+            if mal := canonica_mal(out, url_en(p)):
+                errores.append(f"en/{p}: {mal}")
+    if paginas == PAGINAS:   # el sitio entero (las pruebas con un sitio parcial llaman a revisar_sitemap aparte)
+        errores += revisar_sitemap(raiz)
     # catálogo
     comp = set(json.loads((raiz / "ops/i18n/permitidos.json").read_text(encoding="utf-8")).get("compartidas", [])) if (raiz / "ops/i18n/permitidos.json").exists() else set()
     for k, v in cat.items():
@@ -702,8 +733,9 @@ def cmd_sitemap(raiz=RAIZ):
     for p in SITEMAP_PAGINAS:
         for lang, u in (("es", url_es(p)), ("en", url_en(p))):
             filas.append("  <url>\n    <loc>%s%s</loc>\n    <xhtml:link rel=\"alternate\" hreflang=\"es\" href=\"%s%s\"/>\n"
-                         "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"%s%s\"/>\n    <lastmod>2026-12-02</lastmod>\n    <priority>%s</priority>\n  </url>"
-                         % (SITIO, u, SITIO, url_es(p), SITIO, url_en(p), "1.0" if p == "index.html" else "0.3"))
+                         "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"%s%s\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"%s%s\"/>\n"
+                         "    <lastmod>2026-12-02</lastmod>\n    <priority>%s</priority>\n  </url>"
+                         % (SITIO, u, SITIO, url_es(p), SITIO, url_en(p), SITIO, url_es(p), "1.0" if p == "index.html" else "0.3"))
     filas.append("</urlset>")
     (Path(raiz) / "sitemap.xml").write_text("\n".join(filas) + "\n", encoding="utf-8")
 
@@ -836,8 +868,11 @@ def main(argv):
                 err.append(f"{f.name}: lang incorrecto")
             if src.count('data-idioma="') != 1:
                 err.append(f"{f.name}: falta el selector de idioma")
-            if 'hreflang="en"' not in src or 'hreflang="es"' not in src:
+            if any(f'hreflang="{h}"' not in src for h in ("en", "es", "x-default")):
                 err.append(f"{f.name}: faltan los hreflang")
+            pag = f.name[3:]
+            if mal := canonica_mal(src, url_es(pag) if lang == "es" else url_en(pag)):
+                err.append(f"{f.name}: {mal}")
             err += [f"{f.name}: {m}: {t[:70]!r}" for m, t in problemas_pagina(src, lang, perm)]
         print("I18N_VIVO_OK" if not err else "I18N_VIVO_FALLA\n" + "\n".join("  - " + e for e in err[:100]))
         return 1 if err else 0

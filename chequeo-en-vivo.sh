@@ -50,6 +50,7 @@ while IFS= read -r loc; do
     [ -n "$loc" ] && paginas+=("$loc")
 done < <(printf '%s\n' "$sitemap" | grep -Eo '<loc>[^<]*</loc>' | sed 's|<loc>||; s|</loc>||' || true)
 [ "${#paginas[@]}" -gt 0 ] || fallas+=("el sitemap no trae ninguna dirección")
+[ "${CHEQUEO_IDIOMAS:-si}" = "no" ] || PAGINAS_EXTRA="$PAGINAS_EXTRA en/onboarding.html en/cancelar.html en/borrar.html"   # sus enlaces internos también se revisan
 for p in $PAGINAS_EXTRA; do paginas+=("$BASE/$p"); done
 
 # 1 y 2: cada página da 200 y sus enlaces internos también
@@ -58,6 +59,11 @@ for url in "${paginas[@]}"; do
     pedir "$url"; c="$CODIGO"; html="$CUERPO"
     if [ "$c" != "200" ]; then fallas+=("$url responde $c (se esperaba 200)"); continue; fi
     [ -n "$html" ] || { fallas+=("$url responde 200 pero llegó vacía"); continue; }
+    # 6-dic (Search Console): lo que está en el sitemap se deja indexar y se declara a sí mismo como canónica
+    if grep -Fq "<loc>$url</loc>" <<<"$sitemap"; then
+        grep -Eiq '<meta[^>]*name="robots"[^>]*noindex' <<<"$html" && fallas+=("$url está en el sitemap y tiene noindex")
+        grep -Fq "rel=\"canonical\" href=\"$url\"" <<<"$html" || fallas+=("$url está en el sitemap y no se declara como canónica")
+    fi
     while IFS= read -r h; do
         h="${h%%#*}"; h="${h%%\?*}"
         case "$h" in ""|mailto:*|tel:*|javascript:*|data:*|//*) continue ;; esac
@@ -76,6 +82,14 @@ while IFS= read -r e; do
     c="$(codigo "$e" -L)"
     [ "$c" = "200" ] || fallas+=("enlace roto: $e responde $c")
 done < <(printf '%s\n' "${enlaces[@]:-}" | sort -u)
+
+# 6-dic: sin www o con http se llega a la dirección canónica (solo contra el sitio real; si no, Google las ve como duplicadas)
+if [ "$BASE" = "https://www.inntuitivo.com" ]; then
+    for v in http://www.inntuitivo.com/ https://inntuitivo.com/ http://inntuitivo.com/; do
+        fin="$(curl -s -o /dev/null -w '%{url_effective}' --max-time 20 -L "$v" || true)"
+        [ "$fin" = "$BASE/" ] || fallas+=("$v no termina en $BASE/ (termina en ${fin:-nada})")
+    done
+fi
 
 # 3: las retiradas dan 404
 for r in $RETIRADAS; do
