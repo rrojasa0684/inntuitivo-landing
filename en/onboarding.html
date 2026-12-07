@@ -568,7 +568,7 @@ async function pollAnalisis(){
 // Muestra la inferencia como SUGERENCIA (tag 'sugerido'), nunca pre-marcada: el cliente elige.
 function geoControl(id,v){
   return '<input id="f-'+id+'" type="hidden" value="">'
-    +(v?TF('<div class="geo-hint">Detectamos <b>{v}</b>. Marca los países o regiones donde quieres vender — no lo elegimos por ti.</div>',{v:escapa(v)}):'')
+    +(v?TF('<div class="geo-hint">Detectamos <b>{v}</b>. Marca los países o regiones donde quieres vender — no lo elegimos por ti.</div>',{v:escapa(window.GEO_ROTULOS[v]||v)}):'')
     +window.geoChipsHTML('geo-todas',v);
 }
 // Conecta el toggle de chips tras insertar geoControl() en el DOM (innerHTML pisa
