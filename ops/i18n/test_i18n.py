@@ -71,6 +71,12 @@ class Pruebas(unittest.TestCase):
         self.assertTrue(any("español en la página en inglés" in e and "busca clientes" in e for e in err), err)
         self.assertTrue(any("Precio fixed" in e for e in err), err)
 
+    def test_un_ejemplo_con_forma_de_direccion_en_espanol_falla_en_ingles(self):
+        for malo in ("correo@empresa.com", "administrador@tuempresa.com", "mail.tuproveedor.com"):
+            self.assertTrue(i18n.problemas_pagina(f'<input placeholder="{malo}">', "en", []), malo)
+            self.assertFalse(i18n.problemas_pagina(f'<input placeholder="{malo}">', "es", []), malo)
+        self.assertFalse(i18n.problemas_pagina('<input placeholder="youremail@yourcompany.com">', "en", []))
+
     def test_falta_un_par_no_publica_y_se_reporta(self):
         pares = dict(PARES)
         del pares["Hola mundo"]

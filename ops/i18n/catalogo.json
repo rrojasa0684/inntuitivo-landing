@@ -1,6 +1,16 @@
 {
  "version": 1,
  "entradas": {
+  "cccbd8ae87d5": {
+   "es": "Estados Unidos",
+   "en": "United States",
+   "tipo": "js"
+  },
+  "9d49f1489a17": {
+   "es": "En España el envío en frío corre bajo tu responsabilidad, y la prueba gratis no busca allí.",
+   "en": "In Spain, cold outreach is your own responsibility, and the free trial does not search there.",
+   "tipo": "js"
+  },
   "00588c36674d": {
    "es": "Ejemplo: tuempresa.com",
    "en": "Example: yourcompany.com",
@@ -923,7 +933,7 @@
   },
   "2f07920d38e8": {
    "es": "administrador@tuempresa.com",
-   "en": "administrador@tuempresa.com",
+   "en": "admin@yourcompany.com",
    "tipo": "attr"
   },
   "2f43bd4c6cce": {
@@ -2518,7 +2528,7 @@
   },
   "82bef0fa7dda": {
    "es": "mail.tuproveedor.com",
-   "en": "mail.tuproveedor.com",
+   "en": "mail.yourprovider.com",
    "tipo": "attr"
   },
   "82d1cde76d4f": {
