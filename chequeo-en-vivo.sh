@@ -86,8 +86,13 @@ done < <(printf '%s\n' "${enlaces[@]:-}" | sort -u)
 # 6-dic: sin www o con http se llega a la dirección canónica (solo contra el sitio real; si no, Google las ve como duplicadas)
 if [ "$BASE" = "https://www.inntuitivo.com" ]; then
     for v in http://www.inntuitivo.com/ https://inntuitivo.com/ http://inntuitivo.com/; do
-        fin="$(curl -s -o /dev/null -w '%{url_effective}' --max-time 20 -L "$v" || true)"
-        [ "$fin" = "$BASE/" ] || fallas+=("$v no termina en $BASE/ (termina en ${fin:-nada})")
+        e="$ESPERA"
+        for i in 0 1 2 3; do   # mismo trato que el resto: un 5xx o un tiempo agotado se reintenta
+            fin="$(curl -s -o /dev/null -w '%{http_code} %{url_effective}' --max-time 20 -L "$v" || true)"
+            pasajero "${fin%% *}" && [ "$i" -lt 3 ] || break
+            sleep "$e"; e=$((e * 2))
+        done
+        [ "$fin" = "200 $BASE/" ] || fallas+=("$v no termina en $BASE/ (respuesta: ${fin:-nada})")
     done
 fi
 
@@ -124,7 +129,9 @@ for pg in index onboarding cancelar borrar privacidad terminos; do
     pedir "$uen"; [ "$CODIGO" = "200" ] && printf '%s' "$CUERPO" > "$vivo/en-$pg.html" || fallas+=("$uen responde $CODIGO (se esperaba 200)")
 done
 if ! out="$(python3 -B ops/i18n/i18n.py vivo "$vivo" 2>&1)"; then
+    n_antes="${#fallas[@]}"
     while IFS= read -r l; do case "$l" in "  - "*) fallas+=("idiomas: ${l#  - }") ;; esac; done <<<"$out"
+    [ "${#fallas[@]}" -gt "$n_antes" ] || fallas+=("idiomas: i18n.py vivo falló sin detalle: ${out: -200}")
 fi
 rm -rf "$vivo"
 c="$(codigo "$BASE/en/zz-no-existe.html")"
