@@ -8,7 +8,7 @@ for c in breakpoints-check.sh cta-activacion-fuera-de-sitio-check.sh cta-color-p
 done
 echo "$ python3 ops/version-cache.py --check"; if python3 ops/version-cache.py --check >/tmp/verify.$$ 2>&1; then echo "  -> rc=0"; else echo "  -> FALLA"; sed 's/^/    /' /tmp/verify.$$; fallos=$((fallos+1)); fi
 echo "$ enlaces internos de las páginas (href locales deben existir)"; n=0
-for p in $(ls *.html panel/*.html 2>/dev/null | LC_ALL=C sort); do
+for p in $(ls *.html en/*.html panel/*.html panel/*/*.html 2>/dev/null | LC_ALL=C sort); do
   for h in $(grep -oE 'href="[^"#?]+' "$p" | sed 's/href="//' | grep -vE '^(https?:|mailto:|tel:|javascript:|data:|//)|[+{}$\x27]' | LC_ALL=C sort -u); do
     case "$h" in /*) d=".$h";; *) d="$(dirname "$p")/$h";; esac; n=$((n+1))
     [ -e "$d" ] || [ -e "$d/index.html" ] || [ -e "$d.html" ] || { echo "  ROTO: $p -> $h"; fallos=$((fallos+1)); }

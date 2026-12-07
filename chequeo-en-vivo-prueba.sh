@@ -9,15 +9,16 @@ export CHEQUEO_IDIOMAS=no   # el sitio de juguete no tiene las páginas /en/ ni 
 export CHEQUEO_NAVEGADOR=no   # el sitio de juguete no es la portada real; el navegador se prueba aparte, más abajo
 sitio() {   # sitio <carpeta>: sano por defecto (el sitemap se arma en servir(), cuando ya se sabe el puerto)
     mkdir -p "$1"
-    printf '<a href="/privacidad.html">p</a> <h3>2 · Cómo llega</h3><summary>Ver las fuentes</summary> <a href="onboarding.html">o</a> <a href="https://x.example/f">fuera</a> <a href="mailto:a@b.c">m</a>' > "$1/index.html"
-    printf 'ok' > "$1/privacidad.html"; printf 'ok' > "$1/onboarding.html"; printf 'ok' > "$1/cancelar.html"; printf 'ok' > "$1/borrar.html"
+    printf '<a href="/privacidad.html">p</a> <h3>2 · Cómo llega</h3><summary>Ver las fuentes</summary> <a href="onboarding.html">o</a> <a href="https://x.example/f">fuera</a> <a href="mailto:a@b.c">m</a> <link rel="canonical" href="http://127.0.0.1:PUERTO/">' > "$1/index.html"
+    printf 'ok <link rel="canonical" href="http://127.0.0.1:PUERTO/privacidad.html">' > "$1/privacidad.html";printf 'ok' > "$1/onboarding.html"; printf 'ok' > "$1/cancelar.html"; printf 'ok' > "$1/borrar.html"
     printf '<urlset><url><loc>http://127.0.0.1:PUERTO/</loc></url><url><loc>http://127.0.0.1:PUERTO/privacidad.html</loc></url></urlset>' > "$1/sitemap.xml"
     printf 'User-agent: *\nAllow: /\n' > "$1/robots.txt"
 }
-servir() {   # un puerto nuevo por caso; el sitemap lleva PUERTO como marcador
+poner_puerto() { local f; for f in "$1"/sitemap.xml "$1"/*.html; do [ -f "$f" ] || continue; sed -i.bak "s/PUERTO/$PUERTO/g" "$f"; rm -f "$f.bak"; done; }
+servir() {   # un puerto nuevo por caso; el sitemap y las canónicas llevan PUERTO como marcador
     [ -n "$PID" ] && kill "$PID" 2>/dev/null || true
     PUERTO=$((20000 + RANDOM % 20000))
-    if [ -f "$1/sitemap.xml" ]; then sed -i.bak "s/PUERTO/$PUERTO/g" "$1/sitemap.xml"; rm -f "$1/sitemap.xml.bak"; fi
+    poner_puerto "$1"
     python3 -m http.server "$PUERTO" --bind 127.0.0.1 --directory "$1" >/dev/null 2>&1 &
     PID=$!; sleep 1
 }
@@ -41,6 +42,8 @@ if [ -d "$AQUI/node_modules/playwright" ]; then
 else
     echo "OMITIDA: la prueba del navegador (sin node_modules/playwright; en CI sí corre)"
 fi
+sitio "$TMP/noindex"; printf '<meta name="robots" content="noindex"> <link rel="canonical" href="http://127.0.0.1:PUERTO/privacidad.html">' > "$TMP/noindex/privacidad.html"; espera falla "tiene noindex" "$TMP/noindex"
+sitio "$TMP/sincanonica"; printf 'ok' > "$TMP/sincanonica/privacidad.html"; espera falla "no se declara como canónica" "$TMP/sincanonica"
 sitio "$TMP/roto"; printf '<a href="/no-existe.html">x</a>' > "$TMP/roto/index.html"; espera falla "enlace roto" "$TMP/roto"
 sitio "$TMP/retirada"; printf 'ok' > "$TMP/retirada/activar.html";            espera falla "activar.html debería dar 404" "$TMP/retirada"
 sitio "$TMP/paddle"; printf 'Pago procesado por Paddle' > "$TMP/paddle/privacidad.html"; espera falla "menciona una página o proveedor retirado" "$TMP/paddle"
@@ -68,7 +71,7 @@ PYEOF
 servir503() {   # servir503 <carpeta> <ruta> <K>
     [ -n "$PID" ] && kill "$PID" 2>/dev/null || true
     PUERTO=$((20000 + RANDOM % 20000)); rm -f "$TMP/hits.txt"
-    sed -i.bak "s/PUERTO/$PUERTO/g" "$1/sitemap.xml"; rm -f "$1/sitemap.xml.bak"
+    poner_puerto "$1"
     python3 "$TMP/servidor503.py" "$1" "$PUERTO" "$2" "$3" >/dev/null 2>&1 &
     PID=$!; sleep 1
 }

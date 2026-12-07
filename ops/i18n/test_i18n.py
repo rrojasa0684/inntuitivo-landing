@@ -13,7 +13,7 @@ PAGINA = """<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Inntuitivo — Tu agente de ventas</title>
 <meta name="description" content="Un agente que busca clientes para ti.">
 <link rel="alternate" hreflang="es" href="https://www.inntuitivo.com/"><link rel="alternate" hreflang="en" href="https://www.inntuitivo.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/"><script src="/idioma.js"></script></head>
+<link rel="alternate" hreflang="x-default" href="https://www.inntuitivo.com/"><link rel="canonical" href="https://www.inntuitivo.com/"><script src="/idioma.js"></script></head>
 <body><nav><a class="idioma-sel" data-idioma="en" href="/en/" hreflang="en" lang="en" translate="no" aria-label="English" title="English">EN</a></nav>
 %s<p>Escribe tu sitio y <a href="/terminos.html">lee los términos</a>.</p><img src="logo.png" alt="Logo de la empresa">
 <script>var m = T("No pudimos guardar tu firma."); var c = 'btn btn-primario';</script></body></html>
@@ -84,6 +84,21 @@ class Pruebas(unittest.TestCase):
         p = self.d / "en/index.html"
         p.write_text(p.read_text(encoding="utf-8").replace("Hello world", "Hello there"), encoding="utf-8")
         self.assertTrue(any("no coincide con lo que genera el catálogo" in e for e in self.revisar(self.d)))
+
+    def test_indexacion_canonica_propia_y_sitemap_sin_noindex_ni_404(self):
+        self.d = sitio(pagina=PAGINA.replace('<link rel="canonical" href="https://www.inntuitivo.com/">', ""))
+        i18n.cmd_build(self.d, PAG)
+        self.assertTrue(any("index.html: la canónica" in e for e in self.revisar(self.d)))
+        self.assertTrue(any("en/index.html: la canónica" in e for e in self.revisar(self.d)))
+        mapa = self.d / "sitemap.xml"
+        mapa.write_text("<urlset><loc>https://www.inntuitivo.com/</loc></urlset>", encoding="utf-8")
+        self.assertEqual(i18n.revisar_sitemap(self.d), [])
+        (self.d / "index.html").write_text('<meta name="robots" content="noindex,nofollow">', encoding="utf-8")
+        self.assertTrue(any("tiene noindex" in e for e in i18n.revisar_sitemap(self.d)))
+        mapa.write_text("<urlset><loc>https://www.inntuitivo.com/no.html</loc></urlset>", encoding="utf-8")
+        self.assertTrue(any("daría 404" in e for e in i18n.revisar_sitemap(self.d)))
+        mapa.write_text("<urlset></urlset>", encoding="utf-8")
+        self.assertTrue(any("ninguna dirección" in e for e in i18n.revisar_sitemap(self.d)))
 
     def test_falta_el_selector(self):
         self.d = sitio(pagina=PAGINA.replace('data-idioma="en"', 'data-x="en"'))
