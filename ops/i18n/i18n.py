@@ -576,9 +576,13 @@ def es_texto(txt):
     return True
 
 
+EJEMPLO_ES = re.compile(r"correo|empresa|proveedor|dominio|tusitio|nombre|administrador", re.I)
+
+
 def problemas_pagina(src, lang, perm, cat=None):
     """Spanglish de una página ya escrita: lista de textos del otro idioma."""
-    mal = []
+    # 7-dic: un texto de ejemplo con forma de dirección (administrador@tuempresa.com) no lo ve la regla de palabras
+    mal = [("ejemplo en español en la página en inglés", v) for v in re.findall(r'placeholder="([^"]*)"', src) if lang == "en" and EJEMPLO_ES.search(v)]
     arbol = parsear(src)
     cx = Ctx("sacar", {}, "")
     proc(arbol, cx)

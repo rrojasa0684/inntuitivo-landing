@@ -285,7 +285,7 @@ h1{text-wrap:balance}      /* sin palabras solas en la última línea */
 <p class="pie"><a href="/">← Volver a inntuitivo.com</a></p>
 </div>
 
-<script src="geo-chips.js?v=3d32db7f"></script>
+<script src="geo-chips.js?v=c86de2f7"></script>
 <script>
 const API='https://api.inntuitivo.com';
 const IDIOMA=document.documentElement.lang==='en'?'en':'es';   // la API contesta en este idioma (parámetro de la URL: el CORS solo admite Content-Type)
@@ -572,7 +572,7 @@ async function pollAnalisis(){
 // Muestra la inferencia como SUGERENCIA (tag 'sugerido'), nunca pre-marcada: el cliente elige.
 function geoControl(id,v){
   return '<input id="f-'+id+'" type="hidden" value="">'
-    +(v?TF('<div class="geo-hint">Detectamos <b>{v}</b>. Marca los países o regiones donde quieres vender — no lo elegimos por ti.</div>',{v:escapa(v)}):'')
+    +(v?TF('<div class="geo-hint">Detectamos <b>{v}</b>. Marca los países o regiones donde quieres vender — no lo elegimos por ti.</div>',{v:escapa(window.GEO_ROTULOS[v]||v)}):'')
     +window.geoChipsHTML('geo-todas',v);
 }
 // Conecta el toggle de chips tras insertar geoControl() en el DOM (innerHTML pisa
