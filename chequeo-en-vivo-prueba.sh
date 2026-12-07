@@ -14,7 +14,7 @@ sitio() {   # sitio <carpeta>: sano por defecto (el sitemap se arma en servir(),
     printf '<urlset><url><loc>http://127.0.0.1:PUERTO/</loc></url><url><loc>http://127.0.0.1:PUERTO/privacidad.html</loc></url></urlset>' > "$1/sitemap.xml"
     printf 'User-agent: *\nAllow: /\n' > "$1/robots.txt"
 }
-poner_puerto() { local f; for f in "$1"/sitemap.xml "$1"/*.html; do [ -f "$f" ] || continue; sed -i.bak "s/PUERTO/$PUERTO/g" "$f"; rm -f "$f.bak"; done; }
+poner_puerto() { local f; for f in "$1"/sitemap.xml "$1"/*.html; do [ -f "$f" ] || continue; LC_ALL=C sed -i.bak "s/PUERTO/$PUERTO/g" "$f"; rm -f "$f.bak"; done; }
 servir() {   # un puerto nuevo por caso; el sitemap y las canónicas llevan PUERTO como marcador
     [ -n "$PID" ] && kill "$PID" 2>/dev/null || true
     PUERTO=$((20000 + RANDOM % 20000))
@@ -44,6 +44,9 @@ else
 fi
 sitio "$TMP/noindex"; printf '<meta name="robots" content="noindex"> <link rel="canonical" href="http://127.0.0.1:PUERTO/privacidad.html">' > "$TMP/noindex/privacidad.html"; espera falla "tiene noindex" "$TMP/noindex"
 sitio "$TMP/sincanonica"; printf 'ok' > "$TMP/sincanonica/privacidad.html"; espera falla "no se declara como canónica" "$TMP/sincanonica"
+# 6-dic: si el chequeo de idiomas revienta sin líneas de detalle (un byte que no es UTF-8), el chequeo falla: nunca OK sin haber medido
+sitio "$TMP/utf8"; mkdir -p "$TMP/utf8/en"; for p in index onboarding cancelar borrar privacidad terminos; do printf '\377' > "$TMP/utf8/en/$p.html"; done; printf '\377' >> "$TMP/utf8/terminos.html"
+CHEQUEO_IDIOMAS=si espera falla "falló sin detalle" "$TMP/utf8"
 sitio "$TMP/roto"; printf '<a href="/no-existe.html">x</a>' > "$TMP/roto/index.html"; espera falla "enlace roto" "$TMP/roto"
 sitio "$TMP/retirada"; printf 'ok' > "$TMP/retirada/activar.html";            espera falla "activar.html debería dar 404" "$TMP/retirada"
 sitio "$TMP/paddle"; printf 'Pago procesado por Paddle' > "$TMP/paddle/privacidad.html"; espera falla "menciona una página o proveedor retirado" "$TMP/paddle"
