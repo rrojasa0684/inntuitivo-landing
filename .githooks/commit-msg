@@ -31,7 +31,7 @@ if [ ${#t} -ge 5 ]; then
                 elif [ -f "$rc" ] && [ "$(cat "$rc")" != "0" ]; then motivo="su código de salida ($rc) no es 0"
                 elif grep -q '^Modo paralelo' "$log" && [ "$(grep -cE '(passed|skipped|deselected|no tests ran).* in [0-9.]+s' "$log")" -lt 2 ]; then motivo="la suite no llegó a su segunda fase"
                 elif ! grep -qE '[0-9]+ passed.* in [0-9.]+s|VERIFICACIÓN: todo en verde|^VERIFY OK' "$log"; then motivo="ese log no termina con un resultado (abortó o no midió)"
-                elif git diff --cached --name-only | grep -vE '^docs/|\.md$' | { while read -r f; do [ "$f" -nt "$log" ] && exit 0; done; exit 1; }; then motivo="es más viejo que un archivo de este commit (es de otro código)"
+                elif git diff --cached --name-only --no-renames $base | grep -vE '^docs/|\.md$' | { while read -r f; do [ "$f" -nt "$log" ] && exit 0; done; exit 1; }; then motivo="es más viejo que un archivo de este commit (es de otro código)"
                 else verdes="$verdes $log"
                 fi
                 [ -z "$motivo" ] || rechazar "«Verificado:» cita $log y $motivo."
@@ -39,6 +39,11 @@ if [ ${#t} -ge 5 ]; then
             for r in $rojos; do
                 despues=""; for v in $verdes; do [ "$v" -nt "$r" ] && despues=1; done
                 [ -n "$despues" ] || rechazar "«Verificado:» cita $r (con fallos) sin una corrida verde posterior."
+                # la verde posterior tiene que haber vuelto a correr lo que falló: nombra el archivo («Objetivo de pytest:») o es la suite completa
+                for f in $(grep -oE '(FAILED|ERROR) tests/[A-Za-z0-9_./-]+' "$r" | cut -d' ' -f2 | sort -u); do
+                    despues=""; for v in $verdes; do [ "$v" -nt "$r" ] && grep -qE "SUITE_VALIDADA huella|$f" "$v" && despues=1; done
+                    [ -n "$despues" ] || rechazar "«Verificado:» cita $r y ninguna corrida verde posterior volvió a correr $f."
+                done
             done
             [ -z "$codigo" ] && exit 0
             for c in $(printf '%s\n' "$t" | grep -oE '(^|[^A-Za-z0-9_./-])[0-9]+ (passed|failed|skipped|errors?|fallos?|ok)([^a-z]|$)' | grep -oE '[0-9]+ [a-z]+' | tr ' ' ':'); do
