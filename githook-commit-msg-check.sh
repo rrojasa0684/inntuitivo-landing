@@ -12,11 +12,15 @@ prepara=nuevo
 g config core.hooksPath .githooks
 pasa()    { $prepara; if g commit -q -m "$2" >/dev/null 2>"$T/e"; then echo "OK   $1"; else echo "FALLA $1: se rechazó: $(head -c 150 "$T/e")"; fallos=$((fallos+1)); fi; }
 rechaza() { $prepara; if g commit -q -m "$2" >/dev/null 2>"$T/e"; then echo "FALLA $1: pasó y debía rechazarse"; fallos=$((fallos+1)); elif grep -q "COMMIT RECHAZADO" "$T/e"; then echo "OK   $1"; else echo "FALLA $1: falló pero no por el hook"; fallos=$((fallos+1)); fi; g reset -q 2>/dev/null; }
-pasa    "con la línea Verificado" "feat: x
+mkdir -p "$T/out"; printf '%s\n' "VERIFY OK" > "$T/out/chequeos.log"; touch -t 203001010000 "$T/out/chequeos.log"      # posterior a los archivos que cada caso crea
+pasa    "con la línea Verificado y su log" "feat: x
 
-Verificado: verify (12 tests dirigidos ok, 48 s)
+Verificado: out/chequeos.log (48 s)
 
 Co-Authored-By: a <a@a.test>"
+rechaza "código sin log citado (hasta el 8-dic pasaba)" "feat: x
+
+Verificado: verify (12 tests dirigidos ok, 48 s)"
 prepara=nuevo_doc
 pasa    "ninguna — porque ..." "docs: y
 
@@ -62,7 +66,7 @@ done
 prepara=nuevo
 pasa    "una comprobación real que menciona «no aplica» más adelante" "feat: z
 
-Verificado: verify ok; el recorrido no aplica"
+Verificado: out/chequeos.log; el recorrido no aplica"
 # un log verde de otro código (más viejo que el commit) no vale
 mkdir -p "$T/out"; echo "421 passed in 1.00s" > "$T/out/viejo.log"; touch -t 202001010000 "$T/out/viejo.log"
 rechaza "cita un log verde más viejo que el commit" "feat: z
