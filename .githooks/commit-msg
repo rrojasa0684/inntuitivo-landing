@@ -4,35 +4,55 @@
 [ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
 cuerpo=$(grep -v '^#' "$1")
 t=$(printf '%s\n' "$cuerpo" | grep -E '^Verificado: ' | tail -n 1 | sed 's/^Verificado: *//')
+rechazar() { echo "COMMIT RECHAZADO: $1" >&2; exit 1; }
+# --no-renames: mover código a docs/ cuenta la ruta vieja. En un --amend cuenta el commit entero: se compara contra el padre del que se corrige (git no avisa al hook; se lee la orden del proceso padre, /proc en Linux y ps en la Mac).
+base=""; padre=$( { tr '\0' ' ' < "/proc/$PPID/cmdline" || ps -o args= -p "$PPID"; } 2>/dev/null )
+case " $padre " in *" --am"*) base=$(git rev-parse -q --verify 'HEAD^' || git hash-object -t tree /dev/null) ;; esac
+codigo=$(git -c core.quotePath=false diff --cached --name-only --no-renames $base | grep -v -E '^docs/|\.md$' || true)
 if [ ${#t} -ge 5 ]; then
     # Un sello que no comprueba nada («ninguna — porque …», «sin comprobar», «no aplica», en cualquier mayúscula) solo vale si todo el commit es de documentos (27-nov-2026, Ricardo).
     case "$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]' | tr -s ' ')" in
         ningun*) printf '%s\n' "$t" | grep -qiE '^ningun[oa] [—–-]+ porque .{3,}' && vacio=1 || vacio=mal ;;
         "sin comprobar"*|"no aplica"*) vacio=1 ;;
         *)  # 7-dic-2026: un log citado tiene que existir, terminar con un resultado y no traer fallos (2458df7f citó como «sin fallos» una corrida con 4). ponytail: solo mira la línea «Verificado:»
-            for log in $(printf '%s\n' "$t" | grep -oE '[A-Za-z0-9_./-]+\.log[A-Za-z0-9_]*' | grep -E '\.log$'); do
-                motivo=""; rc="${log%.log}.rc"
-                if [ ! -f "$log" ]; then motivo="ese log no existe"
+            # 8-dic-2026 (77a4ac84 citó «2256 passed» y calló 4 fallos): un commit de código SIEMPRE cita su log; uno rojo solo vale si se dicen sus fallos y se cita la corrida verde posterior; las cifras son las de los logs.
+            logs=$(printf '%s\n' "$t" | grep -oE '[A-Za-z0-9_./-]+\.log[A-Za-z0-9_]*' | grep -E '\.log$')
+            [ -z "$codigo" ] || [ -n "$logs" ] || rechazar "un commit de código cita en «Verificado:» el log de su corrida (bash ops/lanzar-con-log.sh <nombre> <comando> deja out/<nombre>.log)."
+            verdes=""; rojos=""; cifras=" "
+            suma() { n=0; for x in $(printf '%s\n' "$res" | grep -oE "[0-9]+ ($1)" | cut -d' ' -f1); do n=$((n+x)); cifras="$cifras$2=$x "; done; cifras="$cifras$2=$n "; }
+            for log in $logs; do
+                [ -f "$log" ] || rechazar "«Verificado:» cita $log y ese log no existe."
+                res=$(grep -oE '[0-9]+ (passed|failed|skipped|deselected|errors?|warnings?|xfailed|xpassed)(, [0-9]+ [a-z]+)* in [0-9.]+s' "$log" | sort -u)
+                suma passed passed; suma skipped skipped; suma 'failed|errors?' failed; fallos=$n
+                rc="${log%.log}.rc"; motivo=""
+                if [ "$fallos" -gt 0 ] || grep -qE '^(FAILED|ERROR) tests/|^VERIFY FALLA' "$log"; then
+                    { [ -n "$codigo" ] && [ "$fallos" -gt 0 ] && printf '%s' "$t" | grep -qE "(^|[^0-9])$fallos (failed|fallos?|errors?)"; } || motivo="ese log tiene fallos ($fallos): se dicen con su número («N failed») y se cita la corrida verde posterior"
+                    rojos="$rojos $log"
                 elif [ -f "$rc" ] && [ "$(cat "$rc")" != "0" ]; then motivo="su código de salida ($rc) no es 0"
                 elif grep -q '^Modo paralelo' "$log" && [ "$(grep -cE '(passed|skipped|deselected|no tests ran).* in [0-9.]+s' "$log")" -lt 2 ]; then motivo="la suite no llegó a su segunda fase"
-                elif grep -qE '^(FAILED|ERROR) tests/|(^|[^0-9])[1-9][0-9]* (failed|errors?)([ ,].*)? in [0-9.]+s' "$log"; then motivo="ese log tiene fallos"
-                elif ! grep -qE '[0-9]+ passed.* in [0-9.]+s|VERIFICACIÓN: todo en verde' "$log"; then motivo="ese log no termina con un resultado (abortó o no midió)"
+                elif ! grep -qE '[0-9]+ passed.* in [0-9.]+s|VERIFICACIÓN: todo en verde|^VERIFY OK' "$log"; then motivo="ese log no termina con un resultado (abortó o no midió)"
                 elif git diff --cached --name-only | grep -vE '^docs/|\.md$' | { while read -r f; do [ "$f" -nt "$log" ] && exit 0; done; exit 1; }; then motivo="es más viejo que un archivo de este commit (es de otro código)"
+                else verdes="$verdes $log"
                 fi
-                [ -z "$motivo" ] || { echo "COMMIT RECHAZADO: «Verificado:» cita $log y $motivo." >&2; exit 1; }
+                [ -z "$motivo" ] || rechazar "«Verificado:» cita $log y $motivo."
+            done
+            for r in $rojos; do
+                despues=""; for v in $verdes; do [ "$v" -nt "$r" ] && despues=1; done
+                [ -n "$despues" ] || rechazar "«Verificado:» cita $r (con fallos) sin una corrida verde posterior."
+            done
+            [ -z "$codigo" ] && exit 0
+            for c in $(printf '%s\n' "$t" | grep -oE '(^|[^A-Za-z0-9_./-])[0-9]+ (passed|failed|skipped|errors?|fallos?|ok)([^a-z]|$)' | grep -oE '[0-9]+ [a-z]+' | tr ' ' ':'); do
+                n=${c%:*}; case "${c#*:}" in passed|ok) k=passed ;; skipped) k=skipped ;; *) k=failed; [ "$n" = 0 ] && continue ;; esac
+                case "$cifras" in *" $k=$n "*) ;; *) rechazar "la cifra «$n ${c#*:}» del «Verificado:» no coincide con la de ningún log citado." ;; esac
             done
             exit 0 ;;
     esac
     if [ "$vacio" = 1 ]; then
-        # --no-renames: mover código a docs/ cuenta la ruta vieja. En un --amend cuenta el commit entero: se compara contra el padre del que se corrige (git no avisa al hook; se lee la orden del proceso padre, /proc en Linux y ps en la Mac).
-        base=""; padre=$( { tr '\0' ' ' < "/proc/$PPID/cmdline" || ps -o args= -p "$PPID"; } 2>/dev/null )
-        case " $padre " in *" --am"*) base=$(git rev-parse -q --verify 'HEAD^' || git hash-object -t tree /dev/null) ;; esac
-        codigo=$(git -c core.quotePath=false diff --cached --name-only --no-renames $base | grep -v -E '^docs/|\.md$' || true)
         [ -z "$codigo" ] && exit 0
         echo "COMMIT RECHAZADO: «Verificado: ninguna», «sin comprobar» y «no aplica» solo valen si todo el commit es de documentos (docs/ o .md). Corre la comprobación y escribe lo que viste. No son documentos:" >&2
         echo "$codigo" | sed 's/^/  /' >&2
         exit 1
     fi
 fi
-echo "COMMIT RECHAZADO: falta la línea «Verificado: ...» al final del mensaje (antes de los Co-Authored-By). Escríbela con lo que corriste y lo que viste, por ejemplo «Verificado: verify (12 tests dirigidos ok, 48 s)» o «Verificado: suite completa 7251 ok»; si no se comprobó nada: «Verificado: ninguna — porque <la causa>»." >&2
+echo "COMMIT RECHAZADO: falta la línea «Verificado: ...» al final del mensaje (antes de los Co-Authored-By). Escríbela con lo que corriste y lo que viste, por ejemplo «Verificado: out/verify.log (121 passed)» o «Verificado: out/suite.log (7251 passed)»; si el commit es solo de documentos y no se comprobó nada: «Verificado: ninguna — porque <la causa>»." >&2
 exit 1
