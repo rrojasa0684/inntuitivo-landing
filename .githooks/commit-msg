@@ -9,7 +9,18 @@ if [ ${#t} -ge 5 ]; then
     case "$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]' | tr -s ' ')" in
         ningun*) printf '%s\n' "$t" | grep -qiE '^ningun[oa] [—–-]+ porque .{3,}' && vacio=1 || vacio=mal ;;
         "sin comprobar"*|"no aplica"*) vacio=1 ;;
-        *) exit 0 ;;
+        *)  # 7-dic-2026: un log citado tiene que existir, terminar con un resultado y no traer fallos (2458df7f citó como «sin fallos» una corrida con 4). ponytail: solo mira la línea «Verificado:»
+            for log in $(printf '%s\n' "$t" | grep -oE '[A-Za-z0-9_./-]+\.log[A-Za-z0-9_]*' | grep -E '\.log$'); do
+                motivo=""; rc="${log%.log}.rc"
+                if [ ! -f "$log" ]; then motivo="ese log no existe"
+                elif [ -f "$rc" ] && [ "$(cat "$rc")" != "0" ]; then motivo="su código de salida ($rc) no es 0"
+                elif grep -q '^Modo paralelo' "$log" && [ "$(grep -cE '(passed|skipped|deselected|no tests ran).* in [0-9.]+s' "$log")" -lt 2 ]; then motivo="la suite no llegó a su segunda fase"
+                elif grep -qE '^(FAILED|ERROR) tests/|(^|[^0-9])[1-9][0-9]* (failed|errors?)([ ,].*)? in [0-9.]+s' "$log"; then motivo="ese log tiene fallos"
+                elif ! grep -qE '[0-9]+ passed.* in [0-9.]+s|VERIFICACIÓN: todo en verde' "$log"; then motivo="ese log no termina con un resultado (abortó o no midió)"
+                fi
+                [ -z "$motivo" ] || { echo "COMMIT RECHAZADO: «Verificado:» cita $log y $motivo." >&2; exit 1; }
+            done
+            exit 0 ;;
     esac
     if [ "$vacio" = 1 ]; then
         # --no-renames: mover código a docs/ cuenta la ruta vieja. En un --amend cuenta el commit entero: se compara contra el padre del que se corrige (git no avisa al hook; se lee la orden del proceso padre, /proc en Linux y ps en la Mac).
