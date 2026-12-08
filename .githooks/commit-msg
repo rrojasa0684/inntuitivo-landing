@@ -17,6 +17,7 @@ if [ ${#t} -ge 5 ]; then
                 elif grep -q '^Modo paralelo' "$log" && [ "$(grep -cE '(passed|skipped|deselected|no tests ran).* in [0-9.]+s' "$log")" -lt 2 ]; then motivo="la suite no llegó a su segunda fase"
                 elif grep -qE '^(FAILED|ERROR) tests/|(^|[^0-9])[1-9][0-9]* (failed|errors?)([ ,].*)? in [0-9.]+s' "$log"; then motivo="ese log tiene fallos"
                 elif ! grep -qE '[0-9]+ passed.* in [0-9.]+s|VERIFICACIÓN: todo en verde' "$log"; then motivo="ese log no termina con un resultado (abortó o no midió)"
+                elif git diff --cached --name-only | grep -vE '^docs/|\.md$' | { while read -r f; do [ "$f" -nt "$log" ] && exit 0; done; exit 1; }; then motivo="es más viejo que un archivo de este commit (es de otro código)"
                 fi
                 [ -z "$motivo" ] || { echo "COMMIT RECHAZADO: «Verificado:» cita $log y $motivo." >&2; exit 1; }
             done

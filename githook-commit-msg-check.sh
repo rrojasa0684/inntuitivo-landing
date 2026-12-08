@@ -63,6 +63,15 @@ prepara=nuevo
 pasa    "una comprobación real que menciona «no aplica» más adelante" "feat: z
 
 Verificado: verify ok; el recorrido no aplica"
+# un log verde de otro código (más viejo que el commit) no vale
+mkdir -p "$T/out"; echo "421 passed in 1.00s" > "$T/out/viejo.log"; touch -t 202001010000 "$T/out/viejo.log"
+rechaza "cita un log verde más viejo que el commit" "feat: z
+
+Verificado: out/viejo.log (421 passed)"
+echo "421 passed in 1.00s" > "$T/out/nuevo.log"; touch -t 203001010000 "$T/out/nuevo.log"
+pasa    "cita un log verde posterior al commit" "feat: z
+
+Verificado: out/nuevo.log (421 passed)"
 # merge y enmiendas: los commits de preparación van sin hooks (core.hooksPath apagado solo para ellos)
 sg() { g -c core.hooksPath=/dev/null "$@"; }
 nuevo; sg commit -q -m base-codigo
