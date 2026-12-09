@@ -103,7 +103,7 @@ footer a{color:#FF6E92}
 
 <h1>Política de privacidad</h1>
 <p class="sub">Cómo tratamos los datos personales en Inntuitivo.</p>
-<p class="fecha">Última actualización: 2 de diciembre de 2026</p>
+<p class="fecha">Última actualización: 8 de diciembre de 2026</p>
 <p class="fecha">Este documento también se publica en inglés. Si las dos versiones difieren, manda la versión en español.</p>
 
 <p>Inntuitivo es un agente de inteligencia artificial que busca clientes potenciales para negocios de servicios, investiga cada empresa, redacta correos de presentación y los envía en tu nombre. Salen desde tu propio correo, con tu firma, y las respuestas llegan directo a tu bandeja.</p>
@@ -114,16 +114,9 @@ footer a{color:#FF6E92}
 
 <p>Inntuitivo tiene dos papeles, según de quién sean los datos:</p>
 <ul>
-  <li><strong>Responsable</strong> de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: <strong>Ricardo Rojas Araya</strong>, persona física, con domicilio en San José, Costa Rica, que opera bajo el nombre comercial Inntuitivo.</li>
+  <li><strong>Responsable</strong> de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: <strong>Inntuitivo Inc.</strong>, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU., que opera bajo el nombre comercial Inntuitivo.</li>
   <li><strong>Encargado</strong> de los datos de los prospectos de cada cliente, es decir, de las empresas y personas a las que su agente les escribe en su nombre: cada cliente decide a quién le escribe y es el responsable de esos datos; Inntuitivo los trata por su encargo, como explican los <a href="/terminos.html">Términos de servicio</a>.</li>
 </ul>
-<!-- La dirección sale sola cuando el motor la tiene cargada (LLC_DIRECCION_POSTAL); mientras no, no se muestra nada. -->
-<p id="dir-responsable" hidden><strong>Dirección registrada:</strong> <span></span></p>
-<script>
-fetch('https://api.inntuitivo.com/legal/direccion').then(function(r){return r.ok?r.json():null}).then(function(d){
-  if(!d||!d.direccion)return;var p=document.getElementById('dir-responsable');p.querySelector('span').textContent=d.direccion;p.hidden=false;
-}).catch(function(){});
-</script>
 
 <p>Para cualquier tema relacionado con privacidad o datos personales, escribe a <a href="mailto:info@inntuitivo.com">info@inntuitivo.com</a>.</p>
 
@@ -270,8 +263,8 @@ fetch('https://api.inntuitivo.com/legal/direccion').then(function(r){return r.ok
 
 <h2>10. Contacto</h2>
 
-<p>Ricardo Rojas Araya — Inntuitivo<br>
-San José, Costa Rica<br>
+<p>Inntuitivo Inc.<br>
+Delaware, EE.UU.<br>
 <a href="mailto:info@inntuitivo.com">info@inntuitivo.com</a></p>
 
 <footer>
