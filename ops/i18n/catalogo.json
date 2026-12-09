@@ -301,9 +301,9 @@
    "en": "Reading your site…",
    "tipo": "js"
   },
-  "0d9f665aa3fd": {
-   "es": "Inntuitivo es el nombre comercial bajo el que opera {{0}}Ricardo Rojas Araya{{/0}}, persona física con domicilio en San José, Costa Rica.",
-   "en": "Inntuitivo is the trade name under which {{0}}Ricardo Rojas Araya{{/0}}, an individual domiciled in San José, Costa Rica, operates.",
+  "27d43552c6a6": {
+   "es": "Inntuitivo es el nombre comercial de {{0}}Inntuitivo Inc.{{/0}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU.",
+   "en": "Inntuitivo is the trade name of {{0}}Inntuitivo Inc.{{/0}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA.",
    "tipo": "html"
   },
   "0dc28bf6622d": {
@@ -666,9 +666,9 @@
    "en": "{{0}}Inntuitivo: fixed price with unlimited users{{/0}}{{1}}✓{{/1}}",
    "tipo": "html"
   },
-  "219ea8385dfe": {
-   "es": "Última actualización: 2 de diciembre de 2026",
-   "en": "Last updated: December 2, 2026",
+  "dbe9efa8865c": {
+   "es": "Última actualización: 8 de diciembre de 2026",
+   "en": "Last updated: December 8, 2026",
    "tipo": "html"
   },
   "21a4c96f1c77": {
@@ -1045,11 +1045,6 @@
    "es": "No pudimos enviarlo. Vuelve a intentar.",
    "en": "We couldn't send it. Try again.",
    "tipo": "js"
-  },
-  "36f0fdd8f12a": {
-   "es": "{{0}}Dirección registrada:{{/0}} {{1}}{{/1}}",
-   "en": "{{0}}Registered address:{{/0}} {{1}}{{/1}}",
-   "tipo": "html"
   },
   "37720c0b4457": {
    "es": "{{0}}Inntuitivo: arma las listas y escribe cada correo sin que nadie lo opere{{/0}}{{1}}✓{{/1}}",
@@ -3086,9 +3081,9 @@
    "en": "A salesperson: writes the email, one by one",
    "tipo": "html"
   },
-  "a5da6eb51e01": {
-   "es": "Ricardo Rojas Araya — Inntuitivo{{0/}} San José, Costa Rica{{1/}} {{2}}info@inntuitivo.com{{/2}}",
-   "en": "Ricardo Rojas Araya — Inntuitivo{{0/}} San José, Costa Rica{{1/}} {{2}}info@inntuitivo.com{{/2}}",
+  "b52dca4d64f3": {
+   "es": "Inntuitivo Inc.{{0/}} Delaware, EE.UU.{{1/}} {{2}}info@inntuitivo.com{{/2}}",
+   "en": "Inntuitivo Inc.{{0/}} Delaware, USA{{1/}} {{2}}info@inntuitivo.com{{/2}}",
    "tipo": "html"
   },
   "a5f3b9e39004": {
@@ -3226,9 +3221,9 @@
    "en": "{{0}}Clay: no public data on whether it works in native Spanish{{/0}}{{1}}—{{/1}}",
    "tipo": "html"
   },
-  "ad8c69652775": {
-   "es": "Inntuitivo · San José, Costa Rica",
-   "en": "Inntuitivo · San José, Costa Rica",
+  "272108eec9b6": {
+   "es": "Inntuitivo Inc. · Delaware, EE.UU.",
+   "en": "Inntuitivo Inc. · Delaware, USA",
    "tipo": "html"
   },
   "ae86c2f40832": {
@@ -4421,9 +4416,9 @@
    "en": "With Microsoft, you just sign in with your account. If your company requires an administrator to approve the connection, we'll write to them for you and let you know when it's ready.",
    "tipo": "html"
   },
-  "edc7ea56c16c": {
-   "es": "{{0}}Responsable{{/0}} de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: {{1}}Ricardo Rojas Araya{{/1}}, persona física, con domicilio en San José, Costa Rica, que opera bajo el nombre comercial Inntuitivo.",
-   "en": "{{0}}Controller{{/0}} of the data of its users and customers, that is, of anyone who requests a trial, signs up for the service, or writes to us: {{1}}Ricardo Rojas Araya{{/1}}, a natural person, domiciled in San José, Costa Rica, operating under the trade name Inntuitivo.",
+  "a2fc33a4f8dc": {
+   "es": "{{0}}Responsable{{/0}} de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: {{1}}Inntuitivo Inc.{{/1}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU., que opera bajo el nombre comercial Inntuitivo.",
+   "en": "{{0}}Controller{{/0}} of the data of its users and customers, that is, of anyone who requests a trial, signs up for the service, or writes to us: {{1}}Inntuitivo Inc.{{/1}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA, operating under the trade name Inntuitivo.",
    "tipo": "html"
   },
   "eddda80d59a1": {
