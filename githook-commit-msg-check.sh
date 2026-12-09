@@ -76,6 +76,16 @@ echo "421 passed in 1.00s" > "$T/out/nuevo.log"; touch -t 203001010000 "$T/out/n
 pasa    "cita un log verde posterior al commit" "feat: z
 
 Verificado: out/nuevo.log (421 passed)"
+# 8-dic: una verify de un diff vacío no verifica, y un test listado como «fuera:» no se volvió a correr
+echo "VERIFY OK: diff vacío, nada que verificar (0 s)" > "$T/out/vacio.log"; touch -t 203001010000 "$T/out/vacio.log"
+rechaza "una verify de un diff vacío" "feat: z
+
+Verificado: out/vacio.log"
+printf '%s\n' "FAILED tests/test_x.py::t" "1 failed in 1.00s" > "$T/out/rojo1.log"; touch -t 202901010000 "$T/out/rojo1.log"
+printf '%s\n' "  fuera: tests/test_x.py" "VERIFY OK" > "$T/out/fuera.log"; touch -t 203001010000 "$T/out/fuera.log"
+rechaza "la verde posterior solo lo lista como «fuera»" "feat: z
+
+Verificado: out/rojo1.log (1 failed), out/fuera.log"
 # merge y enmiendas: los commits de preparación van sin hooks (core.hooksPath apagado solo para ellos)
 sg() { g -c core.hooksPath=/dev/null "$@"; }
 nuevo; sg commit -q -m base-codigo

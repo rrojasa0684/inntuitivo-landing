@@ -31,6 +31,7 @@ if [ ${#t} -ge 5 ]; then
                 elif [ -f "$rc" ] && [ "$(cat "$rc")" != "0" ]; then motivo="su código de salida ($rc) no es 0"
                 elif grep -q '^Modo paralelo' "$log" && [ "$(grep -cE '(passed|skipped|deselected|no tests ran).* in [0-9.]+s' "$log")" -lt 2 ]; then motivo="la suite no llegó a su segunda fase"
                 elif ! grep -qE '[0-9]+ passed.* in [0-9.]+s|VERIFICACIÓN: todo en verde|^VERIFY OK' "$log"; then motivo="ese log no termina con un resultado (abortó o no midió)"
+                elif [ -n "$codigo" ] && grep -q '^VERIFY OK: diff vacío' "$log"; then motivo="verificó un diff vacío (prepara los archivos con git add antes de verify)"
                 elif git diff --cached --name-only --no-renames $base | grep -vE '^docs/|\.md$' | { while read -r f; do [ "$f" -nt "$log" ] && exit 0; done; exit 1; }; then motivo="es más viejo que un archivo de este commit (es de otro código)"
                 else verdes="$verdes $log"
                 fi
@@ -41,7 +42,7 @@ if [ ${#t} -ge 5 ]; then
                 [ -n "$despues" ] || rechazar "«Verificado:» cita $r (con fallos) sin una corrida verde posterior."
                 # la verde posterior tiene que haber vuelto a correr lo que falló: nombra el archivo («Objetivo de pytest:») o es la suite completa
                 for f in $(grep -oE '(FAILED|ERROR) tests/[A-Za-z0-9_./-]+' "$r" | cut -d' ' -f2 | sort -u); do
-                    despues=""; for v in $verdes; do [ "$v" -nt "$r" ] && grep -qE "SUITE_VALIDADA huella|$f" "$v" && despues=1; done
+                    despues=""; for v in $verdes; do [ "$v" -nt "$r" ] && grep -qE "SUITE_VALIDADA huella|(Objetivo de pytest:|PYTEST_OBJETIVO=).*$f" "$v" && despues=1; done      # solo lo que se corrió: ni la lista del diff ni las líneas «fuera:»
                     [ -n "$despues" ] || rechazar "«Verificado:» cita $r y ninguna corrida verde posterior volvió a correr $f."
                 done
             done
