@@ -251,8 +251,8 @@
    "en": "{{0}}Your mailbox.{{/0}} You authorize Inntuitivo to send and read email from the mailbox you connect, solely for the purposes described in the {{1}}privacy policy{{/1}}. You are responsible for ensuring that your organization allows this connection. You can revoke it at any time; if you do, the agent pauses.",
    "tipo": "html"
   },
-  "239597b65c9d": {
-   "es": "The Autonomous Revenue Platform",
+  "adfb64a7b0d9": {
+   "es": "La plataforma autónoma de ventas",
    "en": "The Autonomous Revenue Platform",
    "tipo": "html"
   },
