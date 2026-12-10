@@ -8,12 +8,12 @@ import glob, hashlib, html, json, re, sys
 mal = []
 idx = open("index.html", encoding="utf-8").read()
 BLOQUEADOS = [
- "🎯 Para pymes y startups B2B que venden a empresas",
+ "The Autonomous Revenue Platform",   # 10-dic-2026, decisión de Ricardo: reemplaza a «🎯 Para pymes y startups B2B que venden a empresas»
  "Un agente de IA que <em>consigue clientes 24/7</em> mientras tú duermes&nbsp;🚀",
  "Pon tus ventas en órbita 🪐 de manera intuitiva 🚀",
  "🪐 Tu plataforma de agentes de IA más innovadora e inntuitiva ✨",
  "Agentes que trabajan por ti 24/7, en tu idioma, sin que aprendas nada técnico.",
- "Tu agente busca empresas en la web abierta, no en una base de datos comprada. Lee el sitio de cada una y escribe un correo que cita un dato real, con su fuente. Envía a ritmo humano, sin caer en spam, y te avisa solo cuando alguien responde en serio.",
+ "Tu equipo de ventas con IA. Tu agente busca empresas en la web abierta, no en una base de datos comprada. Lee el sitio de cada una y escribe un correo que cita un dato real, con su fuente. Envía a ritmo humano, sin caer en spam, y te avisa solo cuando alguien responde en serio.",
  "Quienes impulsan a Inntuitivo 🚀",
  "Empresas, startups, inversionistas, programas, plataformas y equipos con los que trabajamos para poner tu agente de IA en órbita. 🪐",
  "🪐 Partners",
@@ -28,7 +28,7 @@ def huella(ini, fin):
     if i < 0 or j < 0: return None
     b = re.sub(r"\s+", " ", re.sub(r"<!--.*?-->", "", idx[i:j + len(fin)], flags=re.S)).strip()
     return hashlib.sha256(b.encode()).hexdigest()
-HUELLAS = {"hero (con su panel)": ('<header class="hero">', "</header>", "909e7015560a1c7c5ea4e0bca97ec9a7adefc11e1c8d0e72b85e44bc0bbbeb9a"),
+HUELLAS = {"hero (con su panel)": ('<header class="hero">', "</header>", "32d32390b1a350a259d0ec005b02a4b8d375393185808e8737ac9e7ae5be7d68"),
            "partners (con su carrusel)": ('<section class="partners"', "</section>", "3d9fed73b1cccd9fae3c67745a2d96177065c373a891e1684c684cbe7a000b6a")}
 for nombre, (ini, fin, esperada) in HUELLAS.items():
     if huella(ini, fin) != esperada: mal.append(f"bloque bloqueado cambiado: {nombre} (si Ricardo aprobó el cambio, actualizar la huella)")
