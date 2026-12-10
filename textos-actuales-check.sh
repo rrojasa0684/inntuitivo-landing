@@ -8,7 +8,7 @@ import glob, hashlib, html, json, re, sys
 mal = []
 idx = open("index.html", encoding="utf-8").read()
 BLOQUEADOS = [
- "The Autonomous Revenue Platform",   # 10-dic-2026, decisión de Ricardo: reemplaza a «🎯 Para pymes y startups B2B que venden a empresas»
+ "La plataforma autónoma de ventas",   # 10-dic-2026, decisión de Ricardo: la categoría del hero en español (en /en/ sigue «The Autonomous Revenue Platform»); reemplaza a «🎯 Para pymes y startups B2B que venden a empresas»
  "Un agente de IA que <em>consigue clientes 24/7</em> mientras tú duermes&nbsp;🚀",
  "Pon tus ventas en órbita 🪐 de manera intuitiva 🚀",
  "🪐 Tu plataforma de agentes de IA más innovadora e inntuitiva ✨",
@@ -28,10 +28,10 @@ def huella(ini, fin):
     if i < 0 or j < 0: return None
     b = re.sub(r"\s+", " ", re.sub(r"<!--.*?-->", "", idx[i:j + len(fin)], flags=re.S)).strip()
     return hashlib.sha256(b.encode()).hexdigest()
-HUELLAS = {"hero (con su panel)": ('<header class="hero">', "</header>", "32d32390b1a350a259d0ec005b02a4b8d375393185808e8737ac9e7ae5be7d68"),
+HUELLAS = {"hero (con su panel)": ('<header class="hero">', "</header>", "de3e8e9953aec9ff61cd410a088914c43283383e362b6d3a26c35fa60dbbadf7"),
            "partners (con su carrusel)": ('<section class="partners"', "</section>", "3d9fed73b1cccd9fae3c67745a2d96177065c373a891e1684c684cbe7a000b6a")}
 for nombre, (ini, fin, esperada) in HUELLAS.items():
-    if huella(ini, fin) != esperada: mal.append(f"bloque bloqueado cambiado: {nombre} (si Ricardo aprobó el cambio, actualizar la huella)")
+    if huella(ini, fin) != esperada: mal.append(f"bloque bloqueado cambiado: {nombre} (si Ricardo aprobó el cambio, actualizar la huella; la de ahora es {huella(ini, fin)})")
 PROHIBIDAS = ["desde inntuitivo.com", "300 al mes", "modo plataforma", "infraestructura de Inntuitivo", "infraestructura de inntuitivo", "a mano", "25 contactos", "un clic", "un solo toque", "con un toque", "contactos"]   # 8-nov (#197): la palabra es «lead»; «contactos» solo en los usos de abajo
 # usos legítimos de "a mano" que no hablan del agente (no se tocan: fuera de lo aprobado)
 PERMITIDAS = ["Prospectar a mano", "selector armado a mano", "te ayudamos a mano", "Te escribo porque trabajo con despachos"]

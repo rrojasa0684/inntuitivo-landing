@@ -121,6 +121,15 @@ class Pruebas(unittest.TestCase):
         self.d = sitio(pagina=PAGINA.replace("Escribe tu sitio y", "Write your site and the"))
         self.assertTrue(any("inglés en la página en español" in e for e in self.revisar(self.d)))
 
+    def test_la_categoria_del_hero_en_ingles_en_la_pagina_en_espanol_falla(self):
+        # 10-dic-2026: la etiqueta de categoría del hero ya no es una frase permitida en español; en inglés sigue siéndolo.
+        self.d = sitio(pagina=PAGINA.replace("Escribe tu sitio y", "The Autonomous Revenue Platform. Escribe tu sitio y"))
+        self.assertTrue(any("inglés en la página en español" in e for e in self.revisar(self.d)))
+        real = Path(__file__).resolve().parents[2]
+        self.assertNotIn("The Autonomous Revenue Platform", i18n.cargar_permitidos(real))
+        self.assertIn('<span class="eyebrow">La plataforma autónoma de ventas</span>', (real / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('<span class="eyebrow">The Autonomous Revenue Platform</span>', (real / "en/index.html").read_text(encoding="utf-8"))
+
     def test_texto_de_javascript_sin_T_falla(self):
         self.d = sitio(pagina=PAGINA.replace("var c = 'btn btn-primario';", "var c = 'Intenta de nuevo en un momento.';"))
         self.assertTrue(any("JavaScript sin T" in e and "Intenta de nuevo" in e for e in self.revisar(self.d)))
