@@ -115,11 +115,11 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
     </div>
     <ul class="quepasa">
       <li><b>Your agent shuts off.</b> It stops prospecting and sending emails on your behalf.</li>
-      <li><b>Whatever is left in the queue is canceled.</b> No pending email goes out after this.</li>
+      <li><b>Pending emails are canceled.</b> None go out after this.</li>
       <li id="li-credencial"><b>We delete your mailbox access.</b> It's removed immediately, whether it's a permission or a password.</li>
       <li><b>Your CSV arrives.</b> The list of your prospects with their status, sent to your email. It's yours.</li>
     </ul>
-    <div class="irrev">⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual onboarding).</div>
+    <div class="irrev">⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual activation process).</div>
     <label class="check"><input type="checkbox" id="entiendo"> I understand this turns off my agent<span id="chk-credencial"> and deletes access to my mailbox</span>, and that it can't be undone.</label>
     <p class="segpaso">🔒 We'll send an email to <b id="correo_btn">your email address</b> to confirm it's you. <b>The cancellation is completed when you open the link in that email and confirm there</b> — this button doesn't cancel anything yet.</p>
     <button class="btn btn-baja" id="btnbaja" disabled>Send me the confirmation email</button>
@@ -133,7 +133,7 @@ p.sub{margin-top:14px;color:var(--tinta-suave);max-width:54ch}
   <h1>Confirm <em>your unsubscribe</em></h1>
   <p class="sub">You're one step away. Once you confirm, your agent shuts off and stops sending on your behalf — it's the final step, and it can't be undone.</p>
   <div class="panel">
-    <div class="irrev">⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual onboarding).</div>
+    <div class="irrev">⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual activation process).</div>
     <div class="motivo">
       <label for="motivo">What made you decide to cancel? <span class="opt">(optional)</span></label>
       <textarea id="motivo" rows="2" maxlength="2000" placeholder="One line is enough."></textarea>
@@ -251,7 +251,7 @@ $('btnfin').addEventListener('click',async()=>{
     if(demo==='generico'){errGenerico();return;}    // red/500/otro: sin culpar ni afirmar awareness
     mostrarConfirmar({dominio:'acme.com',correo:'a***a@acme.com'});return;
   }
-  if(!token){ver('error');return;}
+  if(!token){ver('antiguo');return;}   // 10-dic: sin enlace, se ofrece pedirlo con el correo (antes: callejón sin salida)
   // 2º paso (Token B, desde el correo de confirmación): mostrar el botón que hace el POST.
   // La baja NO ocurre al abrir este enlace — solo con el clic. Un escáner ve la página y ya.
   if(finalizar){ver('finalizar');return;}

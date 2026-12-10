@@ -251,9 +251,9 @@
    "en": "{{0}}Your mailbox.{{/0}} You authorize Inntuitivo to send and read email from the mailbox you connect, solely for the purposes described in the {{1}}privacy policy{{/1}}. You are responsible for ensuring that your organization allows this connection. You can revoke it at any time; if you do, the agent pauses.",
    "tipo": "html"
   },
-  "0ad5b959e3f2": {
-   "es": "🎯 Para pymes y startups B2B que venden a empresas",
-   "en": "🎯 For B2B SMBs and startups that sell to companies",
+  "239597b65c9d": {
+   "es": "The Autonomous Revenue Platform",
+   "en": "The Autonomous Revenue Platform",
    "tipo": "html"
   },
   "0b3412542cec": {
@@ -761,9 +761,9 @@
    "en": "{{0}}Pauses sending if bounces or complaints go up{{/0}} {{1}}Yes{{/1}} {{2}}{{3}}apollo.io/product/email-deliverability ↗{{/3}}{{/2}} {{4}}Accessed Nov 25, 2026.{{/4}} {{5}}The source mentions bounces, not complaints.{{/5}}",
    "tipo": "html"
   },
-  "275917ba46b2": {
-   "es": "Tu correo de pago",
-   "en": "Your billing email",
+  "e27484c8ea7e": {
+   "es": "Tu correo (el de tu pago o tu prueba)",
+   "en": "Your email (the one from your payment or trial)",
    "tipo": "html"
   },
   "27595f444646": {
@@ -1701,9 +1701,9 @@
    "en": "August",
    "tipo": "js"
   },
-  "5a6911ae0468": {
-   "es": "Tu agente busca empresas en la web abierta, no en una base de datos comprada. Lee el sitio de cada una y escribe un correo que cita un dato real, con su fuente. Envía a ritmo humano, sin caer en spam, y te avisa solo cuando alguien responde en serio.",
-   "en": "Your agent searches for companies on the open web, not in a purchased database. It reads each company's website and writes an email that cites a real fact, with its source. It sends at a human pace, without ending up in spam, and lets you know only when someone replies with genuine interest.",
+  "e4ba568de2b2": {
+   "es": "Tu equipo de ventas con IA. Tu agente busca empresas en la web abierta, no en una base de datos comprada. Lee el sitio de cada una y escribe un correo que cita un dato real, con su fuente. Envía a ritmo humano, sin caer en spam, y te avisa solo cuando alguien responde en serio.",
+   "en": "Your AI Revenue Team. Your agent searches for companies on the open web, not in a purchased database. It reads each company's website and writes an email that cites a real fact, with its source. It sends at a human pace, without ending up in spam, and lets you know only when someone replies with genuine interest.",
    "tipo": "html"
   },
   "5a6d1c612954": {
@@ -2291,9 +2291,9 @@
    "en": "You may have received an email written by an Inntuitivo agent on behalf of one of our customers. In that case, we process:",
    "tipo": "html"
   },
-  "789751ba0389": {
-   "es": "{{0}}Se anula lo que quede en cola.{{/0}} Ningún correo pendiente sale después de esto.",
-   "en": "{{0}}Whatever is left in the queue is canceled.{{/0}} No pending email goes out after this.",
+  "fa3a3c9f05ea": {
+   "es": "{{0}}Se cancelan los correos pendientes.{{/0}} Ninguno sale después de esto.",
+   "en": "{{0}}Pending emails are canceled.{{/0}} None go out after this.",
    "tipo": "html"
   },
   "794e357d3a2b": {
@@ -2911,9 +2911,9 @@
    "en": "{{0}}{{1}}✓{{/1}} Yes{{/0}} {{2}}{{3}}✕{{/3}} No{{/2}} {{4}}{{5}}—{{/5}} No public data, or only partial{{/4}}",
    "tipo": "html"
   },
-  "9c5557f458d4": {
-   "es": "⚠️ Es irreversible. Para volver, sería una alta nueva desde cero (el onboarding de siempre).",
-   "en": "⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual onboarding).",
+  "8e1782612c0b": {
+   "es": "⚠️ Es irreversible. Para volver, sería una alta nueva desde cero (el proceso de activación de siempre).",
+   "en": "⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual activation process).",
    "tipo": "html"
   },
   "9c63f0341e9c": {
@@ -4096,9 +4096,9 @@
    "en": "{{0}}WhatsApp (Meta){{/0}} — the channel for people who message us on WhatsApp.",
    "tipo": "html"
   },
-  "de41bba902ca": {
-   "es": "Si te hace sentido, con gusto te comparto un ejemplo concreto de cómo se vería para tu despacho.",
-   "en": "If this resonates with you, I'd be happy to share a concrete example of what it would look like for your firm.",
+  "cd964931f110": {
+   "es": "Si te parece útil, con gusto te comparto un ejemplo concreto de cómo se vería para tu despacho.",
+   "en": "If this sounds useful, I'd be happy to share a concrete example of what it would look like for your firm.",
    "tipo": "html"
   },
   "de7ee0a64ac6": {
