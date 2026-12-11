@@ -1,16 +1,6 @@
 {
  "version": 1,
  "entradas": {
-  "cccbd8ae87d5": {
-   "es": "Estados Unidos",
-   "en": "United States",
-   "tipo": "js"
-  },
-  "9d49f1489a17": {
-   "es": "En España el envío en frío corre bajo tu responsabilidad, y la prueba gratis no busca allí.",
-   "en": "In Spain, cold outreach is your own responsibility, and the free trial does not search there.",
-   "tipo": "js"
-  },
   "00588c36674d": {
    "es": "Ejemplo: tuempresa.com",
    "en": "Example: yourcompany.com",
@@ -186,6 +176,11 @@
    "en": "{{0}}GitHub{{/0}} — hosts this website.",
    "tipo": "html"
   },
+  "06a8fadaf4e5": {
+   "es": "Tu correo ya está conectado: tu agente envía hasta 10 correos en la prueba.",
+   "en": "Your email is already connected: your agent sends up to 10 emails during the trial.",
+   "tipo": "js"
+  },
   "070964fffc7c": {
    "es": "Un agente de IA que hace el trabajo de prospección de punta a punta: busca empresas de tu mercado en la web abierta, verifica que sean reales y que tengan un correo alcanzable, lee el sitio de cada una para encontrar algo específico de qué hablarles, escribe un correo distinto para cada una citando ese dato con su fuente, lo envía en tu nombre, da seguimiento, y te avisa solo cuando alguien responde en serio.",
    "en": "An AI agent that handles prospecting from start to finish: it searches the open web for companies in your market, verifies that they're real and have a reachable email, reads each one's website to find something specific to talk to them about, writes a different email for each one citing that detail with its source, sends it on your behalf, follows up, and lets you know only when someone replies in earnest.",
@@ -251,11 +246,6 @@
    "en": "{{0}}Your mailbox.{{/0}} You authorize Inntuitivo to send and read email from the mailbox you connect, solely for the purposes described in the {{1}}privacy policy{{/1}}. You are responsible for ensuring that your organization allows this connection. You can revoke it at any time; if you do, the agent pauses.",
    "tipo": "html"
   },
-  "adfb64a7b0d9": {
-   "es": "La plataforma autónoma de ventas",
-   "en": "The Autonomous Revenue Platform",
-   "tipo": "html"
-  },
   "0b3412542cec": {
    "es": "Un vendedor: revisa cuáles son reales y tienen a quién escribirle",
    "en": "One salesperson: checks which ones are real and have someone to write to",
@@ -300,11 +290,6 @@
    "es": "Leyendo tu sitio…",
    "en": "Reading your site…",
    "tipo": "js"
-  },
-  "27d43552c6a6": {
-   "es": "Inntuitivo es el nombre comercial de {{0}}Inntuitivo Inc.{{/0}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU.",
-   "en": "Inntuitivo is the trade name of {{0}}Inntuitivo Inc.{{/0}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA.",
-   "tipo": "html"
   },
   "0dc28bf6622d": {
    "es": "Después del primer pago, no se cobra nada más hasta el día 30.",
@@ -666,16 +651,6 @@
    "en": "{{0}}Inntuitivo: fixed price with unlimited users{{/0}}{{1}}✓{{/1}}",
    "tipo": "html"
   },
-  "dbe9efa8865c": {
-   "es": "Última actualización: 8 de diciembre de 2026",
-   "en": "Last updated: December 8, 2026",
-   "tipo": "html"
-  },
-  "f1615e65a651": {
-   "es": "Última actualización: 9 de diciembre de 2026",
-   "en": "Last updated: December 9, 2026",
-   "tipo": "html"
-  },
   "21a4c96f1c77": {
    "es": "Las condiciones bajo las que funciona Inntuitivo.",
    "en": "The terms under which Inntuitivo works.",
@@ -761,9 +736,9 @@
    "en": "{{0}}Pauses sending if bounces or complaints go up{{/0}} {{1}}Yes{{/1}} {{2}}{{3}}apollo.io/product/email-deliverability ↗{{/3}}{{/2}} {{4}}Accessed Nov 25, 2026.{{/4}} {{5}}The source mentions bounces, not complaints.{{/5}}",
    "tipo": "html"
   },
-  "e27484c8ea7e": {
-   "es": "Tu correo (el de tu pago o tu prueba)",
-   "en": "Your email (the one from your payment or trial)",
+  "272108eec9b6": {
+   "es": "Inntuitivo Inc. · Delaware, EE.UU.",
+   "en": "Inntuitivo Inc. · Delaware, USA",
    "tipo": "html"
   },
   "27595f444646": {
@@ -784,6 +759,11 @@
   "27cfb0f7a7ef": {
    "es": "Saludos,{{0/}}{{1}}[tu nombre — el agente firma como tú]{{/1}}",
    "en": "Best,{{0/}}{{1}}[your name — the agent signs as you]{{/1}}",
+   "tipo": "html"
+  },
+  "27d43552c6a6": {
+   "es": "Inntuitivo es el nombre comercial de {{0}}Inntuitivo Inc.{{/0}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU.",
+   "en": "Inntuitivo is the trade name of {{0}}Inntuitivo Inc.{{/0}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA.",
    "tipo": "html"
   },
   "281d64c566f9": {
@@ -909,6 +889,11 @@
   "2de71f8a942f": {
    "es": "✓ Avance guardado",
    "en": "✓ Progress saved",
+   "tipo": "js"
+  },
+  "2e303468268f": {
+   "es": "Tu agente ya está buscando tus clientes y redactando sus correos. Solo envía desde tu correo si lo conectas (hasta 10 correos en la prueba).",
+   "en": "Your agent is already searching for your customers and writing their emails. It only sends from your email if you connect it (up to 10 emails during the trial).",
    "tipo": "js"
   },
   "2e6591ecfe93": {
@@ -1134,6 +1119,11 @@
   "3a46d356bb8d": {
    "es": "No pudimos completar la baja",
    "en": "We couldn't complete your unsubscribe",
+   "tipo": "js"
+  },
+  "3a8461fbc6b5": {
+   "es": "<p class=\"nota\">En la prueba puedes seguir sin conectar: tu agente trabaja igual y no envía nada. Si lo conectas, envía hasta 10 correos desde tu correo; al activar sí hace falta.</p>",
+   "en": "<p class=\"nota\">During the trial you can continue without connecting: your agent works just the same and doesn't send anything. If you connect it, it sends up to 10 emails from your email; once you activate, connecting is required.</p>",
    "tipo": "js"
   },
   "3a909a793e35": {
@@ -1486,11 +1476,6 @@
    "en": "Inntuitivo: searches for companies on the open web",
    "tipo": "attr"
   },
-  "e1541f5e8e98": {
-   "es": "Estas condiciones se rigen por las leyes del Estado de Delaware, EE. UU. Cualquier disputa se someterá a los tribunales de San José, sin perjuicio de los derechos que la ley de tu país de residencia te reconozca como consumidor; esta cláusula no los limita.",
-   "en": "These terms are governed by the laws of the State of Delaware, USA. Any dispute will be submitted to the courts of San José, without prejudice to the rights that the law of your country of residence grants you as a consumer; this clause does not limit those rights.",
-   "tipo": "html"
-  },
   "4f301ed76356": {
    "es": "Conversaciones con quienes ya lo lograron",
    "en": "Conversations with people who have already done it",
@@ -1700,11 +1685,6 @@
    "es": "agosto",
    "en": "August",
    "tipo": "js"
-  },
-  "e4ba568de2b2": {
-   "es": "Tu equipo de ventas con IA. Tu agente busca empresas en la web abierta, no en una base de datos comprada. Lee el sitio de cada una y escribe un correo que cita un dato real, con su fuente. Envía a ritmo humano, sin caer en spam, y te avisa solo cuando alguien responde en serio.",
-   "en": "Your AI Revenue Team. Your agent searches for companies on the open web, not in a purchased database. It reads each company's website and writes an email that cites a real fact, with its source. It sends at a human pace, without ending up in spam, and lets you know only when someone replies with genuine interest.",
-   "tipo": "html"
   },
   "5a6d1c612954": {
    "es": "Contraseña",
@@ -2256,6 +2236,11 @@
    "en": "All of Latin America",
    "tipo": "js"
   },
+  "76d274798d01": {
+   "es": "Conecta tu correo cuando quieras para que tu agente envíe.",
+   "en": "Connect your email whenever you want so your agent can send.",
+   "tipo": "js"
+  },
   "77283de8ab61": {
    "es": "Si tenemos datos asociados, te llega un correo para confirmar el borrado. El enlace vence en 48 horas y nada se borra hasta que lo confirmes.",
    "en": "If we have data associated with you, you'll receive an email to confirm the deletion. The link expires in 48 hours, and nothing is deleted until you confirm it.",
@@ -2289,11 +2274,6 @@
   "785c4cfdd029": {
    "es": "Es posible que hayas recibido un correo escrito por un agente de Inntuitivo en nombre de uno de nuestros clientes. En ese caso tratamos:",
    "en": "You may have received an email written by an Inntuitivo agent on behalf of one of our customers. In that case, we process:",
-   "tipo": "html"
-  },
-  "fa3a3c9f05ea": {
-   "es": "{{0}}Se cancelan los correos pendientes.{{/0}} Ninguno sale después de esto.",
-   "en": "{{0}}Pending emails are canceled.{{/0}} None go out after this.",
    "tipo": "html"
   },
   "794e357d3a2b": {
@@ -2681,6 +2661,11 @@
    "en": "Advice Legal",
    "tipo": "attr"
   },
+  "8e1782612c0b": {
+   "es": "⚠️ Es irreversible. Para volver, sería una alta nueva desde cero (el proceso de activación de siempre).",
+   "en": "⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual activation process).",
+   "tipo": "html"
+  },
   "8e4663cacc63": {
    "es": "{{0}}Inntuitivo: muestra la fuente de cada dato{{/0}}{{1}}✓{{/1}}",
    "en": "{{0}}Inntuitivo: shows the source of each data point{{/0}}{{1}}✓{{/1}}",
@@ -2911,11 +2896,6 @@
    "en": "{{0}}{{1}}✓{{/1}} Yes{{/0}} {{2}}{{3}}✕{{/3}} No{{/2}} {{4}}{{5}}—{{/5}} No public data, or only partial{{/4}}",
    "tipo": "html"
   },
-  "8e1782612c0b": {
-   "es": "⚠️ Es irreversible. Para volver, sería una alta nueva desde cero (el proceso de activación de siempre).",
-   "en": "⚠️ This is irreversible. To come back, you'd have to sign up again from scratch (the usual activation process).",
-   "tipo": "html"
-  },
   "9c63f0341e9c": {
    "es": "Tu dominio",
    "en": "Your domain",
@@ -2940,6 +2920,11 @@
    "es": "Inntuitivo — Un agente de IA que consigue clientes por ti",
    "en": "Inntuitivo — An AI agent that wins customers for you",
    "tipo": "html"
+  },
+  "9d49f1489a17": {
+   "es": "En España el envío en frío corre bajo tu responsabilidad, y la prueba gratis no busca allí.",
+   "en": "In Spain, cold outreach is your own responsibility, and the free trial does not search there.",
+   "tipo": "js"
   },
   "9d4ac43d5e24": {
    "es": "Venezuela",
@@ -3051,6 +3036,11 @@
    "en": "Your customers are large corporations —banks, multinationals, chains— that don't publish a reachable contact.",
    "tipo": "html"
   },
+  "a2fc33a4f8dc": {
+   "es": "{{0}}Responsable{{/0}} de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: {{1}}Inntuitivo Inc.{{/1}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU., que opera bajo el nombre comercial Inntuitivo.",
+   "en": "{{0}}Controller{{/0}} of the data of its users and customers, that is, of anyone who requests a trial, signs up for the service, or writes to us: {{1}}Inntuitivo Inc.{{/1}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA, operating under the trade name Inntuitivo.",
+   "tipo": "html"
+  },
   "a352227b0236": {
    "es": "{{0}}Prueba gratis:{{/0}} guardamos tu sitio, tu correo de trabajo y los leads que tu agente encuentra, solo para mostrártelos en tu panel. Se borran a los 14 días si no activas, o pasan a tu cuenta si activas. Los datos de empresas y personas que aparecen como leads son datos profesionales públicos, con su fuente.",
    "en": "{{0}}Free trial:{{/0}} we save your website, your work email, and the leads your agent finds, only to show them to you in your dashboard. They are deleted after 14 days if you don't activate, or move to your account if you do. The data on companies and people that appear as leads is public professional data, with its source.",
@@ -3084,11 +3074,6 @@
   "a4a948ca99a2": {
    "es": "Un vendedor: escribe el correo, uno por uno",
    "en": "A salesperson: writes the email, one by one",
-   "tipo": "html"
-  },
-  "b52dca4d64f3": {
-   "es": "Inntuitivo Inc.{{0/}} Delaware, EE.UU.{{1/}} {{2}}info@inntuitivo.com{{/2}}",
-   "en": "Inntuitivo Inc.{{0/}} Delaware, USA{{1/}} {{2}}info@inntuitivo.com{{/2}}",
    "tipo": "html"
   },
   "a5f3b9e39004": {
@@ -3226,9 +3211,9 @@
    "en": "{{0}}Clay: no public data on whether it works in native Spanish{{/0}}{{1}}—{{/1}}",
    "tipo": "html"
   },
-  "272108eec9b6": {
-   "es": "Inntuitivo Inc. · Delaware, EE.UU.",
-   "en": "Inntuitivo Inc. · Delaware, USA",
+  "adfb64a7b0d9": {
+   "es": "La plataforma autónoma de ventas",
+   "en": "The Autonomous Revenue Platform",
    "tipo": "html"
   },
   "ae86c2f40832": {
@@ -3331,6 +3316,11 @@
    "en": "Founder · AI & Data Product Manager",
    "tipo": "html"
   },
+  "b52dca4d64f3": {
+   "es": "Inntuitivo Inc.{{0/}} Delaware, EE.UU.{{1/}} {{2}}info@inntuitivo.com{{/2}}",
+   "en": "Inntuitivo Inc.{{0/}} Delaware, USA{{1/}} {{2}}info@inntuitivo.com{{/2}}",
+   "tipo": "html"
+  },
   "b55bae518cfb": {
    "es": "unos 3 minutos",
    "en": "about 3 minutes",
@@ -3340,6 +3330,11 @@
    "es": "Grok: sin dato público sobre si tiene precio fijo con usuarios ilimitados",
    "en": "Grok: no public data on whether it has fixed pricing with unlimited users",
    "tipo": "attr"
+  },
+  "b649e36d56fd": {
+   "es": "Sí. Escribes tu sitio y tu agente hace el trabajo con tu empresa: busca a tus clientes ideales, verifica cada correo, busca a quien decide y, cuando su nombre es público, te dice quién es. Redacta el correo, con la fuente de cada dato. La prueba trae 6 créditos gratis (1 crédito = 1 lead completo) y solo envía desde tu correo si lo conectas (hasta 10 correos en la prueba). Si no activas, tu prueba se borra a los 14 días.",
+   "en": "Yes. You enter your website and your agent does the work with your company: it finds your ideal customers, verifies every email, finds the decision-maker and, when their name is public, tells you who it is. It writes the email, with the source for each piece of data. The trial comes with 6 free credits (1 credit = 1 complete lead) and only sends from your email if you connect it (up to 10 emails during the trial). If you don't activate, your trial is deleted after 14 days.",
+   "tipo": "mixto"
   },
   "b651bad45e08": {
    "es": "{{0}}Datos de contacto y facturación:{{/0}} nombre, correo electrónico, sitio web y el identificador de suscripción que nos devuelve PayPal. No almacenamos números de tarjeta: el pago lo procesa PayPal íntegramente.",
@@ -3751,6 +3746,11 @@
    "en": "Your agent is now connected to your email and is starting to look for clients for you. We'll let you know by email when someone replies.",
    "tipo": "html"
   },
+  "cccbd8ae87d5": {
+   "es": "Estados Unidos",
+   "en": "United States",
+   "tipo": "js"
+  },
   "cd071bb3b1c3": {
    "es": "Tu agente: $45 al mes, sin importar cuántos seas, pensado para quien no tiene equipo de ventas",
    "en": "Your agent: $45 a month, no matter how many of you there are, designed for those without a sales team",
@@ -3764,6 +3764,11 @@
   "cd18bd87e405": {
    "es": "Revisa cómo se ve y confirma. Si no la cambias, la dejamos así a los tres días.",
    "en": "Check how it looks and confirm. If you don't change it, we'll leave it as is after three days.",
+   "tipo": "html"
+  },
+  "cd964931f110": {
+   "es": "Si te parece útil, con gusto te comparto un ejemplo concreto de cómo se vería para tu despacho.",
+   "en": "If this sounds useful, I'd be happy to share a concrete example of what it would look like for your firm.",
    "tipo": "html"
   },
   "cd96bc958a80": {
@@ -4036,6 +4041,11 @@
    "en": "{{0}}Grok: no public data on whether it has fixed pricing with unlimited users{{/0}}{{1}}—{{/1}}",
    "tipo": "html"
   },
+  "dbe9efa8865c": {
+   "es": "Última actualización: 8 de diciembre de 2026",
+   "en": "Last updated: December 8, 2026",
+   "tipo": "html"
+  },
   "dca7728abc86": {
    "es": "👨‍🚀 Quién construye tu agente",
    "en": "👨‍🚀 Who builds your agent",
@@ -4094,11 +4104,6 @@
   "de3d5ce46969": {
    "es": "{{0}}WhatsApp (Meta){{/0}} — el canal de quien nos escribe por WhatsApp.",
    "en": "{{0}}WhatsApp (Meta){{/0}} — the channel for people who message us on WhatsApp.",
-   "tipo": "html"
-  },
-  "cd964931f110": {
-   "es": "Si te parece útil, con gusto te comparto un ejemplo concreto de cómo se vería para tu despacho.",
-   "en": "If this sounds useful, I'd be happy to share a concrete example of what it would look like for your firm.",
    "tipo": "html"
   },
   "de7ee0a64ac6": {
@@ -4201,6 +4206,11 @@
    "en": "It's a salesperson.",
    "tipo": "html"
   },
+  "e1541f5e8e98": {
+   "es": "Estas condiciones se rigen por las leyes del Estado de Delaware, EE. UU. Cualquier disputa se someterá a los tribunales de San José, sin perjuicio de los derechos que la ley de tu país de residencia te reconozca como consumidor; esta cláusula no los limita.",
+   "en": "These terms are governed by the laws of the State of Delaware, USA. Any dispute will be submitted to the courts of San José, without prejudice to the rights that the law of your country of residence grants you as a consumer; this clause does not limit those rights.",
+   "tipo": "html"
+  },
   "e181f2e6f40a": {
    "es": "{{0}}Clay: busca a quien decide{{/0}}{{1}}✓{{/1}}",
    "en": "{{0}}Clay: finds the decision-maker{{/0}}{{1}}✓{{/1}}",
@@ -4224,6 +4234,11 @@
   "e22030aa9c59": {
    "es": "{{0}}DigitalOcean{{/0}} — el servidor donde corre el sistema, en Estados Unidos.",
    "en": "{{0}}DigitalOcean{{/0}} — the server where the system runs, in the United States.",
+   "tipo": "html"
+  },
+  "e27484c8ea7e": {
+   "es": "Tu correo (el de tu pago o tu prueba)",
+   "en": "Your email (the one from your payment or trial)",
    "tipo": "html"
   },
   "e293aa3bffb2": {
@@ -4266,6 +4281,11 @@
    "en": "Provide the service: find companies that fit your customer profile, research them, write the emails and send them on your behalf (from your own email address).",
    "tipo": "html"
   },
+  "e4ba568de2b2": {
+   "es": "Tu equipo de ventas con IA. Tu agente busca empresas en la web abierta, no en una base de datos comprada. Lee el sitio de cada una y escribe un correo que cita un dato real, con su fuente. Envía a ritmo humano, sin caer en spam, y te avisa solo cuando alguien responde en serio.",
+   "en": "Your AI Revenue Team. Your agent searches for companies on the open web, not in a purchased database. It reads each company's website and writes an email that cites a real fact, with its source. It sends at a human pace, without ending up in spam, and lets you know only when someone replies with genuine interest.",
+   "tipo": "html"
+  },
   "e4fcc194f8ff": {
    "es": "Agentes que trabajan por ti 24/7, en tu idioma, sin que aprendas nada técnico.",
    "en": "Agents that work for you 24/7, in your language, without you having to learn anything technical.",
@@ -4305,6 +4325,11 @@
    "es": "{{0}}1{{/0}}{{1}}Tú · 30 segundos{{/1}}{{2}}🌐{{/2}}",
    "en": "{{0}}1{{/0}}{{1}}You · 30 seconds{{/1}}{{2}}🌐{{/2}}",
    "tipo": "html"
+  },
+  "e7d1faaeda6a": {
+   "es": "Prueba gratis — solo enviamos desde tu correo si lo conectas (hasta 10 correos) y no cobramos hasta que actives.",
+   "en": "Try it free — we only send from your email if you connect it (up to 10 emails) and we don't charge until you activate.",
+   "tipo": "js"
   },
   "e7d34f8531b1": {
    "es": "<p class=\"nota\">Actívala desde el panel de tu proveedor de correo.</p>",
@@ -4421,11 +4446,6 @@
    "en": "With Microsoft, you just sign in with your account. If your company requires an administrator to approve the connection, we'll write to them for you and let you know when it's ready.",
    "tipo": "html"
   },
-  "a2fc33a4f8dc": {
-   "es": "{{0}}Responsable{{/0}} de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: {{1}}Inntuitivo Inc.{{/1}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU., que opera bajo el nombre comercial Inntuitivo.",
-   "en": "{{0}}Controller{{/0}} of the data of its users and customers, that is, of anyone who requests a trial, signs up for the service, or writes to us: {{1}}Inntuitivo Inc.{{/1}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA, operating under the trade name Inntuitivo.",
-   "tipo": "html"
-  },
   "eddda80d59a1": {
    "es": "Tu dominio ya está protegido.",
    "en": "Your domain is already protected.",
@@ -4490,6 +4510,11 @@
    "es": "el correo con el que te suscribiste o pediste tu prueba",
    "en": "the email you signed up with",
    "tipo": "attr"
+  },
+  "f1615e65a651": {
+   "es": "Última actualización: 9 de diciembre de 2026",
+   "en": "Last updated: December 9, 2026",
+   "tipo": "html"
   },
   "f18bb700672b": {
    "es": "Quién lo opera",
@@ -4591,6 +4616,11 @@
    "en": "The two halves of the same funnel. 🚀",
    "tipo": "html"
   },
+  "fa3a3c9f05ea": {
+   "es": "{{0}}Se cancelan los correos pendientes.{{/0}} Ninguno sale después de esto.",
+   "en": "{{0}}Pending emails are canceled.{{/0}} None go out after this.",
+   "tipo": "html"
+  },
   "fa928891a954": {
    "es": "Tu cargo",
    "en": "Your job title",
@@ -4609,6 +4639,11 @@
   "fb7415f76d7e": {
    "es": "15. Contacto",
    "en": "15. Contact",
+   "tipo": "html"
+  },
+  "fb87052dd14e": {
+   "es": "Escribe tu sitio y tu agente hace el trabajo con tu empresa. Solo envía desde tu correo si lo conectas (hasta 10 correos en la prueba).",
+   "en": "Enter your website and your agent does the work with your company. It only sends from your email if you connect it (up to 10 emails during the trial).",
    "tipo": "html"
   },
   "fc1573565279": {

@@ -409,10 +409,10 @@ function activarPrueba(){
   pruebaModo=true;
   if($('demo-franja'))return;
   const f=document.createElement('div');f.className='demo-franja';f.id='prueba-franja';f.setAttribute('role','status');
-  f.textContent=T('Prueba gratis — no enviamos nada ni cobramos hasta que actives.');
+  f.textContent=T('Prueba gratis — solo enviamos desde tu correo si lo conectas (hasta 10 correos) y no cobramos hasta que actives.');
   document.body.insertBefore(f,document.body.firstChild);
   const b=document.createElement('div');b.id='prueba-saltar';
-  b.innerHTML=T('<p class="nota">En la prueba puedes seguir sin conectar: tu agente trabaja igual y no se envía nada. Al activar sí hace falta tu correo.</p>')
+  b.innerHTML=T('<p class="nota">En la prueba puedes seguir sin conectar: tu agente trabaja igual y no envía nada. Si lo conectas, envía hasta 10 correos desde tu correo; al activar sí hace falta.</p>')
    +'<div id="resultado-saltar" class="resultado" role="status" aria-live="polite"></div>';
   document.querySelector('#step3 .panel').appendChild(b);
   // #194: un solo «Lo hago después», justo bajo «Conectar mi correo» (el de la prueba no manda enlaces por correo: sigue de una vez)
@@ -487,13 +487,13 @@ $('firma-logo-archivo').addEventListener('change',function(){const inp=this,f=in
     if(d.ok){res($('firma-r'),'ok','',escapa(T('Cambiamos tu logo.')));firmaPintar(d,true);}else fallo(d.mensaje||T('No pudimos usar esa imagen.'));};rd.readAsDataURL(f);});
 
 function pantalla(p){['p-firma','p-dns','p-listo'].forEach(function(x){$(x).classList.toggle('oculto',x!==p);});marcarPaso(p==='p-listo'?6:4);window.scrollTo(0,0);if(p==='p-listo'&&pruebaModo)textoListoPrueba();}
-// #189: en la prueba no se envía nada y el correo puede no estar conectado ("Lo conecto al activar"): «Listo» lo dice tal cual, sin prometer envíos ni avisos de respuestas.
-const TEXTO_LISTO_PRUEBA=T('Tu agente ya está buscando tus clientes y redactando sus correos. No envía nada hasta que actives.');
+// #189 (10-dic): en la prueba el correo puede no estar conectado; sin él no se envía nada y con él salen hasta 10 correos: «Listo» lo dice tal cual, sin prometer avisos de respuestas.
+const TEXTO_LISTO_PRUEBA=T('Tu agente ya está buscando tus clientes y redactando sus correos. Solo envía desde tu correo si lo conectas (hasta 10 correos en la prueba).');
 async function textoListoPrueba(){
   $('final-msg').textContent=TEXTO_LISTO_PRUEBA;
   let ok=null;try{const r=await pedir(API+'/onboarding/'+encodeURIComponent(token)+'/estado');const d=await r.json();ok=!!(d.buzon&&d.buzon.mailbox_ok);}catch(e){}
   if(ok===null)return;
-  $('final-msg').textContent=TEXTO_LISTO_PRUEBA+' '+(ok?T('Tu correo ya está conectado y listo para cuando actives.'):T('Conectas tu correo al activar.'));
+  $('final-msg').textContent=TEXTO_LISTO_PRUEBA+' '+(ok?T('Tu correo ya está conectado: tu agente envía hasta 10 correos en la prueba.'):T('Conecta tu correo cuando quieras para que tu agente envíe.'));
 }
 async function mostrarFinal(firmaEstado){
   clearInterval(sondeo);ver('final');
