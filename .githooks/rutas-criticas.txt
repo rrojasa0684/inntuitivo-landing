@@ -19,3 +19,4 @@
 ^\.github/workflows/(ci|githook-check)\.yml$
 ^app/legal_pagina\.py$
 ^legal-prueba-(aplicar\.mjs|publicar\.sh|catalogo\.py)$
+^ops/hook-bash\.sh$
