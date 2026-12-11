@@ -40,6 +40,21 @@ if (typeof window !== 'undefined') {
       if (d === 'en') { window.__irAEn = true; location.replace('/en/' + location.search + location.hash); }      // 4-dic: la visita se cuenta en /en/, no también aquí (Umami contaba el inglés dos veces)
     }
     if (document.documentElement.hasAttribute('data-404') && ruta.indexOf('/en/') === 0 && ruta !== '/en/404.html') location.replace('/en/404.html');
+    // 11-dic-2026: el texto legal de la prueba que envía (términos §7 y privacidad) se publica SOLO cuando Ricardo aprueba la decisión en el panel: el motor responde 404 antes y la página queda con el texto vigente.
+    if (/(^|\/)(terminos|privacidad)(\.html)?$/.test(ruta) && window.fetch) {
+      var en = document.documentElement.lang === 'en';
+      fetch('https://api.inntuitivo.com/legal/prueba-envia', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+        if (!t) return;
+        var ps = document.getElementsByTagName('p'), vieja = en ? 'No emails are sent during the trial.' : 'Durante la prueba no se envía ningún correo.', i, p;
+        for (i = 0; i < ps.length; i++) {
+          p = ps[i];
+          if (t[en ? 'terminos_en' : 'terminos_es'] && p.textContent.indexOf(vieja) >= 0 && p.children.length === 0) p.textContent = p.textContent.replace(vieja, t[en ? 'terminos_en' : 'terminos_es']);
+          else if (t[en ? 'privacidad_en' : 'privacidad_es'] && p.firstElementChild && p.firstElementChild.textContent === (en ? 'Free trial:' : 'Prueba gratis:') && !p.getAttribute('data-legal')) {
+            p.setAttribute('data-legal', '1'); p.appendChild(document.createTextNode(' ' + t[en ? 'privacidad_en' : 'privacidad_es']));
+          }
+        }
+      }).catch(function () { /* sin respuesta: queda el texto vigente */ });
+    }
   })();
 }
 if (typeof module !== 'undefined') module.exports = { elegirIdioma: elegirIdioma };
