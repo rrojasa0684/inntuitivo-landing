@@ -1,0 +1,53 @@
+$ bash breakpoints-check.sh
+  -> rc=0 (0 s)
+$ bash cta-activacion-fuera-de-sitio-check.sh
+  -> rc=0 (0 s)
+$ bash cta-color-por-accion-check.sh
+  -> rc=0 (0 s)
+$ bash geo-paises-compartidos-check.sh
+  -> rc=0 (0 s)
+$ bash precio-competencia-check.sh
+  -> rc=0 (0 s)
+$ bash textos-actuales-check.sh
+  -> rc=0 (1 s)
+$ bash pipefail-grep-check.sh
+  -> rc=0 (0 s)
+$ bash demo-onboarding-check.sh
+  -> rc=0 (0 s)
+$ bash readme-nombres-check.sh
+  -> rc=0 (0 s)
+$ bash zonas-bloqueadas-check.sh
+  -> rc=0 (0 s)
+$ bash zonas-bloqueadas-prueba.sh
+  -> rc=0 (3 s)
+$ bash colores-marca-check.sh
+  -> rc=0 (1 s)
+$ bash colores-marca-prueba.sh
+  -> rc=0 (2 s)
+$ bash limpiar-playwright-cli-prueba.sh
+  -> rc=0 (1 s)
+$ bash ops/avisar-lista-check.sh
+  -> rc=0 (0 s)
+$ bash ops/workflows-check-prueba.sh
+  -> rc=0 (1 s)
+$ bash ops/workflows-check.sh
+  -> rc=0 (5 s)
+$ bash datos-plan-limite-publicar-prueba.sh
+  -> rc=0 (9 s)
+$ bash baseline-umami-check.sh
+  -> rc=0 (10 s)
+$ bash i18n-prueba.sh
+  -> rc=0 (2 s)
+$ bash i18n-check.sh
+  -> rc=0 (4 s)
+$ python3 ops/version-cache.py --check
+  -> rc=0
+$ enlaces internos de las páginas (href locales deben existir)
+  -> 81 enlaces revisados
+$ cada página pública que no es la portada tiene «← Volver a inntuitivo.com»
+  -> 12 páginas revisadas
+$ «Borrar mis datos» del pie abre en pestaña nueva (target="_blank" y rel con noopener)
+  -> 1 enlaces del pie revisados
+RECUERDA: si hay algo visible nuevo, patrón existente + capturas a 390 y 1280 revisadas por un subagente sin contexto, antes de publicar.
+VERIFY duración=40 s tope=180 s
+VERIFY OK

@@ -5,7 +5,7 @@ set -uo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"; HOOK="$D/commit-msg"; [ -f "$HOOK" ] || HOOK="$D/.githooks/commit-msg"
 T="$(mktemp -d)"; trap 'find "$T" -depth -delete' EXIT; fallos=0
 g() { git -C "$T" -c user.name=t -c user.email=t@t.test "$@"; }
-git -C "$T" init -q -b main; mkdir "$T/.githooks"; cp "$HOOK" "$T/.githooks/commit-msg"; chmod +x "$T/.githooks/commit-msg"
+git -C "$T" init -q -b main; mkdir "$T/.githooks"; cp "$HOOK" "$T/.githooks/commit-msg"; chmod +x "$T/.githooks/commit-msg"; [ ! -f "$(dirname "$HOOK")/rutas-criticas.txt" ] || cp "$(dirname "$HOOK")/rutas-criticas.txt" "$T/.githooks/rutas-criticas.txt"      # (11-dic) desde que la lista vive en su archivo, el hook la lee de al lado
 n=0; nuevo() { n=$((n+1)); echo "$n" > "$T/f$n"; g add "f$n"; }
 nuevo_doc() { n=$((n+1)); echo "$n" > "$T/d$n.md"; g add "d$n.md"; }
 prepara=nuevo
