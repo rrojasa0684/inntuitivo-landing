@@ -142,7 +142,7 @@ try {
       if (m.forzada !== 4) fallas.push(`${e}: el chequeo no detectó una etiqueta de 4 líneas (midió ${m.forzada})`);
     }
     // el desplegable abre con un toque y muestra las fuentes y la tabla detallada
-    await page.click('.dec-detalle > summary'); await page.waitForTimeout(350);
+    await page.click('.dec-detalle > summary'); await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity));      // 11-dic: la espera fija de 350 ms fallaba en CI contra la transición de .25 s del «+»; se espera a que terminen las animaciones
     const ab = await page.evaluate(() => { const d = document.querySelector('.dec-detalle'), sum = d.querySelector(':scope > summary'), a = getComputedStyle(sum, '::after'), h = sum.getBoundingClientRect().height;
       return { abierto: d.open, fuentes: [...d.querySelectorAll('.cmp-fuentes li')].every((l) => l.offsetParent), desborda: document.documentElement.scrollWidth > innerWidth || d.scrollWidth > d.clientWidth + 1,
         sumAlto: h, masTop: parseFloat(a.top), masTransf: a.transform, grupos: d.querySelectorAll('h4.dec-h4').length, lineas: d.querySelectorAll('.cmp-fuentes li').length, sumBorde: getComputedStyle(sum).borderTopWidth, contrasteBajo: ['.cmp-fuentes li', '.fu-cap', '.fu-marca', '.fu-fecha', '.cmp-fuentes a', '.fu-pie'].map((q) => [q, window.__contraste(d.querySelector(q))]).filter(([, c]) => c < 4.5).map(([q, c]) => q + ' ' + c.toFixed(2)), enlaceAlto: Math.min(...[...d.querySelectorAll('.cmp-fuentes a')].map((x) => x.getBoundingClientRect().height)) }; });
