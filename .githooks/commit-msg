@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # commit-msg (21-nov-2026): todo mensaje de commit lleva una línea «Verificado: ...» (qué se corrió y qué se vio) o «Verificado: ninguna — porque ...». Exentos: los merges de git (los reconoce por MERGE_HEAD, no por el asunto: un commit normal que empieza con «Merge » sí lleva la línea).
 # Los commits de bots en GitHub Actions no pasan por este hook (es local). Se activa con core.hooksPath=.githooks. Nunca saltarlo. Lo prueba githook-commit-msg-check.sh.
-[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+if [ -f "$(git rev-parse --git-path MERGE_HEAD)" ]; then      # un merge solo se exime si su árbol es el que git calcula Y lo que se fusiona está en una rama (un commit de git stash o un MERGE_HEAD fabricado, no; un merge con cambios añadidos, tampoco)
+    [ -n "$(git for-each-ref --contains MERGE_HEAD refs/heads refs/remotes 2>/dev/null | head -n 1)" ] && [ "$(git write-tree 2>/dev/null)" = "$(git merge-tree --write-tree HEAD MERGE_HEAD 2>/dev/null | head -n 1)" ] && exit 0
+fi
 cuerpo=$(grep -v '^#' "$1")
 t=$(printf '%s\n' "$cuerpo" | grep -E '^Verificado: ' | tail -n 1 | sed 's/^Verificado: *//')
 rechazar() { echo "COMMIT RECHAZADO: $1" >&2; exit 1; }
@@ -11,7 +13,10 @@ case " $padre " in *" --am"*) base=$(git rev-parse -q --verify 'HEAD^' || git ha
 codigo=$(git -c core.quotePath=false diff --cached --name-only --no-renames $base | grep -v -E '^docs/|\.md$' || true)
 # 11-dic-2026 (Ricardo): un commit CRÍTICO (WhatsApp/info@, pagos, bajas o seguridad) lleva las dos revisiones: ECC (code-reviewer y security-reviewer, y python-reviewer si toca Python) y Opus (revisor-adversarial). Lo que se comprueba es la
 # línea del mensaje («Revisión ECC: ...» y «Revisión Opus: ...»); el hook no puede probar que la revisión ocurrió (mismo límite que `tests/huella_agente.json`).
-critico=$(printf '%s\n' "$codigo" | grep -E '^app/(whatsapp|inbox|billing)/|^app/(baja_un_toque|baja_interesado|supresion|privacidad|borrado|retencion|pie_legal|idioma_prospecto|net_seguro|html_seguro|firma)\.py$|^app/generation/guardrails\.py$|^app/sending/cancelacion\.py$|^ops/(rotar|verificar)-secreto\.sh$|^app/webhooks/server\.py$|^app/sending/resend_webhook\.py$|^app/admin_routes\.py$|^\.githooks/|^\.claude/settings\.json$|^ops/control_edicion\.py$|^app/secretos\.py$' || true)
+lista="$(mktemp)"; trap 'rm -f "$lista"' EXIT      # 11-dic: la lista vive en .githooks/rutas-criticas.txt; se juzga con la de HEAD unida a la del árbol (un commit no debilita la lista con la que se le juzga)
+{ git show HEAD:.githooks/rutas-criticas.txt 2>/dev/null; cat "$(dirname "$0")/rutas-criticas.txt" 2>/dev/null; } > "$lista"
+[ -s "$lista" ] || rechazar "falta la lista de rutas críticas (.githooks/rutas-criticas.txt): bash ops/hooks-verificar.sh la restaura"
+critico=$(printf '%s\n' "$codigo" | grep -E -f "$lista"); st=$?; [ "$st" -le 1 ] || rechazar "la lista de rutas críticas tiene una expresión inválida: bash ops/hooks-verificar.sh la restaura"
 if [ -n "$critico" ]; then
     ecc=$(printf '%s\n' "$cuerpo" | grep -E '^Revisión ECC: ' | tail -n 1); opus=$(printf '%s\n' "$cuerpo" | grep -E '^Revisión Opus: ' | tail -n 1)
     # formato exacto (una línea con otras palabras, como «pendiente» o «sin», no cuenta): «Revisión ECC: code-reviewer, security-reviewer[, python-reviewer]» y «Revisión Opus: revisor-adversarial»
