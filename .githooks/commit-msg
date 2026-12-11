@@ -9,6 +9,19 @@ rechazar() { echo "COMMIT RECHAZADO: $1" >&2; exit 1; }
 base=""; padre=$( { tr '\0' ' ' < "/proc/$PPID/cmdline" || ps -o args= -p "$PPID"; } 2>/dev/null )
 case " $padre " in *" --am"*) base=$(git rev-parse -q --verify 'HEAD^' || git hash-object -t tree /dev/null) ;; esac
 codigo=$(git -c core.quotePath=false diff --cached --name-only --no-renames $base | grep -v -E '^docs/|\.md$' || true)
+# 11-dic-2026 (Ricardo): un commit CRÍTICO (WhatsApp/info@, pagos, bajas o seguridad) lleva las dos revisiones: ECC (code-reviewer y security-reviewer, y python-reviewer si toca Python) y Opus (revisor-adversarial). Lo que se comprueba es la
+# línea del mensaje («Revisión ECC: ...» y «Revisión Opus: ...»); el hook no puede probar que la revisión ocurrió (mismo límite que `tests/huella_agente.json`).
+critico=$(printf '%s\n' "$codigo" | grep -E '^app/(whatsapp|inbox|billing)/|^app/(baja_un_toque|baja_interesado|supresion|privacidad|borrado|retencion|pie_legal|idioma_prospecto|net_seguro|html_seguro|firma)\.py$|^app/generation/guardrails\.py$|^app/sending/cancelacion\.py$|^ops/(rotar|verificar)-secreto\.sh$|^app/webhooks/server\.py$|^app/sending/resend_webhook\.py$|^app/admin_routes\.py$|^\.githooks/|^\.claude/settings\.json$|^ops/control_edicion\.py$|^app/secretos\.py$' || true)
+if [ -n "$critico" ]; then
+    ecc=$(printf '%s\n' "$cuerpo" | grep -E '^Revisión ECC: ' | tail -n 1); opus=$(printf '%s\n' "$cuerpo" | grep -E '^Revisión Opus: ' | tail -n 1)
+    # formato exacto (una línea con otras palabras, como «pendiente» o «sin», no cuenta): «Revisión ECC: code-reviewer, security-reviewer[, python-reviewer]» y «Revisión Opus: revisor-adversarial»
+    printf '%s\n' "$ecc" | grep -qE '^Revisión ECC: (code-reviewer|security-reviewer|python-reviewer)(, (code-reviewer|security-reviewer|python-reviewer)){1,2}\s*$' || ecc=""
+    printf '%s\n' "$opus" | grep -qE '^Revisión Opus: revisor-adversarial\s*$' || opus=""
+    faltan=""; for a in code-reviewer security-reviewer; do case "$ecc" in *"$a"*) ;; *) faltan="$faltan $a" ;; esac; done
+    printf '%s\n' "$critico" | grep -q '\.py$' && case "$ecc" in *python-reviewer*) ;; *) faltan="$faltan python-reviewer" ;; esac
+    case "$opus" in *revisor-adversarial*) ;; *) faltan="$faltan revisor-adversarial(Opus)" ;; esac
+    [ -z "$faltan" ] || rechazar "este commit toca WhatsApp/info@, pagos, bajas o seguridad y le faltan las dos revisiones (ECC y Opus). Faltan:$faltan. Agrega «Revisión ECC: code-reviewer, security-reviewer[, python-reviewer]» y «Revisión Opus: revisor-adversarial» solo si de verdad se hicieron. Críticos:$(printf ' %s' $critico)"
+fi
 if [ ${#t} -ge 5 ]; then
     # Un sello que no comprueba nada («ninguna — porque …», «sin comprobar», «no aplica», en cualquier mayúscula) solo vale si todo el commit es de documentos (27-nov-2026, Ricardo).
     case "$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]' | tr -s ' ')" in
