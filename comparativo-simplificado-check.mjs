@@ -149,7 +149,8 @@ try {
     if (!ab.abierto || !ab.fuentes || ab.lineas !== 14 || ab.grupos !== 4) fallas.push(`${e}: el desplegable no muestra las 14 fuentes en 4 grupos (${JSON.stringify(ab)})`);
     if (ab.sumAlto < 44 || Math.abs(ab.masTop - ab.sumAlto / 2) > 4 || ab.masTransf === r.masTransf || ab.sumBorde !== '0px') fallas.push(`${e}: abierto, el título/«−» se descuadra (${JSON.stringify(ab)})`);
     if (ab.contrasteBajo.length) fallas.push(`${e}: abierto, contraste bajo 4.5:1 en ${ab.contrasteBajo.join(', ')}`);
-    if (ab.enlaceAlto < 44) fallas.push(`${e}: un enlace de fuente mide ${ab.enlaceAlto} px de alto (mínimo 44)`);
+    // el CSS pide min-height:44px; webkit reporta 43.999 por redondeo de subpíxel (10-dic-2026), así que la tolerancia es de 0.05 px
+    if (ab.enlaceAlto < 43.95) fallas.push(`${e}: un enlace de fuente mide ${ab.enlaceAlto} px de alto (mínimo 44)`);
     if (ab.desborda) fallas.push(`${e}: con el detalle abierto la página desborda`);
     await page.close();
   }
