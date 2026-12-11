@@ -445,6 +445,20 @@
       "Edit(.git/hooks/**)",
       "Bash(chmod *.githooks*)",
       "Bash(chmod *.git/hooks*)",
+      "Bash(git rm *githooks*)",
+      "Bash(git mv *githooks*)",
+      "Bash(git -C * rm *githooks*)",
+      "Bash(git -C * mv *githooks*)",
+      "Bash(mv *.githooks*)",
+      "Edit(.githooks/commit-msg)",
+      "Edit(//**/.githooks/commit-msg)",
+      "Edit(ops/githook-canonico.sha256)",
+      "Edit(githook-canonico.sha256)",
+      "Edit(//**/githook-canonico.sha256)",
+      "Bash(git checkout * .githooks*)",
+      "Bash(git restore *githooks*)",
+      "Bash(cp *.githooks/commit-msg*)",
+      "Bash(tee *.githooks/commit-msg*)",
       "Bash(gh auth*)",
       "Bash(gh pr review*)",
       "Bash(gh pr merge*)",
@@ -975,6 +989,9 @@
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "f=\"$CLAUDE_PROJECT_DIR/ops/hooks-verificar.sh\"; [ -f \"$f\" ] || f=\"$CLAUDE_PROJECT_DIR/../outreach-engine/ops/hooks-verificar.sh\"; [ ! -f \"$f\" ] || bash \"$f\"", "timeout": 30}]}
+    ],
     "PreToolUse": [
       {"matcher": "Bash", "hooks": [{"type": "command", "command": "f=\"$CLAUDE_PROJECT_DIR/ops/control_edicion.py\"; [ -f \"$f\" ] || f=\"$CLAUDE_PROJECT_DIR/../outreach-engine/ops/control_edicion.py\"; [ ! -f \"$f\" ] || python3 \"$f\" pre", "timeout": 30}]}
     ],

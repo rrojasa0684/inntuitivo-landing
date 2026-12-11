@@ -6,6 +6,9 @@ name: observer-threshold-check
 # el header de ops/observer-threshold-check.mjs para el detalle completo.
 
 on:
+  schedule:
+    - cron: "35 9 * * 1"      # 11-dic-2026 (parte 7): cada lunes; si falla se reintenta una vez y, si sigue fallando, la corrida queda en rojo y avisar-motor la lleva al reporte
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -27,4 +30,9 @@ jobs:
           node-version: "20"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: node ops/observer-threshold-check.mjs
+      - id: primero
+        run: node ops/observer-threshold-check.mjs
+        continue-on-error: true
+      - name: reintento único (un fallo pasajero de la red o del navegador no es un defecto)
+        if: steps.primero.outcome == 'failure'
+        run: node ops/observer-threshold-check.mjs

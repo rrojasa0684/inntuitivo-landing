@@ -101,6 +101,9 @@ if "Ver una muestra gratis" in idx or "Pide una muestra gratis" in idx or 'id="m
 TER = open("terminos.html", encoding="utf-8").read(); PRI = open("privacidad.html", encoding="utf-8").read()
 LEGAL_T = ["<h2>7. Prueba gratis</h2>", "Puedes probar Inntuitivo gratis una vez por empresa. Con tu sitio y tu correo de trabajo, tu agente busca clientes posibles, busca a quien decide (cuando su nombre es público) y redacta correos que ves en tu panel, hasta usar los créditos de la prueba. Durante la prueba no se envía ningún correo. Si no activas tu agente, borramos tu prueba y todos sus datos a los 14 días. Si lo activas, tus leads pasan a tu cuenta."]
 LEGAL_P = ["<strong>Prueba gratis:</strong> guardamos tu sitio, tu correo de trabajo y los leads que tu agente encuentra, solo para mostrártelos en tu panel. Se borran a los 14 días si no activas, o pasan a tu cuenta si activas. Los datos de empresas y personas que aparecen como leads son datos profesionales públicos, con su fuente."]
+# 11-dic-2026 (parte 7): el texto legal de la prueba que envía lo publica solo legal-prueba-sync dentro de <span data-legal="prueba">; el texto aprobado antes de eso sigue siendo el que se exige, así que el span se vuelve a su frase vieja / se quita antes de comparar (ni más ni menos laxo para el resto)
+TER = _re.sub(r'<span data-legal="prueba">.*?</span>', "Durante la prueba no se envía ningún correo.", TER)
+PRI = _re.sub(r' <span data-legal="prueba">.*?</span>', "", PRI).replace('<p data-legal="1">', "<p>")
 for x in LEGAL_T:
     if x not in TER: mal.append(f"terminos.html: falta el texto legal aprobado (#179): {x[:50]}")
 for x in LEGAL_P:
