@@ -2708,7 +2708,7 @@
   },
   "916edec9d2ba": {
    "es": "No {{0}}sitio y producto en inglés{{/0}}",
-   "en": "Not {{0}}an English-language site and product{{/0}}",
+   "en": "No {{0}}site and product only in English{{/0}}",
    "tipo": "html"
   },
   "918b8e7bd65f": {
