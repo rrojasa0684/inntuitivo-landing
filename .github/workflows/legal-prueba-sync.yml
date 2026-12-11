@@ -1,0 +1,64 @@
+name: legal-prueba-sync
+
+# 11-dic-2026 (parte 7): el texto legal de la prueba que envía llega al HTML estático de términos y privacidad SIN JavaScript y sin secretos nuevos (solo el GITHUB_TOKEN de este repo).
+# Cada 15 minutos se lee del motor un endpoint público de solo lectura (sin datos de nadie): 404 mientras la decisión no sea «publicar» (no se toca nada); con «publicar», se VALIDA y se escribe en las cuatro páginas
+# (idempotente, ver legal-prueba-publicar.sh). El motor comprueba por su lado, leyendo la página en vivo, que el texto ya está antes de reactivar el envío de la prueba. Este flujo es también el reintento
+# del motor: si la página se desajusta, la próxima pasada la repara.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legal-prueba-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false      # el token no queda en .git/config para el código de npm del chequeo; se pasa solo al paso que publica
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Prueba del publicador (aplica, i18n y textos en verde, estructura cambiada en rojo)
+        run: bash legal-prueba-prueba.sh
+      - name: "Bajar lo que sirve el motor (404 = decisión sin aprobar, no se toca nada)"
+        id: bajar
+        run: |
+          if curl -fsS --proto =https --max-filesize 20000 --max-time 30 https://api.inntuitivo.com/legal/prueba-envia -o nuevo.json; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "Sin texto aprobado (o el motor no respondió): no se toca nada."
+          fi
+      - name: Publicar si cambió (idempotente)
+        id: pub
+        if: steps.bajar.outputs.ok == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          bash legal-prueba-publicar.sh nuevo.json
+          git remote set-url origin "https://github.com/${{ github.repository }}.git"
+      - name: Playwright para el chequeo con navegador
+        if: steps.pub.outputs.publicado == '1'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit
+      - name: Esperar a Pages y correr el chequeo en vivo
+        if: steps.pub.outputs.publicado == '1'
+        run: |
+          frag="$(node -e "process.stdout.write(JSON.parse(require('fs').readFileSync('nuevo.json','utf8')).terminos_es.slice(0,40).replace(/&/g,'&amp;'))")"
+          for i in $(seq 1 40); do
+            if curl -fsS "https://www.inntuitivo.com/terminos.html?x=$i" | grep -qF "data-legal=\"prueba\">$frag"; then ok=1; break; fi
+            sleep 15
+          done
+          if [ "${ok:-0}" != 1 ]; then echo "Pages no publicó el texto en 10 minutos: rojo."; exit 1; fi
+          bash chequeo-en-vivo.sh
