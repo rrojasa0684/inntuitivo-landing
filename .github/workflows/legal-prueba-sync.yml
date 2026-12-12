@@ -5,10 +5,15 @@ name: legal-prueba-sync
 # (idempotente, ver legal-prueba-publicar.sh). El motor comprueba por su lado, leyendo la página en vivo, que el texto ya está antes de reactivar el envío de la prueba. Este flujo es también el reintento
 # del motor: si la página se desajusta, la próxima pasada la repara.
 
+# 11-dic-2026 (parte 10, punto 3): la ejecución programada de `*/15` no corrió ni una vez en 9 horas (GitHub descarta o demora las ejecuciones en los minutos 0, 15, 30 y 45, que son los más cargados; los otros flujos de este
+# repo, en minutos impares, sí corren). Ahora: minutos 7, 22, 37 y 52; un disparo manual (`workflow_dispatch`); un disparo del motor tras cada deploy (`ops/legal-sync-disparar.sh`, desde la Mac con `gh`); y cada push a main.
+# El flujo es idempotente: repetirlo no cambia nada si el texto ya está publicado.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
