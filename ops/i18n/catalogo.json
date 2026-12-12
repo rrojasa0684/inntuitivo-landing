@@ -2716,6 +2716,11 @@
    "en": "The company that manages your email has to enable this connection.",
    "tipo": "js"
   },
+  "919825c19c60": {
+   "es": "Puedes probar Inntuitivo gratis una vez por empresa. Con tu sitio y tu correo de trabajo, tu agente busca clientes posibles, busca a quien decide (cuando su nombre es público) y redacta correos que ves en tu panel, hasta usar los créditos de la prueba. {{0}}Durante la prueba solo se envían correos si conectas tu propio buzón: en ese caso, tu agente envía hasta 10 primeros correos desde tu correo, en tu nombre y bajo tu responsabilidad (tú defines a quién escribirle y garantizas que ese uso cumple la ley de tu jurisdicción), y lee solo las respuestas a esos correos para pasártelas. Sin buzón conectado no se envía ningún correo. Durante la prueba no se envía a destinatarios en España. Se respetan siempre las bajas. Puedes desconectar tu buzón cuando quieras y el envío se detiene.{{/0}} Si no activas tu agente, borramos tu prueba y todos sus datos a los 14 días. Si lo activas, tus leads pasan a tu cuenta.",
+   "en": "You can try Inntuitivo free once per company. With your website and your work email, your agent finds potential customers, finds the decision-maker (when their name is public), and drafts emails that you see in your dashboard, until you use up the trial credits. {{0}}During the trial, emails are sent only if you connect your own mailbox: in that case your agent sends up to 10 first emails from your address, in your name and under your responsibility (you define whom to write to and guarantee that this use complies with the law of your jurisdiction), and reads only the replies to those emails to pass them to you. With no mailbox connected, no email is sent. During the trial, no emails are sent to recipients in Spain. Opt-outs are always respected. You can disconnect your mailbox at any time and sending stops.{{/0}} If you don't activate your agent, we delete your trial and all its data after 14 days. If you activate it, your leads move to your account.",
+   "tipo": "html"
+  },
   "91dd0e4cdc5d": {
    "es": "Contenido gratis en IA, ventas, prospección, tecnología y emprendimiento para potenciar tu negocio y llevarlo a órbita 🪐",
    "en": "Free content on AI, sales, prospecting, technology, and entrepreneurship to boost your business and take it into orbit 🪐",
@@ -4625,6 +4630,11 @@
    "es": "Tu cargo",
    "en": "Your job title",
    "tipo": "js"
+  },
+  "fa98892224d2": {
+   "es": "{{0}}Prueba gratis:{{/0}} guardamos tu sitio, tu correo de trabajo y los leads que tu agente encuentra, solo para mostrártelos en tu panel. Se borran a los 14 días si no activas, o pasan a tu cuenta si activas. Los datos de empresas y personas que aparecen como leads son datos profesionales públicos, con su fuente. {{1}}Si conectas tu buzón durante la prueba, usamos ese acceso solo para enviar esos correos y leer las respuestas a ellos (no leemos el resto de tu correo); se guardan como los demás datos de tu prueba y se borran a los 14 días si no activas.{{/1}}",
+   "en": "{{0}}Free trial:{{/0}} we save your website, your work email, and the leads your agent finds, only to show them to you in your dashboard. They are deleted after 14 days if you don't activate, or move to your account if you do. The data on companies and people that appear as leads is public professional data, with its source. {{1}}If you connect your mailbox during the trial, we use that access only to send those emails and read the replies to them (we do not read the rest of your email); they are kept like the rest of your trial data and deleted after 14 days if you do not activate.{{/1}}",
+   "tipo": "html"
   },
   "fb2a2a12448d": {
    "es": "1. Quién es responsable",
