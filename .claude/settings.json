@@ -550,6 +550,13 @@
       "Edit(.git/MERGE_HEAD)",
       "Edit(//**/.git/MERGE_HEAD)",
       "Edit(//**/.git/config)",
+      "Edit(.git/aplicacion-en-curso*)",
+      "Edit(//**/aplicacion-en-curso*)",
+      "Edit(//**/instalar-protegidos.sh)",
+      "Bash(*aplicacion-en-curso*)",
+      "Bash(*instalar-protegidos*)",
+      "Bash(*sh -c*actualizar-lista-critica*)",
+      "Bash(*exec -a *)",
       "Bash(git*config*include*)",
       "Bash(ln *githooks*)",
       "Bash(ln *githook-canonico*)",
@@ -1045,6 +1052,8 @@
       "Bash(*() { awk *system(*)"
     ],
     "ask": [
+      "Edit(.claude/agents/**)",
+      "Edit(//**/.claude/agents/**)",
       "Bash(git stash push*)",
       "Bash(git stash save*)",
       "Bash(git stash)",

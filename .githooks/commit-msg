@@ -10,13 +10,17 @@ rechazar() { echo "COMMIT RECHAZADO: $1" >&2; exit 1; }
 # --no-renames: mover código a docs/ cuenta la ruta vieja. En un --amend cuenta el commit entero: se compara contra el padre del que se corrige (git no avisa al hook; se lee la orden del proceso padre, /proc en Linux y ps en la Mac).
 base=""; padre=$( { tr '\0' ' ' < "/proc/$PPID/cmdline" || ps -o args= -p "$PPID"; } 2>/dev/null )
 case " $padre " in *" --am"*) base=$(git rev-parse -q --verify 'HEAD^' || git hash-object -t tree /dev/null) ;; esac
-codigo=$(git -c core.quotePath=false diff --cached --name-only --no-renames $base | grep -v -E '^docs/|\.md$' || true)
+todos=$(git -c core.quotePath=false diff --cached --name-only --no-renames $base)
+codigo=$(printf '%s\n' "$todos" | grep -v -E '^docs/|\.md$' || true)
+# 12-dic-2026 (Ricardo): las reglas que Claude Code obedece son críticas aunque sean .md (el resto de los documentos sigue sin doble revisión). Va en el hook y no en la lista porque la lista nunca ve un .md.
+reglas=$(printf '%s\n' "$todos" | grep -v '^docs/' | grep -iE '(^|/)CLAUDE(\.local)?\.md$|(^|/)\.claude/(skills|commands|agents|rules|output-styles)/|^ops/corrida-semanal-prompt\.txt$' || true)
 # 11-dic-2026 (Ricardo): un commit CRÍTICO (WhatsApp/info@, pagos, bajas o seguridad) lleva las dos revisiones: ECC (code-reviewer y security-reviewer, y python-reviewer si toca Python) y Opus (revisor-adversarial). Lo que se comprueba es la
 # línea del mensaje («Revisión ECC: ...» y «Revisión Opus: ...»); el hook no puede probar que la revisión ocurrió (mismo límite que `tests/huella_agente.json`).
 lista="$(mktemp)"; trap 'rm -f "$lista"' EXIT      # 11-dic: la lista vive en .githooks/rutas-criticas.txt; se juzga con la de HEAD unida a la del árbol (un commit no debilita la lista con la que se le juzga)
 { git show HEAD:.githooks/rutas-criticas.txt 2>/dev/null; cat "$(dirname "$0")/rutas-criticas.txt" 2>/dev/null; } > "$lista"
 [ -s "$lista" ] || rechazar "falta la lista de rutas críticas (.githooks/rutas-criticas.txt): bash ops/hooks-verificar.sh la restaura"
 critico=$(printf '%s\n' "$codigo" | grep -E -f "$lista"); st=$?; [ "$st" -le 1 ] || rechazar "la lista de rutas críticas tiene una expresión inválida: bash ops/hooks-verificar.sh la restaura"
+critico=$(printf '%s\n%s\n' "$critico" "$reglas" | sed '/^$/d' | sort -u)
 if [ -n "$critico" ]; then
     ecc=$(printf '%s\n' "$cuerpo" | grep -E '^Revisión ECC: ' | tail -n 1); opus=$(printf '%s\n' "$cuerpo" | grep -E '^Revisión Opus: ' | tail -n 1)
     # formato exacto (una línea con otras palabras, como «pendiente» o «sin», no cuenta): «Revisión ECC: code-reviewer, security-reviewer[, python-reviewer]» y «Revisión Opus: revisor-adversarial»
@@ -25,7 +29,7 @@ if [ -n "$critico" ]; then
     faltan=""; for a in code-reviewer security-reviewer; do case "$ecc" in *"$a"*) ;; *) faltan="$faltan $a" ;; esac; done
     printf '%s\n' "$critico" | grep -q '\.py$' && case "$ecc" in *python-reviewer*) ;; *) faltan="$faltan python-reviewer" ;; esac
     case "$opus" in *revisor-adversarial*) ;; *) faltan="$faltan revisor-adversarial(Opus)" ;; esac
-    [ -z "$faltan" ] || rechazar "este commit toca WhatsApp/info@, pagos, bajas o seguridad y le faltan las dos revisiones (ECC y Opus). Faltan:$faltan. Agrega «Revisión ECC: code-reviewer, security-reviewer[, python-reviewer]» y «Revisión Opus: revisor-adversarial» solo si de verdad se hicieron. Críticos:$(printf ' %s' $critico)"
+    [ -z "$faltan" ] || rechazar "este commit toca WhatsApp/info@, pagos, bajas, seguridad o las reglas de Claude Code y le faltan las dos revisiones (ECC y Opus). Faltan:$faltan. Agrega «Revisión ECC: code-reviewer, security-reviewer[, python-reviewer]» y «Revisión Opus: revisor-adversarial» solo si de verdad se hicieron. Críticos:$(printf ' %s' $critico)"
 fi
 if [ ${#t} -ge 5 ]; then
     # Un sello que no comprueba nada («ninguna — porque …», «sin comprobar», «no aplica», en cualquier mayúscula) solo vale si todo el commit es de documentos (27-nov-2026, Ricardo).
