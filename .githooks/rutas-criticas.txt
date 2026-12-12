@@ -20,3 +20,4 @@
 ^app/legal_pagina\.py$
 ^legal-prueba-(aplicar\.mjs|publicar\.sh|catalogo\.py)$
 ^ops/hook-bash\.sh$
+^(ops/(suite-exigir|suite-huella|suite-workers|deploy|test-linux|humo-rapido|ci-solo-docs-en-main|legal-sync-disparar|corrida-semanal|corrida-semanal-instalar|latido-clave|latido-clave-servidor|github-aviso-clave-servidor|renovar-token-claude|registrar-permiso|ci_preparar)\.sh|ops/(suite_ci|ci_resumen|ci_modo|ci_shards|latido_mac|ventanas_deploy|houston_taller)\.py|ops/corrida-semanal[a-z-]*\.(txt|sha256)|ops/(renovar-token-claude|registrar-permiso)\.sha256|app/latido_mac\.py|\.github/workflows/(suite|legal-prueba-sync|houston-arreglo|solo-docs-en-main)\.yml|idioma\.js|(en/)?(terminos|privacidad|borrar|cancelar)\.html|legal-prueba-prueba\.(sh|json))$
