@@ -13,7 +13,7 @@ case " $padre " in *" --am"*) base=$(git rev-parse -q --verify 'HEAD^' || git ha
 todos=$(git -c core.quotePath=false diff --cached --name-only --no-renames $base)
 codigo=$(printf '%s\n' "$todos" | grep -v -E '^docs/|\.md$' || true)
 # 12-dic-2026 (Ricardo): las reglas que Claude Code obedece son críticas aunque sean .md (el resto de los documentos sigue sin doble revisión). Va en el hook y no en la lista porque la lista nunca ve un .md.
-reglas=$(printf '%s\n' "$todos" | grep -v '^docs/' | grep -iE '(^|/)CLAUDE(\.local)?\.md$|(^|/)\.claude/(skills|commands)/|^ops/corrida-semanal-prompt\.txt$' || true)
+reglas=$(printf '%s\n' "$todos" | grep -v '^docs/' | grep -iE '(^|/)CLAUDE(\.local)?\.md$|(^|/)\.claude/(skills|commands|agents|rules|output-styles)/|^ops/corrida-semanal-prompt\.txt$' || true)
 # 11-dic-2026 (Ricardo): un commit CRÍTICO (WhatsApp/info@, pagos, bajas o seguridad) lleva las dos revisiones: ECC (code-reviewer y security-reviewer, y python-reviewer si toca Python) y Opus (revisor-adversarial). Lo que se comprueba es la
 # línea del mensaje («Revisión ECC: ...» y «Revisión Opus: ...»); el hook no puede probar que la revisión ocurrió (mismo límite que `tests/huella_agente.json`).
 lista="$(mktemp)"; trap 'rm -f "$lista"' EXIT      # 11-dic: la lista vive en .githooks/rutas-criticas.txt; se juzga con la de HEAD unida a la del árbol (un commit no debilita la lista con la que se le juzga)
