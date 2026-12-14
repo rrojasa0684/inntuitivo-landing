@@ -2231,7 +2231,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }).catch(function () {});
   // #227: el día de ejemplo dice «Hasta N emails…» con el límite diario calculado del plan (lo publica el motor en datos-plan-limite.json). Sin JSON o con un valor no válido, queda el texto sin cifra: nunca un número fijo en el código.
   // 13-dic: si WhatsApp no está entregando, el motor lo dice y aparece el correo como contacto alternativo; se esconde solo cuando vuelve.
-  fetch('https://api.inntuitivo.com/contacto-estado', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  fetch('https://api.inntuitivo.com/contacto-estado', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {   // el cuerpo se lee siempre: uno sin leer deja la petición abierta
     if (d && d.whatsapp === false) document.querySelectorAll('.wa-alterno').forEach(function (e) { e.hidden = false; });
   }).catch(function () {});
   fetch('datos-plan-limite.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
