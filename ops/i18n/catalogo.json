@@ -3521,6 +3521,11 @@
    "en": "Questions before activating? {{0}}Message me on WhatsApp{{/0}}",
    "tipo": "html"
   },
+  "ce23e666ecbf": {
+   "es": "Si WhatsApp no responde, {{0}}escríbenos por correo{{/0}}.",
+   "en": "If WhatsApp does not reply, {{0}}write to us by email{{/0}}.",
+   "tipo": "html"
+  },
   "be79b3550436": {
    "es": "Busca empresas que encajan con el perfil de cliente que tú defines.",
    "en": "It finds companies that fit the customer profile you define.",
