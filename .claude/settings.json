@@ -1049,7 +1049,21 @@
       "Bash(find * -exec awk *system(*)",
       "Bash({ awk *system(*)",
       "Bash(*(){ awk *system(*)",
-      "Bash(*() { awk *system(*)"
+      "Bash(*() { awk *system(*)",
+      "Bash(*proteccion-aplicar*--ricardo*)",
+      "Bash(*--ricardo*proteccion-aplicar*)",
+      "Bash(script)",
+      "Bash(script *)",
+      "Bash(/*/script *)",
+      "Bash(env script*)",
+      "Bash(expect)",
+      "Bash(expect *)",
+      "Bash(/*/expect *)",
+      "Bash(env expect*)",
+      "Bash(unbuffer)",
+      "Bash(unbuffer *)",
+      "Bash(/*/unbuffer *)",
+      "Bash(env unbuffer*)"
     ],
     "ask": [
       "Edit(.claude/agents/**)",
