@@ -2436,6 +2436,11 @@
    "en": "{{0}}Customer accounts aren't deleted here:{{/0}} they are canceled, and billing records are kept as required by law.",
    "tipo": "html"
   },
+  "7f3824107427": {
+   "es": "Estas condiciones se rigen por las leyes del Estado de Delaware, EE. UU. Cualquier disputa se someterá a los tribunales estatales o federales ubicados en el Estado de Delaware, EE. UU., sin perjuicio de los derechos que la ley de tu país de residencia te reconozca como consumidor; esta cláusula no los limita.",
+   "en": "These terms are governed by the laws of the State of Delaware, USA. Any dispute will be submitted to the state or federal courts located in the State of Delaware, USA, without prejudice to the rights that the law of your country of residence grants you as a consumer; this clause does not limit those rights.",
+   "tipo": "html"
+  },
   "7f3b7859ccd5": {
    "es": "Datos de tus prospectos",
    "en": "Your prospects' data",
@@ -3681,6 +3686,11 @@
    "en": "What happens if I cancel?",
    "tipo": "mixto"
   },
+  "c7cf098376b7": {
+   "es": "Se autogestiona · Aprende sola · Se repara sola&nbsp;🚀",
+   "en": "Runs itself · Learns on its own · Fixes itself&nbsp;🚀",
+   "tipo": "html"
+  },
   "c7ea103f8269": {
    "es": "Si recibiste un correo de un agente y no quieres más",
    "en": "If you received an email from an agent and don't want any more",
@@ -4126,11 +4136,6 @@
    "en": "We couldn't continue",
    "tipo": "js"
   },
-  "def48a3f417a": {
-   "es": "Se autogestiona · Aprende sola · Se repara sola",
-   "en": "Runs itself · Learns on its own · Fixes itself",
-   "tipo": "html"
-  },
   "df194d3a21c0": {
    "es": "Página no encontrada",
    "en": "Page not found",
@@ -4215,11 +4220,6 @@
    "es": "Explee: sin dato público sobre si busca a quien decide",
    "en": "Explee: no public data on whether it targets the decision-maker",
    "tipo": "attr"
-  },
-  "e1541f5e8e98": {
-   "es": "Estas condiciones se rigen por las leyes del Estado de Delaware, EE. UU. Cualquier disputa se someterá a los tribunales de San José, sin perjuicio de los derechos que la ley de tu país de residencia te reconozca como consumidor; esta cláusula no los limita.",
-   "en": "These terms are governed by the laws of the State of Delaware, USA. Any dispute will be submitted to the courts of San José, without prejudice to the rights that the law of your country of residence grants you as a consumer; this clause does not limit those rights.",
-   "tipo": "html"
   },
   "e181f2e6f40a": {
    "es": "{{0}}Clay: busca a quien decide{{/0}}{{1}}✓{{/1}}",
@@ -4491,6 +4491,11 @@
    "en": "Apollo: no public data on whether it shows the source of each data point",
    "tipo": "attr"
   },
+  "ef25815b3b7a": {
+   "es": "Última actualización: 18 de diciembre de 2026",
+   "en": "Last updated: December 18, 2026",
+   "tipo": "html"
+  },
   "ef696129638f": {
    "es": "Clay: busca empresas en la web abierta",
    "en": "Clay: searches for companies on the open web",
@@ -4535,11 +4540,6 @@
    "es": "el correo con el que te suscribiste o pediste tu prueba",
    "en": "the email you signed up with",
    "tipo": "attr"
-  },
-  "f1615e65a651": {
-   "es": "Última actualización: 9 de diciembre de 2026",
-   "en": "Last updated: December 9, 2026",
-   "tipo": "html"
   },
   "f18bb700672b": {
    "es": "Quién lo opera",
