@@ -251,6 +251,11 @@
    "en": "One salesperson: checks which ones are real and have someone to write to",
    "tipo": "html"
   },
+  "0b45e3402d97": {
+   "es": "Tú no tocas nada. Conectas tu correo una vez y la plataforma trabaja en tu nombre.&nbsp;🚀",
+   "en": "You don't have to touch anything. Connect your email once and the platform works on your behalf.&nbsp;🚀",
+   "tipo": "html"
+  },
   "0b5735c61c69": {
    "es": "Confirmar mi firma",
    "en": "Confirm my signature",
@@ -300,6 +305,11 @@
    "es": "Color de la línea",
    "en": "Line color",
    "tipo": "js"
+  },
+  "0ecf191a854a": {
+   "es": "Inntuitivo se vende con Inntuitivo",
+   "en": "Inntuitivo sells with Inntuitivo",
+   "tipo": "html"
   },
   "0f39d0ab6912": {
    "es": "Precio (si aplica)",
@@ -501,6 +511,11 @@
    "en": "Your email or your company's domain",
    "tipo": "html"
   },
+  "19e5245db0e9": {
+   "es": "Activas hoy, la plataforma trabaja hoy",
+   "en": "Activate today, the platform works today",
+   "tipo": "html"
+  },
   "1a53be7a70b8": {
    "es": "{{0}}Apollo: en parte: sus páginas no coinciden sobre si arma las listas y escribe cada correo sin que nadie lo opere{{/0}}{{1}}—{{/1}}",
    "en": "{{0}}Apollo: partially: its pages disagree on whether it builds the lists and writes each email without anyone operating it{{/0}}{{1}}—{{/1}}",
@@ -580,11 +595,6 @@
    "es": "Entraste con un correo distinto al que escribiste. Vuelve a intentar con el mismo correo.",
    "en": "You signed in with a different email than the one you entered. Please try again with the same email.",
    "tipo": "js"
-  },
-  "1d182716be87": {
-   "es": "Puedes probar Inntuitivo gratis una vez por empresa. Con tu sitio y tu correo de trabajo, tu agente busca clientes posibles, busca a quien decide (cuando su nombre es público) y redacta correos que ves en tu panel, hasta usar los créditos de la prueba. Durante la prueba no se envía ningún correo. Si no activas tu agente, borramos tu prueba y todos sus datos a los 14 días. Si lo activas, tus leads pasan a tu cuenta.",
-   "en": "You can try Inntuitivo free once per company. With your website and your work email, your agent finds potential customers, finds the decision-maker (when their name is public), and drafts emails that you see in your dashboard, until you use up the trial credits. No emails are sent during the trial. If you don't activate your agent, we delete your trial and all its data after 14 days. If you activate it, your leads move to your account.",
-   "tipo": "html"
   },
   "1df6ff40f70e": {
    "es": "Revisa {{0}}tu correo{{/0}}",
@@ -686,6 +696,11 @@
    "en": "We sent an email to {{0}}your inbox{{/0}} with a link to confirm the cancellation. Open it and confirm there — that way we make sure it's you who is canceling.",
    "tipo": "html"
   },
+  "22e1d0ffca0d": {
+   "es": "Así escribe Inntuitivo por ti (nada de plantillas robóticas)",
+   "en": "Here's how Inntuitivo writes for you (no robotic templates)",
+   "tipo": "html"
+  },
   "22fd45dcdfeb": {
    "es": "{{0}}Grok: sin dato público sobre si arma las listas y escribe cada correo sin que nadie lo opere{{/0}}{{1}}—{{/1}}",
    "en": "{{0}}Grok: no public data on whether it builds the lists and writes each email without anyone operating it{{/0}}{{1}}—{{/1}}",
@@ -776,6 +791,11 @@
    "en": "When you connect your email, we use your credentials or permissions only to send the messages your agent writes for your account and to read the replies, \"undelivered\" notices, and unsubscribe requests from those messages. We don't read or store the rest of your email. From each reply we keep only the minimum needed to help you —sender, subject, a snippet, and its classification— while your account is active; from an \"undelivered\" notice or an automatic reply we keep only what it was and when it happened. Those replies, your agent's leads and messages, your signature, and your logo are deleted no later than 30 days after your service ends; your credentials are deleted immediately once the cancellation is confirmed. You can remove the permission at any time from your Microsoft or Google account. We don't sell or share this information; it is processed by providers that deliver the service on our behalf. Controller: Inntuitivo, {{0}}info@inntuitivo.com{{/0}}. You can request access, rectification, or erasure of your data by writing to that email; we respond within 5 business days.",
    "tipo": "html"
   },
+  "2877734fe5d7": {
+   "es": "No es un bot ni una herramienta que operas: es la plataforma que hace el trabajo. No duerme, no renuncia y no pide vacaciones.",
+   "en": "It's not a bot or a tool you operate: it's the platform that does the work. It doesn't sleep, doesn't quit, and doesn't take vacations.",
+   "tipo": "html"
+  },
   "293ab2ee4f4e": {
    "es": "Vuelve a abrir el enlace de tu correo para intentarlo de nuevo; si sigue, escríbenos a info@inntuitivo.com y lo resolvemos.",
    "en": "Open the link in your email again to try once more; if it still doesn't work, write to us at info@inntuitivo.com and we'll sort it out.",
@@ -814,6 +834,11 @@
   "2a346e327e01": {
    "es": "Este enlace no es válido o ya venció. Ingresa el correo con el que te suscribiste o pediste tu prueba y te damos uno nuevo.",
    "en": "This link is invalid or has expired. Enter the email you subscribed or requested your trial with, and we'll send you a new one.",
+   "tipo": "html"
+  },
+  "2a502ac420c9": {
+   "es": "{{0}}Pruébalo gratis 🎁{{/0}}",
+   "en": "{{0}}Try it free 🎁{{/0}}",
    "tipo": "html"
   },
   "2ac223267369": {
@@ -926,11 +951,6 @@
    "en": "admin@yourcompany.com",
    "tipo": "attr"
   },
-  "2f43bd4c6cce": {
-   "es": "<p class=\"nota\">En la prueba puedes seguir sin conectar: tu agente trabaja igual y no se envía nada. Al activar sí hace falta tu correo.</p>",
-   "en": "<p class=\"nota\">During the trial you can continue without connecting: your agent works the same and nothing gets sent. To activate, you'll need to connect your email.</p>",
-   "tipo": "js"
-  },
   "2f7373996064": {
    "es": "Colombia",
    "en": "Colombia",
@@ -940,6 +960,11 @@
    "es": "abril",
    "en": "April",
    "tipo": "js"
+  },
+  "2fb50cb06af2": {
+   "es": "Escribe desde tu correo y te avisa cuando responden.",
+   "en": "It writes from your email and lets you know when people reply.",
+   "tipo": "html"
   },
   "2fcac7aba0c7": {
    "es": "Un momento, ya seguimos.",
@@ -980,11 +1005,6 @@
    "es": "Prueba de nuevo en un momento.",
    "en": "Try again in a moment.",
    "tipo": "js"
-  },
-  "344eb60b3f8b": {
-   "es": "Cada email nace de una investigación real del prospecto: su web, su sector, su momento. Y cada dato que tu agente afirma viene con su fuente: un enlace donde puedes verificarlo en un clic. Si no puede comprobarlo, no lo dice. Este es un ejemplo del nivel:",
-   "en": "Every email starts with real research on the prospect: their website, their industry, their moment. And every fact your agent states comes with its source: a link where you can verify it in one click. If it can't verify it, it doesn't say it. Here's an example of that level of quality:",
-   "tipo": "html"
   },
   "349507e41dd8": {
    "es": "Chile",
@@ -1216,11 +1236,6 @@
    "en": "We couldn't analyze it",
    "tipo": "js"
   },
-  "3f67682c3608": {
-   "es": "Sí. Escribes tu sitio y tu agente hace el trabajo con tu empresa: busca a tus clientes ideales, verifica cada correo, busca a quien decide y, cuando su nombre es público, te dice quién es. Redacta el correo, con la fuente de cada dato. La prueba trae 6 créditos gratis (1 crédito = 1 lead completo) y no envía nada hasta que actives. Si no activas, tu prueba se borra a los 14 días.",
-   "en": "Yes. You enter your website and your agent does the work for your company: it finds your ideal customers, verifies every email, looks for the decision-maker and, when their name is public, tells you who it is. It writes the email, with the source for each data point. The trial comes with 6 free credits (1 credit = 1 complete lead) and doesn't send anything until you activate. If you don't activate, your trial is deleted after 14 days.",
-   "tipo": "mixto"
-  },
   "3f894b052fb6": {
    "es": "Inntuitivo",
    "en": "Inntuitivo",
@@ -1281,11 +1296,6 @@
    "en": "8. What we don't promise",
    "tipo": "html"
   },
-  "456d716fa48e": {
-   "es": "Prueba gratis — no enviamos nada ni cobramos hasta que actives.",
-   "en": "Free trial — we don't send anything or charge you until you activate.",
-   "tipo": "js"
-  },
   "45ea6ff32f54": {
    "es": "{{0}}← Volver a inntuitivo.com{{/0}} · {{1}}Términos de servicio{{/1}}",
    "en": "{{0}}← Back to inntuitivo.com{{/0}} · {{1}}Terms of Service{{/1}}",
@@ -1314,6 +1324,11 @@
   "470af107693e": {
    "es": "Política de privacidad — Inntuitivo",
    "en": "Privacy Policy — Inntuitivo",
+   "tipo": "html"
+  },
+  "479a0e59f02c": {
+   "es": "Inntuitivo: valida el sitio, el dominio y el correo. Si no lo puede comprobar, lo descarta",
+   "en": "Inntuitivo: validates the website, the domain, and the email. If it can't verify it, it discards it",
    "tipo": "html"
   },
   "47a707b50d23": {
@@ -1461,6 +1476,11 @@
    "en": "If you reply, the content of your reply, so our customer can respond to it.",
    "tipo": "html"
   },
+  "4d7605d6147e": {
+   "es": "Busca empresas que encajan contigo.",
+   "en": "Finds companies that are a good fit for you.",
+   "tipo": "html"
+  },
   "4e1215ff3f05": {
    "es": "Inntuitivo es un agente automatizado que:",
    "en": "Inntuitivo is an automated agent that:",
@@ -1539,6 +1559,11 @@
   "5278f46fea05": {
    "es": "{{0}}{{1}}Usuarios ilimitados{{/1}} — tu equipo entero por el mismo precio, sin pagar por persona{{/0}}",
    "en": "{{0}}{{1}}Unlimited users{{/1}} — your entire team for the same price, with no per-person fees{{/0}}",
+   "tipo": "html"
+  },
+  "52a249854371": {
+   "es": "🪐 Lo usamos primero nosotros",
+   "en": "🪐 We use it ourselves first",
    "tipo": "html"
   },
   "52dbfe69dbf5": {
@@ -1624,11 +1649,6 @@
   "56c25448e463": {
    "es": "9. Disponibilidad",
    "en": "9. Availability",
-   "tipo": "html"
-  },
-  "56ef990e7448": {
-   "es": "Activas hoy, tu agente trabaja hoy",
-   "en": "Activate today, and your agent starts working today",
    "tipo": "html"
   },
   "571db50e443a": {
@@ -1941,6 +1961,11 @@
    "en": "{{0}}Inntuitivo: finds the decision-maker{{/0}}{{1}}✓{{/1}}",
    "tipo": "html"
   },
+  "67644cf11e5c": {
+   "es": "No compras un agente. Compras un equipo de ventas que trabaja solo.",
+   "en": "You're not buying an agent. You're buying a sales team that runs itself.",
+   "tipo": "html"
+  },
   "67b8cc8873dd": {
    "es": "{{0}}Acceso a tu buzón:{{/0}} con Microsoft, solo inicias sesión y autorizas un permiso (si tu empresa pide aprobación, le avisamos a tu administrador por ti); con otros proveedores, una contraseña de aplicación de tu correo. Lo usamos solo para enviar tus correos y para leer las respuestas de tus prospectos, los avisos de «no entregado» y los pedidos de baja de esos mensajes, y así frenar los seguimientos cuando alguien ya te respondió. Se guarda cifrado en el servidor y se usa exclusivamente para eso. Es necesario para operar: sin leer las respuestas, el agente seguiría escribiéndole a quien ya te contestó.",
    "en": "{{0}}Access to your inbox:{{/0}} with Microsoft, you just sign in and authorize one permission (if your company requires approval, we notify your administrator for you); with other providers, an app password from your email account. We use it only to send your emails and to read your prospects' replies, \"undelivered\" notices, and unsubscribe requests for those messages, so we can stop follow-ups once someone has already replied to you. It is stored encrypted on the server and used exclusively for that purpose. It is necessary to operate: without reading the replies, the agent would keep writing to someone who has already answered you.",
@@ -2015,6 +2040,11 @@
    "es": "Un agente de IA que busca empresas en la web abierta, las investiga y escribe correos en tu nombre. Arranca en cuanto conectas tu correo.",
    "en": "An AI agent that searches the open web for companies, researches them, and writes emails on your behalf. It starts as soon as you connect your email.",
    "tipo": "ld"
+  },
+  "6a47756720c2": {
+   "es": "👨‍🚀 Quién construye la plataforma",
+   "en": "👨‍🚀 Who builds the platform",
+   "tipo": "html"
   },
   "6a9b8121fd9c": {
    "es": "<a href=\"https://api.inntuitivo.com/panel/\">Pedir mi enlace</a>",
@@ -2166,11 +2196,6 @@
    "en": "{{0}}Builds the lists and writes every email without anyone operating it{{/0}}{{1}}Builds lists and writes on its own{{/1}}",
    "tipo": "html"
   },
-  "72f0315a03bc": {
-   "es": "Tu correo ya está conectado y listo para cuando actives.",
-   "en": "Your email is already connected and ready for when you activate.",
-   "tipo": "js"
-  },
   "732a2014f662": {
    "es": "Tu reporte 📊",
    "en": "Your report 📊",
@@ -2224,6 +2249,11 @@
   "75c2bd021b53": {
    "es": "{{0}}Asunto:{{/0}} Carlos, vi que están buscando asistente contable",
    "en": "{{0}}Subject:{{/0}} Carlos, I saw you're looking for an accounting assistant",
+   "tipo": "html"
+  },
+  "75cca6226617": {
+   "es": "Cierra",
+   "en": "Close",
    "tipo": "html"
   },
   "761f563443b5": {
@@ -2321,11 +2351,6 @@
    "en": "5. Price and payment",
    "tipo": "html"
   },
-  "7bf9554a875f": {
-   "es": "Tu agente: valida el sitio, el dominio y el correo. Si no lo puede comprobar, lo descarta",
-   "en": "Your agent: validates the site, the domain, and the email. If it can't verify it, it discards it",
-   "tipo": "html"
-  },
   "7c87e0598d84": {
    "es": "No respondemos por lucro cesante, pérdida de oportunidades comerciales ni daños indirectos.",
    "en": "We are not liable for loss of profits, loss of business opportunities, or indirect damages.",
@@ -2411,11 +2436,6 @@
    "en": "{{0}}Customer accounts aren't deleted here:{{/0}} they are canceled, and billing records are kept as required by law.",
    "tipo": "html"
   },
-  "7efac6ec0cd4": {
-   "es": "Tú no tocas nada. Conectas tu correo una vez y el agente trabaja en tu nombre.&nbsp;🚀",
-   "en": "You don't touch a thing. Connect your email once and your agent works on your behalf.&nbsp;🚀",
-   "tipo": "html"
-  },
   "7f3b7859ccd5": {
    "es": "Datos de tus prospectos",
    "en": "Your prospects' data",
@@ -2440,6 +2460,11 @@
    "es": "Grok: sin dato público sobre si verifica cada correo antes del primer envío",
    "en": "Grok: no public data on whether it verifies each email before the first send",
    "tipo": "attr"
+  },
+  "805a1cc8440d": {
+   "es": "Inntuitivo: lo mismo, en la web abierta, todos los días",
+   "en": "Inntuitivo: the same thing, on the open web, every day",
+   "tipo": "html"
   },
   "806f281f713d": {
    "es": "Configuración",
@@ -2521,11 +2546,6 @@
    "en": "HubSpot for Startups",
    "tipo": "attr"
   },
-  "83c03b654666": {
-   "es": "Así escribe tu agente (nada de plantillas robóticas)",
-   "en": "How your agent writes (no robotic templates)",
-   "tipo": "html"
-  },
   "83e492e518c5": {
    "es": "Los envía en tu nombre, a ritmo humano y con límites de volumen (desde tu propio correo).",
    "en": "It sends them on your behalf, at a human pace and with volume limits (from your own email).",
@@ -2546,11 +2566,6 @@
    "en": "Send them the steps",
    "tipo": "mixto"
   },
-  "855f4f0722b9": {
-   "es": "Tu agente: manda a ritmo humano, hace dos seguimientos, y para si le dicen que no",
-   "en": "Your agent: sends at a human pace, follows up twice, and stops if they say no",
-   "tipo": "html"
-  },
   "85e82a69bc1f": {
    "es": "{{0}}$45 USD al mes{{/0}} desde el día 30 (mes 2), mediante suscripción de PayPal, opcional y solo si decides continuar.",
    "en": "{{0}}$45 USD per month{{/0}} from day 30 (month 2), through a PayPal subscription, optional and only if you decide to continue.",
@@ -2570,6 +2585,11 @@
    "es": "Qué hace",
    "en": "What it does",
    "tipo": "js"
+  },
+  "87183e89e433": {
+   "es": "Inntuitivo: escribe uno distinto por empresa, citando ese dato con su fuente",
+   "en": "Inntuitivo: writes a different one for each company, citing that fact with its source",
+   "tipo": "html"
   },
   "88329bdf2ef0": {
    "es": "Panamá",
@@ -2614,6 +2634,11 @@
   "8b2e3eefb799": {
    "es": "{{0}}El proveedor de tu buzón de correo{{/0}} — donde está la cuenta que conectas; el sistema se conecta para enviar tus correos y leer las respuestas de tus prospectos.",
    "en": "{{0}}Your email inbox provider{{/0}} — where the account you connect is hosted; the system connects to send your emails and read your prospects' replies.",
+   "tipo": "html"
+  },
+  "8b74e1f23557": {
+   "es": "Encuentra",
+   "en": "Find",
    "tipo": "html"
   },
   "8baa81f9476d": {
@@ -2686,11 +2711,6 @@
    "en": "We couldn't process it. Try again in a moment, or write to us at info@inntuitivo.com.",
    "tipo": "js"
   },
-  "8ffa0ef7c887": {
-   "es": "🚀 Con tu agente Inntuitivo",
-   "en": "🚀 With your Inntuitivo agent",
-   "tipo": "html"
-  },
   "903bc7483394": {
    "es": "{{0}}Apollo: envía y da seguimiento en automático{{/0}}{{1}}✓{{/1}}",
    "en": "{{0}}Apollo: sends and follows up automatically{{/0}}{{1}}✓{{/1}}",
@@ -2724,6 +2744,11 @@
   "91dd0e4cdc5d": {
    "es": "Contenido gratis en IA, ventas, prospección, tecnología y emprendimiento para potenciar tu negocio y llevarlo a órbita 🪐",
    "en": "Free content on AI, sales, prospecting, technology, and entrepreneurship to boost your business and take it into orbit 🪐",
+   "tipo": "html"
+  },
+  "9232734e9040": {
+   "es": "Cada email nace de una investigación real del prospecto: su web, su sector, su momento. Y cada dato que Inntuitivo afirma viene con su fuente: un enlace donde puedes verificarlo en un clic. Si no puede comprobarlo, no lo dice. Este es un ejemplo del nivel:",
+   "en": "Every email starts from real research on the prospect: their website, their industry, their moment. And every fact Inntuitivo states comes with its source: a link where you can verify it in one click. If it can't verify it, it doesn't say it. Here's an example of the level you can expect:",
    "tipo": "html"
   },
   "92646b39b0f3": {
@@ -2846,11 +2871,6 @@
    "en": "(optional):",
    "tipo": "js"
   },
-  "98e2689ab64a": {
-   "es": "Escribe tu sitio y tu agente hace el trabajo con tu empresa. No envía nada hasta que actives.",
-   "en": "Enter your website and your agent gets to work on your company. It doesn't send anything until you activate it.",
-   "tipo": "html"
-  },
   "995b4d3bc0db": {
    "es": "Borrar {{0}}mis datos{{/0}}",
    "en": "Delete {{0}}my data{{/0}}",
@@ -2869,6 +2889,11 @@
   "9ad3a07645b0": {
    "es": "🎙️ Inntuitivo Talks",
    "en": "🎙️ Inntuitivo Talks",
+   "tipo": "html"
+  },
+  "9b34f7e9b79c": {
+   "es": "La captación y las ventas de Inntuitivo las mueve la misma plataforma que vas a usar tú. Lo que usamos para encontrar y escribir a nuestros clientes es lo que activas hoy.",
+   "en": "Inntuitivo's customer acquisition and sales run on the same platform you're about to use. What we use to find and write to our customers is what you activate today.",
    "tipo": "html"
   },
   "9b6cb8e9fd65": {
@@ -2946,6 +2971,11 @@
    "en": "Confirm profile",
    "tipo": "html"
   },
+  "9de84ae934ef": {
+   "es": "🚀 Con la plataforma Inntuitivo",
+   "en": "🚀 With the Inntuitivo platform",
+   "tipo": "html"
+  },
   "9df59d65860f": {
    "es": "Enviar instrucciones",
    "en": "Send instructions",
@@ -2961,11 +2991,6 @@
    "en": "Reply with the word {{0}}baja{{/0}} and you won't receive any more emails. You can also write to {{1}}info@inntuitivo.com{{/1}} to ask us to delete your data. If you ask by replying from the same address we wrote to, we remove only that exact address from our prospecting records; we handle any other request within 5 business days.",
    "tipo": "html"
   },
-  "9e9d3b7da047": {
-   "es": "Tu agente ya está buscando tus clientes y redactando sus correos. No envía nada hasta que actives.",
-   "en": "Your agent is already searching for your customers and writing their emails. It won't send anything until you activate it.",
-   "tipo": "js"
-  },
   "9ea81aaf303e": {
    "es": "Pruebas de credibilidad · una por línea",
    "en": "Credibility proof · one per line",
@@ -2974,11 +2999,6 @@
   "9ed447261ffa": {
    "es": "{{0}}Mercately{{/0}} es el CRM con IA para WhatsApp que usan más de 1.500 empresas en Latinoamérica: atiende, califica y da seguimiento a cada conversación que entra.",
    "en": "{{0}}Mercately{{/0}} is the AI-powered CRM for WhatsApp used by more than 1,500 companies in Latin America: it answers, qualifies, and follows up on every conversation that comes in.",
-   "tipo": "html"
-  },
-  "9f13898fdbca": {
-   "es": "Tu agente: igual — y solo entonces. Lo demás lo maneja solo",
-   "en": "Your agent: the same — and only then. It handles everything else on its own",
    "tipo": "html"
   },
   "9f71fb7133d7": {
@@ -3044,11 +3064,6 @@
   "a2fc33a4f8dc": {
    "es": "{{0}}Responsable{{/0}} de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: {{1}}Inntuitivo Inc.{{/1}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU., que opera bajo el nombre comercial Inntuitivo.",
    "en": "{{0}}Controller{{/0}} of the data of its users and customers, that is, of anyone who requests a trial, signs up for the service, or writes to us: {{1}}Inntuitivo Inc.{{/1}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA, operating under the trade name Inntuitivo.",
-   "tipo": "html"
-  },
-  "a352227b0236": {
-   "es": "{{0}}Prueba gratis:{{/0}} guardamos tu sitio, tu correo de trabajo y los leads que tu agente encuentra, solo para mostrártelos en tu panel. Se borran a los 14 días si no activas, o pasan a tu cuenta si activas. Los datos de empresas y personas que aparecen como leads son datos profesionales públicos, con su fuente.",
-   "en": "{{0}}Free trial:{{/0}} we save your website, your work email, and the leads your agent finds, only to show them to you in your dashboard. They are deleted after 14 days if you don't activate, or move to your account if you do. The data on companies and people that appear as leads is public professional data, with its source.",
    "tipo": "html"
   },
   "a3779ccfc4ae": {
@@ -3195,11 +3210,6 @@
    "es": "Falta tu dato: {campo}.",
    "en": "Missing information: {campo}.",
    "tipo": "js"
-  },
-  "ac48c228f5b0": {
-   "es": "Tu agente: lee el sitio de cada una y busca algo específico y verificable",
-   "en": "Your agent: reads each company's site and looks for something specific and verifiable",
-   "tipo": "html"
   },
   "acb0c1cf1429": {
    "es": "Escribe un correo de ese dominio para confirmar.",
@@ -3366,6 +3376,11 @@
    "en": "<span class=\"spin\"></span>Saving…",
    "tipo": "js"
   },
+  "b70a337beb33": {
+   "es": "Conversa",
+   "en": "Talk",
+   "tipo": "html"
+  },
   "b76c6081ef24": {
    "es": "Clay: busca a quien decide",
    "en": "Clay: finds the decision-maker",
@@ -3374,6 +3389,11 @@
   "b7e23c98ca04": {
    "es": "En español, nativo",
    "en": "In Spanish, native-level",
+   "tipo": "html"
+  },
+  "b8546abaae01": {
+   "es": "Encuentra a quién escribirle, conversa y te pasa a los interesados, sin configurar nada más que tu correo.",
+   "en": "It finds who to write to, starts the conversation, and hands you the interested leads, with nothing to set up except your email.",
    "tipo": "html"
   },
   "b87ab7a4102a": {
@@ -3511,6 +3531,11 @@
    "en": "An email from that domain, to confirm",
    "tipo": "html"
   },
+  "be276c10a984": {
+   "es": "🛰️ La plataforma completa",
+   "en": "🛰️ The complete platform",
+   "tipo": "html"
+  },
   "be38b65d9b64": {
    "es": "Pon tus ventas en órbita 🪐 de manera intuitiva 🚀",
    "en": "Put your sales into orbit 🪐 the intuitive way 🚀",
@@ -3519,11 +3544,6 @@
   "be5154b8ab59": {
    "es": "¿Dudas antes de activar? {{0}}Escríbeme por WhatsApp{{/0}}",
    "en": "Questions before activating? {{0}}Message me on WhatsApp{{/0}}",
-   "tipo": "html"
-  },
-  "ce23e666ecbf": {
-   "es": "Si WhatsApp no responde, {{0}}escríbenos por correo{{/0}}.",
-   "en": "If WhatsApp does not reply, {{0}}write to us by email{{/0}}.",
    "tipo": "html"
   },
   "be79b3550436": {
@@ -3575,11 +3595,6 @@
    "es": "<div class=\"fuente\" style=\"padding-left:0\">Sin fuentes citadas (poca información pública del sitio).</div>",
    "en": "<div class=\"fuente\" style=\"padding-left:0\">No sources cited (little public information on the site).</div>",
    "tipo": "js"
-  },
-  "c28ff414bcd0": {
-   "es": "Uno que no duerme, no renuncia, no pide vacaciones, y cuesta $45 al mes.",
-   "en": "One that doesn't sleep, doesn't quit, doesn't take vacations, and costs $45 a month.",
-   "tipo": "html"
   },
   "c2d44bf7a369": {
    "es": "Cumplir la normativa de comunicaciones comerciales que te aplique.",
@@ -3786,6 +3801,11 @@
    "en": "{{0}}08:52{{/0}}{{1}}Each one researched: website, industry, personalization hook{{/1}}",
    "tipo": "html"
   },
+  "ce23e666ecbf": {
+   "es": "Si WhatsApp no responde, {{0}}escríbenos por correo{{/0}}.",
+   "en": "If WhatsApp does not reply, {{0}}write to us by email{{/0}}.",
+   "tipo": "html"
+  },
   "ce41f967fc1d": {
    "es": "Tu respuesta quedó registrada. Ya puedes cerrar esta página: nosotros se lo avisamos a la persona.",
    "en": "Your response has been recorded. You can close this page now: we'll let the person know.",
@@ -3810,11 +3830,6 @@
    "es": "{{0}}Te llega tu CSV.{{/0}} La lista de tus prospectos con su estado, a tu correo. Es tuya.",
    "en": "{{0}}Your CSV arrives.{{/0}} The list of your prospects with their status, sent to your email. It's yours.",
    "tipo": "html"
-  },
-  "cec275d9efd6": {
-   "es": "Conectas tu correo al activar.",
-   "en": "You connect your email when you activate.",
-   "tipo": "js"
   },
   "cedbc7056422": {
    "es": "Usar otro correo",
@@ -3896,11 +3911,6 @@
    "en": "Weekly report being prepared",
    "tipo": "js"
   },
-  "d13b815caaf6": {
-   "es": "Tu agente: lo mismo, en la web abierta, todos los días",
-   "en": "Your agent: the same thing, on the open web, every day",
-   "tipo": "html"
-  },
   "d148a134a9ad": {
    "es": "{{0}}Explee: sin dato público sobre si verifica cada correo antes del primer envío{{/0}}{{1}}—{{/1}}",
    "en": "{{0}}Explee: no public data on whether it verifies each email before the first send{{/0}}{{1}}—{{/1}}",
@@ -3931,11 +3941,6 @@
    "en": "We couldn't find a logo we can use, so your signature will be text only.",
    "tipo": "html"
   },
-  "d2e6e7d0d70f": {
-   "es": "Tu agente: escribe uno distinto por empresa, citando ese dato con su fuente",
-   "en": "Your agent: writes a different one for each company, citing that data point with its source",
-   "tipo": "html"
-  },
   "d36ee5a97aa7": {
    "es": "¿No te llega en unos minutos? Revisa spam, o escríbenos a {{0}}info@inntuitivo.com{{/0}}.",
    "en": "Didn't get it within a few minutes? Check your spam folder, or write to us at {{0}}info@inntuitivo.com{{/0}}.",
@@ -3961,11 +3966,6 @@
    "en": "Try again in a moment, or write to us at info@inntuitivo.com.",
    "tipo": "js"
   },
-  "d4497a6fe549": {
-   "es": "Última actualización: 30 de noviembre de 2026",
-   "en": "Last updated: November 30, 2026",
-   "tipo": "html"
-  },
   "d55b5e88459a": {
    "es": "junio",
    "en": "June",
@@ -3989,6 +3989,11 @@
   "d6aefaa14946": {
    "es": "✍️ Prospectar a mano",
    "en": "✍️ Prospect manually",
+   "tipo": "html"
+  },
+  "d6c698adc953": {
+   "es": "Es todo un equipo de ventas, funcionando solo.",
+   "en": "It's a whole sales team, running on its own.",
    "tipo": "html"
   },
   "d8a48e0b6ef9": {
@@ -4056,11 +4061,6 @@
    "en": "Last updated: December 8, 2026",
    "tipo": "html"
   },
-  "dca7728abc86": {
-   "es": "👨‍🚀 Quién construye tu agente",
-   "en": "👨‍🚀 Who builds your agent",
-   "tipo": "html"
-  },
   "dce705d9d321": {
    "es": "Conservamos lo mínimo necesario mientras tu cuenta esté activa. Cuando termina tu servicio, tus credenciales se borran de inmediato al confirmar la baja y las respuestas, los leads y mensajes de tu agente, la firma y el logo se borran como máximo 30 días después de que termina tu servicio. Si quieres que borremos algo antes, usa {{0}}Borrar mis datos{{/0}} o escríbenos a {{1}}info@inntuitivo.com{{/1}}.",
    "en": "We keep only what's strictly necessary while your account is active. When your service ends, your credentials are deleted immediately upon confirmation of cancellation, and your agent's replies, leads and messages, signature, and logo are deleted no later than 30 days after your service ends. If you want us to delete something sooner, use {{0}}Delete my data{{/0}} or write to us at {{1}}info@inntuitivo.com{{/1}}.",
@@ -4125,6 +4125,11 @@
    "es": "No pudimos continuar",
    "en": "We couldn't continue",
    "tipo": "js"
+  },
+  "def48a3f417a": {
+   "es": "Se autogestiona · Aprende sola · Se repara sola",
+   "en": "Runs itself · Learns on its own · Fixes itself",
+   "tipo": "html"
   },
   "df194d3a21c0": {
    "es": "Página no encontrada",
@@ -4210,11 +4215,6 @@
    "es": "Explee: sin dato público sobre si busca a quien decide",
    "en": "Explee: no public data on whether it targets the decision-maker",
    "tipo": "attr"
-  },
-  "e1408dce7182": {
-   "es": "Es un vendedor.",
-   "en": "It's a salesperson.",
-   "tipo": "html"
   },
   "e1541f5e8e98": {
    "es": "Estas condiciones se rigen por las leyes del Estado de Delaware, EE. UU. Cualquier disputa se someterá a los tribunales de San José, sin perjuicio de los derechos que la ley de tu país de residencia te reconozca como consumidor; esta cláusula no los limita.",
@@ -4421,9 +4421,19 @@
    "en": "your email",
    "tipo": "js"
   },
+  "ebf3176a0b53": {
+   "es": "Inntuitivo: igual — y solo entonces. Lo demás lo maneja solo",
+   "en": "Inntuitivo: the same — and only then. It handles the rest on its own",
+   "tipo": "html"
+  },
   "ec2b4a39eadd": {
    "es": "¿Qué te hizo decidir cancelar? {{0}}(opcional){{/0}}",
    "en": "What made you decide to cancel? {{0}}(optional){{/0}}",
+   "tipo": "html"
+  },
+  "ec3a2c7c8d15": {
+   "es": "Inntuitivo: manda a ritmo humano, hace dos seguimientos, y para si le dicen que no",
+   "en": "Inntuitivo: sends at a human pace, follows up twice, and stops if they say no",
    "tipo": "html"
   },
   "ec3c08b65885": {
@@ -4496,6 +4506,11 @@
    "en": "In your prospect's language",
    "tipo": "html"
   },
+  "f029086c8398": {
+   "es": "Inntuitivo: lee el sitio de cada una y busca algo específico y verificable",
+   "en": "Inntuitivo: reads each one's website and looks for something specific and verifiable",
+   "tipo": "html"
+  },
   "f07e1b890b9b": {
    "es": "Tu nombre",
    "en": "Your name",
@@ -4534,6 +4549,11 @@
   "f1eb9573c099": {
    "es": "Avisarte cuando alguien responde con interés real y enviarte tu reporte semanal.",
    "en": "Let you know when someone replies with real interest and send you your weekly report.",
+   "tipo": "html"
+  },
+  "f25598fc97b3": {
+   "es": "Te pasa al interesado listo para hablar.",
+   "en": "It hands you the interested lead, ready to talk.",
    "tipo": "html"
   },
   "f2ce8edabafb": {
