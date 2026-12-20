@@ -961,9 +961,9 @@
    "en": "April",
    "tipo": "js"
   },
-  "2fb50cb06af2": {
-   "es": "Escribe desde tu correo y te avisa cuando responden.",
-   "en": "It writes from your email and lets you know when people reply.",
+  "184fbf1652a2": {
+   "es": "Escribe desde tu correo y te avisa cuando alguien responde con interés.",
+   "en": "It writes from your email and lets you know when someone replies with real interest.",
    "tipo": "html"
   },
   "2fcac7aba0c7": {
@@ -2251,9 +2251,9 @@
    "en": "{{0}}Subject:{{/0}} Carlos, I saw you're looking for an accounting assistant",
    "tipo": "html"
   },
-  "75cca6226617": {
-   "es": "Cierra",
-   "en": "Close",
+  "21130d45a093": {
+   "es": "Te lo pasa",
+   "en": "Hand-off",
    "tipo": "html"
   },
   "761f563443b5": {
@@ -2761,9 +2761,9 @@
    "en": "Whenever you want (optional)",
    "tipo": "html"
   },
-  "92afddd4103b": {
-   "es": "Tu agente: ES el SDR",
-   "en": "Your agent: IS the SDR",
+  "97421044cdc2": {
+   "es": "La plataforma: ES el SDR",
+   "en": "The platform: IS the SDR",
    "tipo": "html"
   },
   "92e0bb3feca5": {
