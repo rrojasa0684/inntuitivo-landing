@@ -1063,15 +1063,9 @@
       "Bash(unbuffer)",
       "Bash(unbuffer *)",
       "Bash(/*/unbuffer *)",
-      "Bash(env unbuffer*)"
-    ],
-    "ask": [
+      "Bash(env unbuffer*)",
       "Edit(.claude/agents/**)",
       "Edit(//**/.claude/agents/**)",
-      "Bash(git stash push*)",
-      "Bash(git stash save*)",
-      "Bash(git stash)",
-      "Bash(git reset * -- *)",
       "Bash(rm -r*)",
       "Bash(rm -R*)",
       "Bash(rm -fr*)",
