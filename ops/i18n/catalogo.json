@@ -596,6 +596,11 @@
    "en": "You signed in with a different email than the one you entered. Please try again with the same email.",
    "tipo": "js"
   },
+  "1d182716be87": {
+   "es": "Puedes probar Inntuitivo gratis una vez por empresa. Con tu sitio y tu correo de trabajo, tu agente busca clientes posibles, busca a quien decide (cuando su nombre es público) y redacta correos que ves en tu panel, hasta usar los créditos de la prueba. Durante la prueba no se envía ningún correo. Si no activas tu agente, borramos tu prueba y todos sus datos a los 14 días. Si lo activas, tus leads pasan a tu cuenta.",
+   "en": "You can try Inntuitivo free once per company. With your website and your work email, your agent finds potential customers, finds the decision-maker (when their name is public), and drafts emails that you see in your dashboard, until you use up the trial credits. No emails are sent during the trial. If you don't activate your agent, we delete your trial and all its data after 14 days. If you activate it, your leads move to your account.",
+   "tipo": "html"
+  },
   "1df6ff40f70e": {
    "es": "Revisa {{0}}tu correo{{/0}}",
    "en": "Check {{0}}your email{{/0}}",
@@ -3069,6 +3074,11 @@
   "a2fc33a4f8dc": {
    "es": "{{0}}Responsable{{/0}} de los datos de sus usuarios y clientes, es decir, de quien pide una prueba, contrata el servicio o nos escribe: {{1}}Inntuitivo Inc.{{/1}}, sociedad C-Corp de Delaware (Estados Unidos), número de archivo 10861990, con dirección postal en 8 The Green, Ste R, Dover, DE 19901, EE.UU., que opera bajo el nombre comercial Inntuitivo.",
    "en": "{{0}}Controller{{/0}} of the data of its users and customers, that is, of anyone who requests a trial, signs up for the service, or writes to us: {{1}}Inntuitivo Inc.{{/1}}, a Delaware C-Corp (United States), file number 10861990, with its postal address at 8 The Green, Ste R, Dover, DE 19901, USA, operating under the trade name Inntuitivo.",
+   "tipo": "html"
+  },
+  "a352227b0236": {
+   "es": "{{0}}Prueba gratis:{{/0}} guardamos tu sitio, tu correo de trabajo y los leads que tu agente encuentra, solo para mostrártelos en tu panel. Se borran a los 14 días si no activas, o pasan a tu cuenta si activas. Los datos de empresas y personas que aparecen como leads son datos profesionales públicos, con su fuente.",
+   "en": "{{0}}Free trial:{{/0}} we save your website, your work email, and the leads your agent finds, only to show them to you in your dashboard. They are deleted after 14 days if you don't activate, or move to your account if you do. The data on companies and people that appear as leads is public professional data, with its source.",
    "tipo": "html"
   },
   "a3779ccfc4ae": {
