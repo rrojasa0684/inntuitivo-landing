@@ -1,6 +1,81 @@
 {
  "version": 1,
  "entradas": {
+  "15bb6a0616d9": {
+   "es": "Inntuitivo aprende a quién le vendes y los busca por ti.",
+   "en": "Inntuitivo learns who you sell to and finds them for you.",
+   "tipo": "html"
+  },
+  "1738a5539991": {
+   "es": "Servicios contables",
+   "en": "Accounting services",
+   "tipo": "html"
+  },
+  "2645ffd52bcb": {
+   "es": "Clientes nuevos para tu industria",
+   "en": "New clients for your industry",
+   "tipo": "html"
+  },
+  "38fac49b73f5": {
+   "es": "Fintech",
+   "en": "Fintech",
+   "tipo": "html"
+  },
+  "5aef50213f97": {
+   "es": "Firmas legales",
+   "en": "Law firms",
+   "tipo": "html"
+  },
+  "5af6e7ecef45": {
+   "es": "Empresas que necesitan contratos y asesoría legal.",
+   "en": "Companies that need contracts and legal advice.",
+   "tipo": "html"
+  },
+  "634b19912054": {
+   "es": "Pymes que necesitan contabilidad, impuestos o nómina.",
+   "en": "SMBs that need bookkeeping, taxes or payroll.",
+   "tipo": "html"
+  },
+  "82eaa256c1e9": {
+   "es": "SaaS B2B",
+   "en": "B2B SaaS",
+   "tipo": "html"
+  },
+  "8b2da8db7a47": {
+   "es": "Cobranza",
+   "en": "Debt collection",
+   "tipo": "html"
+  },
+  "8f140743dc14": {
+   "es": "Comercios e importadores que mueven mercadería.",
+   "en": "Retailers and importers that move goods.",
+   "tipo": "html"
+  },
+  "94573b18ff3f": {
+   "es": "Logística",
+   "en": "Logistics",
+   "tipo": "html"
+  },
+  "c98e15f35c23": {
+   "es": "Equipos que ya buscan una herramienta como la tuya.",
+   "en": "Teams already looking for a tool like yours.",
+   "tipo": "html"
+  },
+  "cb207586e756": {
+   "es": "Comercios y pymes que necesitan cobrar o financiarse.",
+   "en": "Merchants and SMBs that need to get paid or financed.",
+   "tipo": "html"
+  },
+  "cf5a64efb3bb": {
+   "es": "Empresas con cartera vencida que necesitan recuperarla.",
+   "en": "Companies with overdue accounts they need to recover.",
+   "tipo": "html"
+  },
+  "dfdb5a59fa1b": {
+   "es": "🏢 Para tu industria",
+   "en": "🏢 For your industry",
+   "tipo": "html"
+  },
   "00588c36674d": {
    "es": "Ejemplo: tuempresa.com",
    "en": "Example: yourcompany.com",
