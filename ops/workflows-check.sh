@@ -7,8 +7,8 @@ dir="${1:-$(cd "$(dirname "$0")/.." && pwd)/.github/workflows}"
 fallas=0
 for f in "$dir"/*.yml; do
   ruby -ryaml -e 'Psych.parse_stream(File.read(ARGV[0], encoding: "utf-8"))' "$f" >/dev/null 2>&1 || { echo "WORKFLOWS_FALLA: $f no es YAML válido"; fallas=1; }
-  if grep -Eq 'playwright install.*webkit' "$f" && grep -E '^[[:space:]]*runs-on:' "$f" | grep -qv 'ubuntu-24\.04'; then
-    echo "WORKFLOWS_FALLA: $f instala WebKit y no fija runs-on: ubuntu-24.04"; fallas=1
+  if grep -Eq 'playwright install' "$f" && grep -E '^[[:space:]]*runs-on:' "$f" | grep -qv 'ubuntu-24\.04'; then
+    echo "WORKFLOWS_FALLA: $f instala navegadores de Playwright y no fija runs-on: ubuntu-24.04"; fallas=1
   fi
 done
 al="${ACTIONLINT:-$(command -v actionlint || true)}"
