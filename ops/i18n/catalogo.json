@@ -506,6 +506,21 @@
    "en": "Inntuitivo — Deactivate your agent",
    "tipo": "html"
   },
+  "15179acb51b3": {
+   "es": "Paso {n} de 3",
+   "en": "Step {n} of 3",
+   "tipo": "js"
+  },
+  "bf965cd6414e": {
+   "es": "Medimos de forma anónima y agregada los pasos del formulario de la prueba gratis (llegada, primer toque, envío, errores y confirmación del correo), por origen, idioma y tipo de dispositivo, sin cookies ni datos personales.",
+   "en": "We measure, anonymously and in aggregate, the steps of the free trial form (arrival, first touch, submission, errors and email confirmation), by source, language and device type, without cookies or personal data.",
+   "tipo": "html"
+  },
+  "69fa4fa55c2e": {
+   "es": "Última actualización: 22 de diciembre de 2026",
+   "en": "Last updated: December 22, 2026",
+   "tipo": "html"
+  },
   "14c8938eaa43": {
    "es": "Paso {n} de 4",
    "en": "Step {n} of 4",

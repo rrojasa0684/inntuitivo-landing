@@ -73,7 +73,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--rosa-claro);outline:n
 input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[type="file"]:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
 input::placeholder,textarea::placeholder{color:#8E80B3}
 .fila2{display:grid;grid-template-columns:1fr 120px;gap:12px}
-.oculto,.btn.oculto{display:none}
+.oculto,.btn.oculto,.pasos .p.oculto{display:none}
 .btn{display:inline-block;width:100%;font-weight:600;font-family:inherit;text-align:center;padding:15px 28px;border:none;border-radius:999px;font-size:1.02rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;margin-top:22px;position:relative;overflow:hidden}
 .btn:hover{transform:translateY(-2px)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -363,7 +363,7 @@ function marcarPaso(n){n=n>=6?4:n>=4?3:2;document.querySelectorAll('.pasos .p').
 // auditoría 7-nov F3: dice en qué paso va y cuánto falta (tiempos aproximados por pantalla)
 function textoPasos(sub){const n=sub>=6?4:sub>=4?3:2;
   const falta=sub<=1?T('unos 6 minutos'):sub===2?T('unos 4 minutos'):sub===3?T('unos 3 minutos'):sub===4?T('menos de 2 minutos'):'';
-  const t=$('pasos-txt');if(t){t.classList.toggle('oculto',n===4);t.textContent=TF('Paso {n} de 4',{n:n})+(falta?TF(' · quedan {n}',{n:falta}):'');}}function escapa(s){const d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
+  const t=$('pasos-txt');if(t){t.classList.toggle('oculto',n===4);t.textContent=(pruebaModo?TF('Paso {n} de 3',{n:n-1}):TF('Paso {n} de 4',{n:n}))+(falta?TF(' · quedan {n}',{n:falta}):'');}}function escapa(s){const d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
 // Nota sobre el campo del cliente ideal cuando se pre-llenó con la muestra: dice de dónde salió
 // el dato (Regla 14: es cierto — es lo que escribió al pedir su muestra) y convierte la sorpresa
 // («¿cómo saben lo que puse?») en atención al detalle. Se inserta una sola vez, arriba del campo.
@@ -407,6 +407,8 @@ function activarDemo(d){
 let pruebaModo=false;
 function activarPrueba(){
   pruebaModo=true;
+  // 22-dic (Ricardo): la prueba gratis no tiene paso de pago: fuera «Pagar» y la barra queda en 1 Conectar · 2 Firma · 3 Listo
+  document.querySelectorAll('.pasos .p').forEach(function(el){const p=+el.dataset.p;if(p===1)el.classList.add('oculto');else el.querySelector('.n').textContent=p-1;});
   if($('demo-franja'))return;
   const f=document.createElement('div');f.className='demo-franja';f.id='prueba-franja';f.setAttribute('role','status');
   f.textContent=T('Prueba gratis — solo enviamos desde tu correo si lo conectas (hasta 10 correos) y no cobramos hasta que actives.');
@@ -520,7 +522,7 @@ function validarSitio(){
   if(!v){h.textContent=T('Ejemplo: tuempresa.com');return false;}
   let ok=false;
   try{const host=new URL(/^https?:\/\//i.test(v)?v:'http://'+v).hostname;ok=host.includes('.')&&!host.endsWith('.')&&!/\s/.test(v);}catch(e){}
-  h.textContent=ok?(origenSitio==='pago'?T('✓ Lo tomamos de tu correo de pago; cámbialo si tu sitio es otro.'):T('✓ Se ve bien.')):T('Escribe la dirección completa, por ejemplo tuempresa.com');
+  h.textContent=ok?(origenSitio==='pago'&&!pruebaModo?T('✓ Lo tomamos de tu correo de pago; cámbialo si tu sitio es otro.'):T('✓ Se ve bien.')):T('Escribe la dirección completa, por ejemplo tuempresa.com');
   return ok;
 }
 let origenSitio='';
