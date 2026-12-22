@@ -92,6 +92,8 @@ if "demo/estado" in idx: mal.append("la landing no puede ocultar «Pruébalo gra
 import re as _re
 _demo=[m.group(0) for m in _re.finditer(r'<a [^>]*data-ver-demo[^>]*>', idx)]
 if sorted(_re.search(r'data-ver-demo-origen="(\w+)"',x).group(1) for x in _demo if 'data-ver-demo-origen=' in x)!=["barra","hero","precio"] or any('href="#prueba"' not in x for x in _demo): mal.append("los Ver demo de barra, hero y precio deben apuntar a #prueba (#180)")
+if len(_re.findall(r'href="https://api\.inntuitivo\.com/prueba\?o=landing"[^>]*>Pruébalo gratis 🎁</a>', idx))!=3: mal.append("los tres botones «Pruébalo gratis» abren directo el formulario de la prueba (22-dic)")
+if len(_re.findall(r'href="https://api\.inntuitivo\.com/prueba\?o=landing&(?:amp;)?idioma=en"[^>]*>Try it free 🎁</a>', open("en/index.html", encoding="utf-8").read()))!=3: mal.append("en /en/ los tres botones abren el formulario en inglés (22-dic)")
 _abre=[m.group(0) for m in _re.finditer(r'<[^>]*api\.inntuitivo\.com/demo[^>]*>', idx)]
 if len(_abre)!=1 or 'id="prueba-form"' not in _abre[0] or 'method="get"' not in _abre[0]: mal.append("lo único que abre el demo es el formulario de la sección Pruébalo gratis (#181)")
 if 'name="o" value="prueba"' not in idx or 'name="sitio"' not in idx or 'for="prueba-sitio"' not in idx: mal.append("el formulario de la sección debe llevar el origen prueba, el campo sitio y su etiqueta (#181)")
