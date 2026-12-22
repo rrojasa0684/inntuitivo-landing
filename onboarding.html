@@ -53,6 +53,7 @@ main{padding:20px 0 60px}
 .pasos .p.activa{color:#fff}
 .pasos .p.activa .n{background:var(--gradiente);border-color:transparent;color:#fff}
 .pasos .p.hecha .n{background:rgba(62,213,152,.25);border-color:rgba(62,213,152,.5);color:#C8F4E2}
+.pasos .p.oculto{display:none}
 .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--rosa-claro);margin-bottom:10px;display:inline-block}
 h1{font-family:'Audiowide',sans-serif;font-weight:400;font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.2;color:#fff}
 h1 em{font-style:normal;background:var(--gradiente);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -73,7 +74,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--rosa-claro);outline:n
 input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[type="file"]:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
 input::placeholder,textarea::placeholder{color:#8E80B3}
 .fila2{display:grid;grid-template-columns:1fr 120px;gap:12px}
-.oculto,.btn.oculto,.pasos .p.oculto{display:none}
+.oculto,.btn.oculto{display:none}
 .btn{display:inline-block;width:100%;font-weight:600;font-family:inherit;text-align:center;padding:15px 28px;border:none;border-radius:999px;font-size:1.02rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;margin-top:22px;position:relative;overflow:hidden}
 .btn:hover{transform:translateY(-2px)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
