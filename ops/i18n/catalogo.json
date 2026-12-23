@@ -516,9 +516,9 @@
    "en": "We measure, anonymously and in aggregate, the steps of the free trial form (arrival, first touch, submission, errors and email confirmation), by source, language and device type, without cookies or personal data.",
    "tipo": "html"
   },
-  "69fa4fa55c2e": {
-   "es": "Última actualización: 22 de diciembre de 2026",
-   "en": "Last updated: December 22, 2026",
+  "cb0fe27d04ab": {
+   "es": "Última actualización: 23 de diciembre de 2026",
+   "en": "Last updated: December 23, 2026",
    "tipo": "html"
   },
   "14c8938eaa43": {
@@ -1921,9 +1921,9 @@
    "en": "Get to know me on LinkedIn →",
    "tipo": "html"
   },
-  "61289980ebf8": {
-   "es": "{{0}}Pago sin terminar:{{/0}} el correo que escribiste antes de ir a PayPal, para mandarte un recordatorio: 90 días. Si terminas el pago, pasa al plazo de tu cuenta.",
-   "en": "{{0}}Unfinished payment:{{/0}} the email you entered before going to PayPal, so we can send you a reminder: 90 days. If you complete the payment, it moves to your account's retention period.",
+  "d02aeded3b3b": {
+   "es": "{{0}}Pago sin terminar:{{/0}} el correo que escribiste antes de ir a pagar, para mandarte un recordatorio: 90 días. Si terminas el pago, pasa al plazo de tu cuenta.",
+   "en": "{{0}}Unfinished payment:{{/0}} the email you entered before going to pay, so we can send you a reminder: 90 days. If you complete the payment, it moves to your account's retention period.",
    "tipo": "html"
   },
   "61769eae8a29": {
@@ -2191,9 +2191,9 @@
    "en": "The system, its code, and how it works belong to us. The emails generated for your campaign and your prospects' data belong to you.",
    "tipo": "html"
   },
-  "6c510f78f5c2": {
-   "es": "{{0}}PayPal{{/0}} — procesamiento de pagos.",
-   "en": "{{0}}PayPal{{/0}} — payment processing.",
+  "714cd8f40565": {
+   "es": "{{0}}Stripe{{/0}} y {{1}}PayPal{{/1}} — procesamiento de pagos.",
+   "en": "{{0}}Stripe{{/0}} and {{1}}PayPal{{/1}} — payment processing.",
    "tipo": "html"
   },
   "6cf21e53c5d2": {
@@ -2246,9 +2246,9 @@
    "en": "{{0}}🛰️ Your agent · today{{/0}} {{1}}{{2}}{{/2}}in orbit{{/1}}",
    "tipo": "html"
   },
-  "6f0ad4eac23d": {
-   "es": "Los pagos se procesan mediante PayPal. No almacenamos datos de tu tarjeta.",
-   "en": "Payments are processed through PayPal. We don't store your card details.",
+  "bb270a000dcd": {
+   "es": "Los pagos se procesan mediante Stripe o PayPal. No almacenamos datos de tu tarjeta.",
+   "en": "Payments are processed through Stripe or PayPal. We don't store your card details.",
    "tipo": "html"
   },
   "6f2809b3ee76": {
@@ -2306,9 +2306,9 @@
    "en": "Apollo: gives you leads from a purchased database",
    "tipo": "html"
   },
-  "74aa58a413f5": {
-   "es": "Pagas $65 hoy con tarjeta, sin crear cuenta. Incluye el primer mes completo. Desde el mes 2, si quieres que tu agente siga, activas el plan de $45/mes por PayPal (creas la cuenta en el momento, una sola vez). Cancela cuando quieras.",
-   "en": "You pay $65 today by card, with no account needed. It includes the full first month. From month 2, if you want your agent to keep going, you activate the $45/month plan through PayPal (you create the account at that moment, just once). Cancel whenever you want.",
+  "928b79e9f869": {
+   "es": "$65 el primer mes, con la puesta en marcha incluida. Desde el mes 2, $45 al mes. Cancela cuando quieras.",
+   "en": "$65 for the first month, setup included. From month 2, $45 a month. Cancel anytime.",
    "tipo": "html"
   },
   "74d48a3e9a00": {
@@ -2636,9 +2636,9 @@
    "en": "mail.yourprovider.com",
    "tipo": "attr"
   },
-  "82d1cde76d4f": {
-   "es": "Este sitio no usa cookies. La analítica (Umami) no identifica a nadie. Si pagas, PayPal puede usar sus propias cookies en su sitio. Si entras a tu panel, usamos solo la cookie necesaria para mantener tu sesión.",
-   "en": "This site does not use cookies. Analytics (Umami) does not identify anyone. If you pay, PayPal may use its own cookies on its site. If you enter your dashboard, we only use the cookie necessary to keep your session active.",
+  "e4ef91069f8e": {
+   "es": "Este sitio no usa cookies. La analítica (Umami) no identifica a nadie. Si pagas, Stripe o PayPal pueden usar sus propias cookies en su sitio. Si entras a tu panel, usamos solo la cookie necesaria para mantener tu sesión.",
+   "en": "This site does not use cookies. Analytics (Umami) does not identify anyone. If you pay, Stripe or PayPal may use their own cookies on their site. If you enter your dashboard, we only use the cookie necessary to keep your session active.",
    "tipo": "html"
   },
   "8322f8d9a189": {
@@ -2666,9 +2666,9 @@
    "en": "Send them the steps",
    "tipo": "mixto"
   },
-  "85e82a69bc1f": {
-   "es": "{{0}}$45 USD al mes{{/0}} desde el día 30 (mes 2), mediante suscripción de PayPal, opcional y solo si decides continuar.",
-   "en": "{{0}}$45 USD per month{{/0}} from day 30 (month 2), through a PayPal subscription, optional and only if you decide to continue.",
+  "092ce2df0a6c": {
+   "es": "{{0}}$45 USD al mes{{/0}} desde el mes 2. Si pagas con Stripe, el plan se renueva solo y se cobra cada mes a tu tarjeta hasta que canceles. Te avisamos por correo antes del primer cobro automático. Si pagas con PayPal, activas la suscripción el día 30, solo si decides continuar. Puedes cancelar cuando quieras en inntuitivo.com/cancelar.",
+   "en": "{{0}}$45 USD per month{{/0}} from month 2. If you pay with Stripe, the plan renews automatically and your card is charged every month until you cancel. We email you before the first automatic charge. If you pay with PayPal, you activate the subscription on day 30, only if you decide to continue. You can cancel anytime at inntuitivo.com/en/cancelar.",
    "tipo": "html"
   },
   "8607c395ca1b": {
@@ -3356,9 +3356,9 @@
    "en": "It builds trust with the person who receives the email. For example: Sales Manager.",
    "tipo": "js"
   },
-  "af0c88336bbc": {
-   "es": "{{0}}$65 USD el primer mes{{/0}} (pago único con tarjeta, sin necesidad de cuenta PayPal), incluye el primer mes completo de servicio.",
-   "en": "{{0}}$65 USD for the first month{{/0}} (one-time card payment, no PayPal account needed), includes the full first month of service.",
+  "52adc1f39abe": {
+   "es": "{{0}}$65 USD el primer mes{{/0}} (pago con tarjeta), incluye el primer mes completo de servicio.",
+   "en": "{{0}}$65 USD for the first month{{/0}} (card payment), includes the full first month of service.",
    "tipo": "html"
   },
   "af7d49ddd488": {
@@ -3456,9 +3456,9 @@
    "en": "Yes. You enter your website and your agent does the work with your company: it finds your ideal customers, verifies every email, finds the decision-maker and, when their name is public, tells you who it is. It writes the email, with the source for each piece of data. The trial comes with 6 free credits (1 credit = 1 complete lead) and only sends from your email if you connect it (up to 10 emails during the trial). If you don't activate, your trial is deleted after 14 days.",
    "tipo": "mixto"
   },
-  "b651bad45e08": {
-   "es": "{{0}}Datos de contacto y facturación:{{/0}} nombre, correo electrónico, sitio web y el identificador de suscripción que nos devuelve PayPal. No almacenamos números de tarjeta: el pago lo procesa PayPal íntegramente.",
-   "en": "{{0}}Contact and billing details:{{/0}} name, email address, website, and the subscription identifier PayPal sends back to us. We do not store card numbers: PayPal processes the payment entirely.",
+  "9cb7da4fdfdd": {
+   "es": "{{0}}Datos de contacto y facturación:{{/0}} nombre, correo electrónico, sitio web y el identificador de suscripción que nos devuelve Stripe o PayPal. No almacenamos números de tarjeta: el pago lo procesa la pasarela íntegramente.",
+   "en": "{{0}}Contact and billing details:{{/0}} name, email address, website, and the subscription identifier Stripe or PayPal sends back to us. We do not store card numbers: the payment provider processes the payment entirely.",
    "tipo": "html"
   },
   "b681d2535dd7": {
@@ -4590,11 +4590,6 @@
    "es": "Apollo: sin dato público sobre si muestra la fuente de cada dato",
    "en": "Apollo: no public data on whether it shows the source of each data point",
    "tipo": "attr"
-  },
-  "ef25815b3b7a": {
-   "es": "Última actualización: 18 de diciembre de 2026",
-   "en": "Last updated: December 18, 2026",
-   "tipo": "html"
   },
   "ef696129638f": {
    "es": "Clay: busca empresas en la web abierta",
