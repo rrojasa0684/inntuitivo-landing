@@ -371,9 +371,9 @@
    "en": "Reading your site…",
    "tipo": "js"
   },
-  "0dc28bf6622d": {
-   "es": "Después del primer pago, no se cobra nada más hasta el día 30.",
-   "en": "After the first payment, nothing more is charged until day 30.",
+  "7a599c4a5c3f": {
+   "es": "No se cobra nada más durante el primer mes.",
+   "en": "Nothing else is charged during the first month.",
    "tipo": "html"
   },
   "0ea303b4969a": {
@@ -1526,9 +1526,9 @@
    "en": "Let's start with {{0}}your website{{/0}}",
    "tipo": "html"
   },
-  "4bbb971989cc": {
-   "es": "Tu primer mes ya viene incluido en los $65 del primer pago. A partir del día 30, si decides seguir, activas el plan de $45/mes: cubre tu agente corriendo 24/7 en nuestra infraestructura, la prospección e investigación continua, los envíos y seguimientos, las notificaciones cuando alguien responde, el reporte semanal y los ajustes de puntería cuando los necesites. Un precio por agente, sin límite de usuarios. No pagas por correo enviado: el precio es fijo y el agente envía a un ritmo que sube poco a poco para cuidar tu reputación. Sin costos ocultos.",
-   "en": "Your first month is already included in the $65 first payment. From day 30, if you decide to continue, you activate the $45/month plan: it covers your agent running 24/7 on our infrastructure, ongoing prospecting and research, sends and follow-ups, notifications when someone replies, the weekly report, and targeting adjustments whenever you need them. One price per agent, with no limit on users. You don't pay per email sent: the price is fixed and the agent sends at a pace that ramps up gradually to protect your reputation. No hidden costs.",
+  "2fdaf2cdee37": {
+   "es": "Tu primer mes ya viene incluido en los $65 del primer pago. Desde el mes 2, $45 al mes: cubre tu agente corriendo 24/7 en nuestra infraestructura, la prospección e investigación continua, los envíos y seguimientos, las notificaciones cuando alguien responde, el reporte semanal y los ajustes de puntería cuando los necesites. Un precio por agente, sin límite de usuarios. No pagas por correo enviado: el precio es fijo y el agente envía a un ritmo que sube poco a poco para cuidar tu reputación. Sin costos ocultos.",
+   "en": "Your first month is already included in the $65 first payment. From month 2, $45 a month: it covers your agent running 24/7 on our infrastructure, ongoing prospecting and research, sends and follow-ups, notifications when someone replies, the weekly report, and targeting adjustments whenever you need them. One price per agent, with no limit on users. You don't pay per email sent: the price is fixed and the agent sends at a pace that ramps up gradually to protect your reputation. No hidden costs.",
    "tipo": "mixto"
   },
   "4c46a5cad3a0": {
