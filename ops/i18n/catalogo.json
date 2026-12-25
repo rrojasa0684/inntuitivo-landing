@@ -241,6 +241,41 @@
    "en": "What kind of companies are your customers",
    "tipo": "js"
   },
+  "62b386b79295": {
+   "es": "Este sitio no usa cookies. La analítica (Umami) no identifica a nadie. Si pagas, la pasarela puede usar sus propias cookies en su sitio. Si entras a tu panel, usamos solo la cookie necesaria para mantener tu sesión.",
+   "en": "This site does not use cookies. Analytics (Umami) does not identify anyone. If you pay, the payment provider may use its own cookies on its site. If you enter your dashboard, we only use the cookie necessary to keep your session active.",
+   "tipo": "html"
+  },
+  "7794f818c1c0": {
+   "es": "{{0}}$45 USD al mes{{/0}} desde el mes 2. Con Stripe, el plan se renueva solo y se cobra cada mes a tu tarjeta hasta que canceles. Te avisamos por correo antes del primer cobro automático. Puedes cancelar cuando quieras en inntuitivo.com/cancelar.",
+   "en": "{{0}}$45 USD per month{{/0}} from month 2. With Stripe, the plan renews automatically and your card is charged every month until you cancel. We email you before the first automatic charge. You can cancel anytime at inntuitivo.com/en/cancelar.",
+   "tipo": "html"
+  },
+  "a622d5d37c09": {
+   "es": "{{0}}Stripe{{/0}} — procesamiento de pagos. {{1}}PayPal{{/1}}, solo como respaldo si no podemos cobrar por Stripe: recibe los datos del pago, nos devuelve el identificador de tu suscripción y puede usar sus propias cookies en su sitio.",
+   "en": "{{0}}Stripe{{/0}} — payment processing. {{1}}PayPal{{/1}}, only as a backup if we can't charge through Stripe: it receives the payment details, sends us back your subscription identifier, and may use its own cookies on its site.",
+   "tipo": "html"
+  },
+  "d4fd3eee0f5b": {
+   "es": "Última actualización: 25 de diciembre de 2026",
+   "en": "Last updated: December 25, 2026",
+   "tipo": "html"
+  },
+  "37e476cdf045": {
+   "es": "No te vendemos una herramienta más: hacemos el trabajo de ventas por ti. Inntuitivo es la plataforma autónoma de ventas B2B, con agentes de IA que hoy prospectan, escriben y dan seguimiento, y que mañana harán todo el proceso, de punta a punta. Tu negocio crece sin depender de tus horas. Todo lo que aprendemos en el camino lo contamos en nuestro newsletter de LinkedIn — súmate al viaje 🪐",
+   "en": "We don't sell you one more tool: we do the sales work for you. Inntuitivo is The Autonomous Revenue Platform for B2B, with AI agents that today prospect, write, and follow up, and that tomorrow will run the whole process, end to end. Your business grows without depending on your hours. Everything we learn along the way, we share in our LinkedIn newsletter — join the journey 🪐",
+   "tipo": "html"
+  },
+  "516f65022d03": {
+   "es": "Los pagos se procesan mediante Stripe. No almacenamos datos de tu tarjeta. Si no podemos cobrar por Stripe, el cobro se hace por PayPal; en ese caso la suscripción de $45 la activas tú, solo si decides continuar, con el enlace que te enviamos antes del día 30, y desde entonces se cobra cada mes hasta que canceles.",
+   "en": "Payments are processed through Stripe. We don't store your card details. If we can't charge through Stripe, the charge is made through PayPal; in that case you activate the $45 subscription yourself, only if you decide to continue, with the link we send you before day 30, and from then on it is charged every month until you cancel.",
+   "tipo": "html"
+  },
+  "8502880cba69": {
+   "es": "{{0}}Datos de contacto y facturación:{{/0}} nombre, correo electrónico, sitio web y el identificador de suscripción que nos devuelve la pasarela de pago. No almacenamos números de tarjeta: el pago lo procesa la pasarela íntegramente.",
+   "en": "{{0}}Contact and billing details:{{/0}} name, email address, website, and the subscription identifier the payment provider sends back to us. We do not store card numbers: the payment provider processes the payment entirely.",
+   "tipo": "html"
+  },
   "069232531d69": {
    "es": "Estamos construyendo agentes de IA que prospectan, escriben y hacen seguimiento por ti. Todo lo que aprendemos en el camino lo contamos en nuestro newsletter de LinkedIn — súmate al viaje 🪐",
    "en": "We're building AI agents that prospect, write, and follow up for you. Everything we learn along the way, we share in our LinkedIn newsletter — join the journey 🪐",
