@@ -256,6 +256,11 @@
    "en": "{{0}}Stripe{{/0}} — payment processing. {{1}}PayPal{{/1}}, only as a backup if Stripe is unavailable: it receives the payment details, sends us back your subscription identifier, and may use its own cookies on its site.",
    "tipo": "html"
   },
+  "c9a949e23c9c": {
+   "es": "Última actualización: 26 de diciembre de 2026",
+   "en": "Last updated: December 26, 2026",
+   "tipo": "html"
+  },
   "d4fd3eee0f5b": {
    "es": "Última actualización: 25 de diciembre de 2026",
    "en": "Last updated: December 25, 2026",
@@ -1956,9 +1961,9 @@
    "en": "Get to know me on LinkedIn →",
    "tipo": "html"
   },
-  "d02aeded3b3b": {
-   "es": "{{0}}Pago sin terminar:{{/0}} el correo que escribiste antes de ir a pagar, para mandarte un recordatorio: 90 días. Si terminas el pago, pasa al plazo de tu cuenta.",
-   "en": "{{0}}Unfinished payment:{{/0}} the email you entered before going to pay, so we can send you a reminder: 90 days. If you complete the payment, it moves to your account's retention period.",
+  "40b23c202913": {
+   "es": "{{0}}Pago sin terminar:{{/0}} el correo que escribiste antes de ir a pagar, para mandarte un recordatorio, y la dirección IP y el navegador: 90 días. Si terminas el pago, pasa al plazo de tu cuenta.",
+   "en": "{{0}}Unfinished payment:{{/0}} the email you entered before going to pay, so we can send you a reminder, and the IP address and the browser: 90 days. If you complete the payment, it moves to your account's retention period.",
    "tipo": "html"
   },
   "61769eae8a29": {
