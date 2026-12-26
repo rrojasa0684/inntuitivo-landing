@@ -16,4 +16,10 @@ for caso in '<footer>|<footer><b>x</b>' '<header class="hero">|<!-- comentario -
     mutar "${caso%%|*}" "${caso#*|}"
     bash zonas-bloqueadas-check.sh "$copia" >/dev/null || { echo "FALLA: falso positivo con «${caso%%|*}»"; exit 1; }
 done
+# 25-dic: hero y banner en inglés (segundo argumento), aunque el español no cambie
+copia_en="$(mktemp)"; trap 'rm -f "$copia" "$copia_en"' EXIT
+for caso in 'while you sleep|while you rest' 'Agents that work for you 24/7|Agents that help you 24/7'; do
+    python3 -I -c 'import sys; s=open("en/index.html",encoding="utf-8").read(); a,b,d=sys.argv[1:]; assert a in s, a; open(d,"w",encoding="utf-8").write(s.replace(a,b,1))' "${caso%%|*}" "${caso#*|}" "$copia_en"
+    if bash zonas-bloqueadas-check.sh index.html "$copia_en" >/dev/null; then echo "FALLA: no detectó el cambio «${caso%%|*}» en inglés"; exit 1; fi
+done
 echo "ZONAS_BLOQUEADAS_PRUEBA_OK"
