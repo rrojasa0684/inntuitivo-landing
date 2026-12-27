@@ -1008,7 +1008,7 @@
   },
   "2c607a85ff65": {
    "es": "{{0}}Facturación:{{/0}} el plazo que exija la ley de Costa Rica.",
-   "en": "{{0}}Invoicing:{{/0}} the period required by Costa Rican law.",
+   "en": "{{0}}Billing:{{/0}} the period required by Costa Rican law.",
    "tipo": "html"
   },
   "2c763729c47d": {
