@@ -1,6 +1,26 @@
 {
  "version": 1,
  "entradas": {
+  "3416eac29303": {
+   "es": "Vista previa sin correo: si pegas tu sitio para ver un primer lead, leemos las páginas públicas de ese sitio y guardamos su dirección, lo que nos cuentes sobre a quién le vendes, el perfil que deducimos, la empresa encontrada y el correo redactado. Para evitar abusos guardamos también un código derivado de tu dirección IP, en lugar de la dirección. Todo esto se borra a los 14 días. Si dejas tu correo, continúa como prueba gratis.",
+   "en": "Preview without email: if you paste your website to see a first lead, we read the public pages of that site and keep its address, whatever you tell us about who you sell to, the profile we infer, the company we find and the drafted email. To prevent abuse, we also keep a code derived from your IP address, instead of the address itself. All of this is deleted after 14 days. If you leave your email, it continues as a free trial.",
+   "tipo": "html"
+  },
+  "481838fb91ed": {
+   "es": "{{0}}Vista previa sin correo:{{/0}} 14 días.",
+   "en": "{{0}}Preview without email:{{/0}} 14 days.",
+   "tipo": "html"
+  },
+  "187775a4ea87": {
+   "es": "Pega tu sitio web y mira a quién le venderías",
+   "en": "Paste your website and see who you could sell to",
+   "tipo": "html"
+  },
+  "5d89ebff287d": {
+   "es": "Ver mi primer lead",
+   "en": "See my first lead",
+   "tipo": "html"
+  },
   "15bb6a0616d9": {
    "es": "Inntuitivo aprende a quién le vendes y los busca por ti.",
    "en": "Inntuitivo learns who you sell to and finds them for you.",
@@ -254,6 +274,11 @@
   "69416110b229": {
    "es": "{{0}}Stripe{{/0}} — procesamiento de pagos. {{1}}PayPal{{/1}}, solo como respaldo si Stripe no está disponible: recibe los datos del pago, nos devuelve el identificador de tu suscripción y puede usar sus propias cookies en su sitio.",
    "en": "{{0}}Stripe{{/0}} — payment processing. {{1}}PayPal{{/1}}, only as a backup if Stripe is unavailable: it receives the payment details, sends us back your subscription identifier, and may use its own cookies on its site.",
+   "tipo": "html"
+  },
+  "3a15b85bbf51": {
+   "es": "Última actualización: 29 de diciembre de 2026",
+   "en": "Last updated: December 29, 2026",
    "tipo": "html"
   },
   "fd9e28115bcb": {

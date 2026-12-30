@@ -941,6 +941,11 @@ html{scroll-padding-top:calc(var(--nav-h,140px) + 8px)}
     <div class="cta-row">
       <a class="btn btn-secundario" href="https://api.inntuitivo.com/prueba?o=landing&idioma=en" data-umami-event="ver_demo_hacia_seccion" data-umami-event-origen="plataforma">Try it free 🎁</a>
     </div>
+    <form class="pg-form" id="sitio-form" action="https://api.inntuitivo.com/prueba" method="get" style="margin-top:28px">
+      <input type="hidden" name="o" value="landing">
+      <label class="intro" for="sitio-corto">Paste your website and see who you could sell to</label>
+      <div class="pg-campo" style="justify-content:flex-start;margin:12px 0 0"><input id="sitio-corto" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yoursite.com"><button class="btn btn-secundario" type="submit">See my first lead</button></div>
+    </form>
   </section>
 
   <section id="en-simple">
@@ -2247,6 +2252,7 @@ document.addEventListener('DOMContentLoaded', function () {
 if(f)f.addEventListener('submit',function(){var v=(document.getElementById('prueba-sitio').value||'').trim();if(window.umami)umami.track(v?'prueba_gratis_con_sitio':'prueba_gratis_sin_sitio')});
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 sec.classList.add('pg-anim');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sec.classList.add('pg-listo');o.disconnect()}})},{threshold:.15});o.observe(sec.querySelector('.pg-pasos'));})();
+(function(){var f=document.getElementById('sitio-form');if(f)f.addEventListener('submit',function(){var d=document.getElementById('sitio-corto').value.trim().replace(/^https?:\/\//i,'').split(/[\/?#]/)[0];f.action=f.action.split('#')[0]+(d?'#sitio='+encodeURIComponent(d):'')});})();
 /* #175: el ancla antigua #muestra lleva a #prueba */
 if(location.hash==='#muestra'){var p=document.getElementById('prueba');if(p)p.scrollIntoView()}
 </script>
